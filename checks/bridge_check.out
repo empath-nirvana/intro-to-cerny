@@ -1,0 +1,78 @@
+== sb-1. The wall
+ok   number of 2-letter machines with 2 states = 2^4   [16]
+ok   number of 2-letter machines with 3 states = 3^6   [729]
+ok   number of 2-letter machines with 4 states = 4^8   [65536]
+ok   number of 2-letter machines with 5 states = 5^10   [9765625]
+ok   number of 2-letter machines with 6 states = 6^12   [2176782336]
+     10^20 = 100000000000000000000 ; 12^24 = 79496847203390844133441536
+ok   fastRt agrees with Automata.shortestReset, n = 2   [16 machines compared]
+ok   fastRt agrees with Automata.shortestReset, n = 3   [729 machines compared]
+ok   fastRt agrees with Automata.shortestReset, n = 4   [9363 machines compared]
+     n = 2: machines 16, can be reset 12, longest shortest reset word 1 (attained by 12 labelled machines), (n-1)^2 = 1
+ok   census n = 2: longest shortest reset word equals (n-1)^2
+     n = 3: machines 729, can be reset 549, longest shortest reset word 4 (attained by 24 labelled machines), (n-1)^2 = 4
+ok   census n = 3: longest shortest reset word equals (n-1)^2
+     n = 4: machines 65536, can be reset 51520, longest shortest reset word 9 (attained by 96 labelled machines), (n-1)^2 = 9
+ok   census n = 4: longest shortest reset word equals (n-1)^2
+     n = 5: machines 9765625, can be reset 8063385, longest shortest reset word 16 (attained by 240 labelled machines), (n-1)^2 = 16
+ok   census n = 5: longest shortest reset word equals (n-1)^2
+ok   census table quoted in the chapter   [12, 549, 51520, 8063385]
+== sb-2. The dictionary, on the tadpole T1 with S = {2} and closing letter a
+ok   T1 has reset threshold 4   [baba]
+ok   test column for S = {2}, tail a is (0,1,0,0)
+ok   count with no word is 1
+ok   row after b is (0,1,1,1)
+ok   row after ba is (2,0,1,0)
+ok   row after baa is (1,2,0,0)
+ok   count after b is 1, after ba is 0, after baa is 2
+ok   under ba then a, the ring states 0,1,2 go to 1,0,1
+ok   under baa then a, the ring states 0,1,2 go to 2,1,2
+ok   every row keeps the total 3 (all words up to length 6)
+     change in the count, words up to length 3: empty:0  a:0  b:0  aa:0  ab:0  ba:-1  bb:0  aaa:0  aab:0  aba:-1  abb:0  baa:1  bab:-1  bba:-1  bbb:0
+ok   shortest word that raises the count is baa
+ok   C4 row sums and count: b raises the count for S = {0}
+== sb-3. The chain
+ok   T1, tokens on the ring: dimensions 1, 2, 3, 4 and then no growth   [1 2 3 4 4 4 4 4 4 4]
+     T1 levels: [empty=(1,1,1,0)*] [b=(0,1,1,1)*] [ba=(2,0,1,0)*] [baa=(1,2,0,0)* bab=(0,0,1,2)] [baaa=(0,1,2,0) baab=(0,2,0,1) baba=(3,0,0,0)]
+     T1 new directions come from the words: empty, b, ba, baa
+     C4, one token on 0: dimensions 1 2 3 4 4 4 4
+     two swaps and a funnel: dimensions 1 2 3 3 3 3 3
+     only shuffles, a token everywhere: dimensions 1 1 1 1 1 1 1
+ok   preset "two swaps and a funnel": 1, 2, 3 and then stalls below 4
+ok   its rows: b = (2,2,0,0), bb = (0,4,0,0), bba = (4,0,0,0) = 2 b - bb
+ok   pushed through a: bbaa = (0,4,0,0) = 2 ba - bba, with ba = (2,2,0,0)
+     its levels: [empty=(1,1,1,1)*] [b=(2,2,0,0)*] [bb=(0,4,0,0)*] [bba=(4,0,0,0)] []
+ok   preset "only shuffles" never grows
+ok   preset C4 with one token: 1, 2, 3, 4
+ok   recipes rebuild their rows   [11 recipes]
+ok   4 states: no chain grows more than 3 times   [983040 chains, lengths up to 8]
+ok   4 states: no chain grows again after a step without growth
+ok   4 states: no chain grows at a length above 3
+ok   4 states: a change of the count by some word (length up to 7) always shows at length 3 or less   [183512 cases, every 5th machine]
+== sb-4. Folding
+     powers of A: A^0=[[1,0],[0,1]] A^1=[[1,1],[1,0]] A^2=[[2,1],[1,1]] A^3=[[3,2],[2,1]] A^4=[[5,3],[3,2]] A^5=[[8,5],[5,3]] A^6=[[13,8],[8,5]]
+ok   A^2 = A + I
+ok   A^3 = 2A + I
+ok   A^4 = 3A + 2I
+ok   A^5 = 5A + 3I = [[8,5],[5,3]]
+ok   A^6 = 8A + 5I
+     folding A^5 (coefficients of A^5 .. I): 0 1 1 0 0 0 -> 0 0 2 1 0 0 -> 0 0 0 3 2 0 -> 0 0 0 0 5 3
+ok   the tape folds A^5 to 5A + 3I in 4 folds
+ok   swap table: A^2 = I
+ok   table with a minus: A^2 = 5A - 6I
+ok   and A^3 = 19A - 30I
+ok   every fold keeps the value, all 2x2 tables with entries -3..3, powers 2..8   [16807 cases]
+== sb-5. The catch, and the slot
+ok   shortest word that changes the count is ba, and it lowers it from 1 to 0
+ok   no word of length 1 changes the count
+ok   ba is the only word of length 2 that changes it
+ok   surplus and deficit after ba: (+1, -1, 0, 0)
+ok   S = {2}: changes for slot empty, a, aa are -1, 1, 0 and add up to 0
+ok   S = {0}: changes for slot empty, a, aa are 0, -1, 1 and add up to 0
+ok   S = {1}: changes for slot empty, a, aa are 1, 0, -1 and add up to 0
+ok   S = {0,1}: changes for slot empty, a, aa are 1, -1, 0 and add up to 0
+ok   S = {1,2}: changes for slot empty, a, aa are 0, 1, -1 and add up to 0
+ok   S = {0,2}: changes for slot empty, a, aa are -1, 0, 1 and add up to 0
+ok   S = {2}: the three changes are -1, +1, 0
+
+all checks passed

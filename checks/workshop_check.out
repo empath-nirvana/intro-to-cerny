@@ -1,0 +1,8 @@
+round building, 3 to 10 rooms: 4, 9, 16, 25, 36, 49, 64, 81
+random designs: 3000 agree with the reference search (2758 solvable, 242 not)
+all 729 designs with 3 rooms and 2 buttons: 549 solvable, largest 4 (24 designs)
+all 65536 designs with 4 rooms and 2 buttons: 51520 solvable, largest 9 (96 designs)
+designs that cannot be solved: 5 detected, each with a pair that never meets
+share codes: 2000 round trips, 21 bad codes refused
+one exact search on the round building (this machine): n=8: 0.01 ms, n=10: 0.04 ms, n=12: 0.32 ms, n=14: 1.41 ms, n=16: 5.78 ms
+0 failures

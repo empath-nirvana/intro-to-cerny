@@ -1,0 +1,145 @@
+<header class="chapter-head">
+  <p class="chapter-num">Side trip B</p>
+  <h1>Every run ends in a loop</h1>
+  <p class="chapter-lede"><strong>This side trip is optional.</strong> The book is complete without it. One button, pressed again and again. This trip connects to <a href="#s2-3">Section 1.3</a>, where a set of tokens never grew, and it ends with a guarantee of the same kind as those of <a href="#s5-2">Section 2.2</a>.</p>
+</header>
+
+<section class="section" data-id="s4-1" data-title="Every run ends in a loop">
+<h2><span class="sec">B.1</span>Every run ends in a loop</h2>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>This machine has five states and a single button. A token starts on state 0, and each press moves it along its arrow. You may rewire the button in the table. Make the token travel for as many presses as you can before it lands on a state where it has already been. What is your record? Could a cleverer wiring beat it?</p>
+</aside>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "run", "title": "One button, pressed again and again", "edit": true, "readout": "repeat",
+   "letters": {"a": [1, 0, 2, 3, 4]}, "start": 0,
+   "editLabel": "The button's table: press a cell to change where that arrow goes"}
+  </script></div>
+  <figcaption><b>Figure B.1.</b> Under the table the figure reports the token's route and the press at which it first returns to a state it has visited.</figcaption>
+</figure>
+
+<details class="pause">
+  <summary>What is the latest press at which the first repeat can come? Commit to a number, and to a reason, before you open this.</summary>
+  <div class="pause-body">
+    <p>Press 5, and no later. Write down where the token is before any press and after each of the first five presses. That is a list of six positions. The machine has only five states, so two entries of the list are the same state. The token has returned to a state by press 5 at the latest.</p>
+    <p>You reach press 5 exactly when the token visits all five states first, for example with the wiring 0 to 1 to 2 to 3 to 4 and then 4 to anywhere.</p>
+  </div>
+</details>
+
+<p>The argument in the box is an old one. If more objects are put into boxes than there are boxes, some box holds two objects. Textbooks call this the pigeonhole principle. Here the objects are the six positions and the boxes are the five states. Side trip A uses the same idea in <a href="#s3-2">Section A.2</a>.</p>
+
+<p>What happens after the first repeat? The token stands on a state for the second time. The button has no memory: from that state it does exactly what it did the first time. So the token repeats its earlier route, comes back again, and goes round for ever. Every run of one button looks like the figure it draws in the diagram: a run-up, followed by a loop.</p>
+
+<div class="claim">
+  <span class="box-label">Every run ends in a loop</span>
+  <p>Take a machine with one button, and put a token on any state. Count the states. That many presses are enough: by then the token has come back to a state it has visited. With five states, the token has come back by press 5. With a hundred states, it has come back by press 100.</p>
+  <p>From its first return on, the token goes round a loop, and it stays on that loop.</p>
+</div>
+
+<p>The reason is the pause above with any number in place of 5. In a machine with a hundred states, list where the token is before any press and after each of the first hundred presses. That is a list of 101 positions taken from 100 states, so two of them agree.</p>
+
+<p>For the loop, take an example. Say the token is on the same state after 3 presses and after 7 presses. The button has no memory, so one more press sends both to the same state: the token is on the same state after 4 presses and after 8. The same holds after 5 and after 9, and so on. So from press 3 on, the token goes round a loop of length 4.</p>
+
+<p>The run-up is always shorter than the number of states, because the first return comes by that many presses. So in a machine with five states, four presses always put the token on a loop.</p>
+
+<h3>All tokens at once</h3>
+
+<p>Now put a token on every state, as in <a href="#s2-3">Section 1.3</a>, and keep pressing the one button.</p>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "title": "Seven states, one button", "moves": true,
+   "letters": {"a": [1, 2, 0, 4, 0, 6, 5]},
+   "layout": [[-40, -30], [40, -30], [0, 40], [-170, -100], [-105, -75], [130, -40], [130, 40]]}
+  </script></div>
+  <figcaption><b>Figure B.2.</b> One button on seven states. States 0, 1, 2 form a loop, states 5 and 6 form another, and states 3 and 4 are a run-up. Press a until nothing changes.</figcaption>
+</figure>
+
+<details class="pause">
+  <summary>Before you press: how many presses will change the set of occupied states? Which states will stay occupied for ever?</summary>
+  <div class="pause-body">
+    <p>Two presses change the set. It goes from all seven states to $\{0,1,2,4,5,6\}$, then to $\{0,1,2,5,6\}$, and then it never changes again. The states that stay occupied are exactly the states on loops. The tokens on the run-up have drained into the loop.</p>
+  </div>
+</details>
+
+<p>Write down the set of occupied states before any press, after one press, after two presses, and so on. This gives a chain of sets. In Figure B.2 the chain is: all seven states, then $\{0,1,2,4,5,6\}$, then $\{0,1,2,5,6\}$, and the same set from then on.</p>
+
+<p>Each set in the chain contains the next one. The reason: the states occupied after one press are certainly among all the states. One more press on both keeps one inside the other.</p>
+
+<div class="claim">
+  <span class="box-label">A chain that stops once has stopped for good</span>
+  <p>If one press does not change the set of occupied states, then no later press changes it.</p>
+  <p>So the chain shrinks at every press for a while, and then never again. Count the states that are not on a loop. The chain shrinks at most that many times. After that many presses, the occupied states are exactly the states on loops. In Figure B.2 two states are not on a loop, and two presses are enough.</p>
+</div>
+
+<p>For the first part, suppose a press changes nothing. Then the next press starts from the same set and does the same thing to it: nothing. And so on.</p>
+
+<p>For the second part, look at what survives. A state on a loop is in every set of the chain, because the token that started one step back on the loop has just arrived there. A state that is not on a loop is empty in the end, because every token ends up on a loop. So the chain ends at the set of states on loops. Each press that shrinks the set empties at least one state for good, and only the states that are not on a loop can be emptied.</p>
+
+<h3>Why the precision matters</h3>
+
+<p>The first claim does not say "the token will repeat sooner or later". It says: as many presses as there are states are enough, whatever the machine. It is a guarantee, like the counts of Chapter 2: a number that is always enough, for every machine of a given size. The Černý conjecture is a statement of the same kind.</p>
+
+<p>Both guarantees are exact: no smaller number is always enough. With five states, Figure B.1 can reach press 5. And five states in a straight line, each sent to the next, need four presses to drain.</p>
+
+<p>The boxed remark, that a chain which stops once has stopped for good, looks harmless. Arguments of this shape are among the most useful tools in the study of reset words.</p>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>A machine has states 0, 1, 2, 3, 4. Its letter <span class="w">a</span> sends 0 to 1, 1 to 2, 2 to 0, 3 to 4 and 4 to 0. (a) Follow the token from state 3 for six presses. How long is the run-up and how long is the loop? (b) Now put a token on every state. Which states are occupied after one press, and after two? How many times does the chain shrink? Compare with the number of states that are not on a loop.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>(a) The token visits 3, 4, 0, 1, 2, 0, 1. The run-up has length 2 and the loop has length 3.</p>
+        <p>(b) After one press: $\{0,1,2,4\}$. After two presses: $\{0,1,2\}$. After that nothing changes. The chain shrinks twice. Two states, 3 and 4, are not on a loop, so the two numbers agree.</p>
+      </details>
+    </li>
+    <li>
+      <p>Put a token on every state and press one button again and again. Can the set of occupied states shrink at the first press, stay the same at the second, and shrink again at the third?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>No. If the second press changes nothing, then by the boxed claim no later press changes anything. A chain of this kind cannot pause and then go on.</p>
+      </details>
+    </li>
+    <li>
+      <p>Wire five states in a line: 0 to 1, 1 to 2, 2 to 3, 3 to 4, and 4 to itself. With a token on every state, how many presses does it take until one token is left? Compare with the claim.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Four presses. Only state 4 is on a loop, so four states are not on a loop. The claim says the chain shrinks at most four times. Here it shrinks at every one of the four presses, so the guarantee of the claim cannot be made smaller.</p>
+      </details>
+    </li>
+    <li>
+      <p>Buttons that can be undone. A letter <span class="w">a</span> on five states sends 0 to 1, 1 to 2, 2 to 0, 3 to 4 and 4 to 3. This button only rearranges the states: no two arrows collide. (a) Why does no state have a run-up? (b) What is the least number of presses, at least one, after which every token is back where it started? (c) You pressed <span class="w">a</span> once by mistake. Which word of <span class="w">a</span>s undoes it?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>(a) A run-up joins a loop at some state, and that state would receive two arrows: one from the run-up and one from the loop. This button has no collisions. So every state is on a loop.</p>
+        <p>(b) States 0, 1, 2 return after 3, 6, 9, … presses, and states 3, 4 after 2, 4, 6, … presses. The first number in both lists is 6.</p>
+        <p>(c) Five more presses, the word <span class="w">aaaaa</span>: one press and five more make six, and six presses move nothing. So for a button that only rearranges the states, undoing is the same as pressing some more.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s4-1">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>a machine with one button</td><td>A single map $f : Q \to Q$, iterated: $q, f(q), f^2(q), \dots$</td></tr>
+        <tr><td>run-up</td><td>The <b>tail</b> (preperiod) of the orbit of $q$.</td></tr>
+        <tr><td>loop</td><td>A <b>cycle</b> of $f$. Its states are the periodic points of $f$.</td></tr>
+        <tr><td>pigeonhole principle</td><td>Among $q, f(q), \dots, f^n(q)$ two are equal: $f^i(q) = f^j(q)$ with $0 \le i &lt; j \le n$.</td></tr>
+        <tr><td>chain of sets</td><td>The descending chain $Q \supseteq f(Q) \supseteq f^2(Q) \supseteq \cdots$ of images.</td></tr>
+        <tr><td>A chain that stops once has stopped for good</td><td>If $f^{i+1}(Q) = f^i(Q)$ then $f^j(Q) = f^i(Q)$ for all $j \ge i$. The limit set is the set of periodic points, and it is reached after at most $n - 1$ steps.</td></tr>
+      </tbody>
+    </table>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/Pigeonhole_principle">Pigeonhole principle</a> and <a href="https://en.wikipedia.org/wiki/Iterated_function">Iterated function</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+

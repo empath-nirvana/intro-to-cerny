@@ -1,0 +1,449 @@
+<header class="chapter-head">
+  <p class="chapter-num">Side trip A</p>
+  <h1>Machines that answer yes or no</h1>
+  <p class="chapter-lede"><strong>This side trip is optional.</strong> The book is complete without it. Most books about machines begin here, with machines that are asked a question and answer yes or no. The Černý conjecture never asks a machine for a yes or a no. This trip connects to <a href="#s1-2">Section 1.1</a>, which asked for exactly one arrow for each state and each letter: Sections A.3 and A.4 show what happens without that rule. Side trip C borrows two machines from here.</p>
+</header>
+
+<section class="section" data-id="s3-1" data-title="Yes or no">
+<h2><span class="sec">A.1</span>Yes or no</h2>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>A closed box reads words made of the letters 0 and 1. To each word it answers yes or no, and it follows a fixed rule. Ask it words until you can predict its answers. Do not forget the empty word, the word with no letters. What is the rule?</p>
+</aside>
+
+<figure class="fig">
+  <div data-oracle><script type="application/json">
+  {"title": "A box that answers yes or no", "letters": {"0": [0, 1], "1": [1, 0]}, "start": 0, "accept": [0],
+   "rule": "The box says yes exactly when the word contains an even number of 1s. The 0s do not matter. The empty word has no 1s at all, and zero is even, so the box says yes to it."}
+  </script></div>
+  <figcaption><b>Figure A.1.</b> Build a word with the keys and ask. The box keeps a list of the words you have asked.</figcaption>
+</figure>
+
+
+<p>The box plays the following game. I read you a long string of 0s and 1s, one symbol at a time, perhaps thousands of them. When I stop, you must say whether the number of 1s was even or odd.</p>
+
+<details class="pause">
+  <summary>What is the least you need to keep in mind while I read?</summary>
+  <div class="pause-body">
+    <p>You do not need to count the 1s. You need one fact: is the number of 1s so far even or odd? Each 1 flips the answer. Each 0 leaves it alone. Before I begin, the count is zero, which is even.</p>
+  </div>
+</details>
+
+<p>So your mind, for the purposes of this game, has two states: E for "even so far" and O for "odd so far". The letters are 0 and 1. This is a machine, and here it is.</p>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "run", "title": "Is the number of 1s even?", "layout": "line",
+   "states": ["E", "O"],
+   "letters": {"0": [0, 1], "1": [1, 0]},
+   "start": 0, "accept": [0],
+   "input": true, "examples": ["1011", "0000", "110100"]}
+  </script></div>
+  <figcaption><b>Figure A.2.</b> The even-or-odd checker. The grey arrow marks the start state E. The double circle marks the state in which the answer is yes. Press letters, or type a whole word and press <em>Run</em>.</figcaption>
+</figure>
+
+<p>Two things in this picture are new. The turnstile simply ran. This machine is asked a question, and for that it needs to know where to begin and when to say yes.</p>
+
+<ul>
+  <li>The <strong class="term">start state</strong> is the state the machine is in before it has read anything. In drawings it has a short arrow pointing at it from nowhere.</li>
+  <li>The <strong class="term">yes-states</strong> are the states that mean yes. In drawings they have a double circle. There can be one, several or none.</li>
+</ul>
+
+<p>To put a word to the machine, set it in its start state and feed in the letters. If it finishes in a yes-state, the machine <strong class="term">says yes</strong> to the word. Otherwise it <strong class="term">says no</strong>. The figures mark a yes with the label <em>accepted</em> and a no with the label <em>not accepted</em>.</p>
+
+<div class="defn">
+  <span class="box-label">In short</span>
+  <p>Every machine in this side trip is a machine with a start state and yes-states.</p>
+  <p>Such a machine sorts all words into two heaps: the words it says yes to, and the words it says no to. The first heap is <strong class="term">the set of words it says yes to</strong>.</p>
+</div>
+
+<p>The even-or-odd checker says yes to every string of 0s and 1s that contains an even number of 1s. That set of words is infinite, yet a machine with two states can tell which words belong to it.</p>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>Design a machine over the letters 0 and 1 that says yes to a word exactly when its number of 1s is divisible by 3. How many states do you need, and what does each one remember?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Three states, one for each possible remainder when the number of 1s so far is divided by 3. The letter 1 moves to the next remainder, and from remainder 2 back to 0. The letter 0 changes nothing. Start in state 0, which is also the only yes-state.</p>
+        <figure class="fig">
+          <div data-automaton><script type="application/json">
+          {"mode": "run", "title": "Is the number of 1s divisible by 3?",
+           "letters": {"0": [0, 1, 2], "1": [1, 2, 0]},
+           "start": 0, "accept": [0], "input": true, "examples": ["10101", "0110"]}
+          </script></div>
+        </figure>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s3-1">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>a machine with a start state and yes-states</td><td>A <b>deterministic finite automaton</b> (DFA) $(Q, \Sigma, \delta, q_0, F)$ with <b>initial state</b> $q_0$ and set $F \subseteq Q$ of <b>accepting</b> (final) states.</td></tr>
+        <tr><td>says yes</td><td>The automaton <b>accepts</b> $w$: $q_0 \cdot w \in F$.</td></tr>
+        <tr><td>the set of words it says yes to</td><td>The <b>language</b> $L = \{\, w \in \Sigma^* : q_0 \cdot w \in F \,\}$ recognized by the automaton. Languages of this kind are the <b>regular languages</b>.</td></tr>
+        <tr><td>the empty word</td><td>$\varepsilon$, the word of length 0, with $q \cdot \varepsilon = q$.</td></tr>
+      </tbody>
+    </table>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/Deterministic_finite_automaton">Deterministic finite automaton</a> and <a href="https://en.wikipedia.org/wiki/Semiautomaton">Semiautomaton</a> (Wikipedia).</li>
+      <li><a href="https://en.wikipedia.org/wiki/Regular_language">Regular language</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s3-2" data-title="A state is a memory">
+<h2><span class="sec">A.2</span>A state is a memory</h2>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>Build a machine that says yes to exactly the words that end in <span class="w">ab</span>. You have three states, and the machine starts in state 0. Set the arrows in the table, tick the states that should mean yes, and press <em>Check my machine</em>. If your machine is wrong, the figure shows you a word on which it fails. Keep going until it is right.</p>
+</aside>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "run", "title": "Build it: does the word end in ab?", "edit": true, "editAccept": true, "input": true,
+   "letters": {"a": [0, 0, 0], "b": [0, 0, 0]}, "start": 0, "accept": [],
+   "target": {"letters": {"a": [1, 1, 1], "b": [0, 2, 0]}, "start": 0, "accept": [2], "yes": "those that end in ab"}}
+  </script></div>
+  <figcaption><b>Figure A.3.</b> At the start every arrow leads to state 0 and no state is a yes-state. A double circle appears round a state when you tick it.</figcaption>
+</figure>
+
+
+<p>The machine you were asked to build reads words made of the letters <span class="w">a</span> and <span class="w">b</span>. It should say yes to exactly the words that end in <span class="w">ab</span>. So the answer for <span class="w">bbab</span> is yes and the answer for <span class="w">aba</span> is no.</p>
+
+<p>Again the first question is what to remember. The machine cannot wait until the end and then look back, because it has no record to look back at. It has to be ready at every moment for the word to stop.</p>
+
+<details class="pause">
+  <summary>What does the machine need to know about the letters read so far? Try to list the different situations it must tell apart.</summary>
+  <div class="pause-body">
+    <p>Only the most recent letters can matter, and three situations are enough.</p>
+    <ul>
+      <li><strong>State 0.</strong> Nothing useful has been seen. The word so far does not end in <span class="w">a</span> and does not end in <span class="w">ab</span>.</li>
+      <li><strong>State 1.</strong> The word so far ends in <span class="w">a</span>. A <span class="w">b</span> now would complete the pattern.</li>
+      <li><strong>State 2.</strong> The word so far ends in <span class="w">ab</span>. If it stops here, the answer is yes.</li>
+    </ul>
+  </div>
+</details>
+
+<p>Now fill in the arrows, asking for each state and each letter: after this letter, which of the three situations am I in?</p>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "run", "title": "Does the word end in ab?",
+   "letters": {"a": [1, 1, 1], "b": [0, 2, 0]},
+   "start": 0, "accept": [2],
+   "input": true, "examples": ["abab", "bbab", "aba", "aab"]}
+  </script></div>
+  <figcaption><b>Figure A.4.</b> Three states, named by how much of the pattern has just been seen. Blue arrows are the letter a, red arrows the letter b. These colours keep their meaning throughout the book.</figcaption>
+</figure>
+
+<details class="pause">
+  <summary>The machine is in state 2, having just read ab. The next letter is a. Why does it go to state 1 and not back to state 0?</summary>
+  <div class="pause-body">
+    <p>Because that <span class="w">a</span> might be the start of a new <span class="w">ab</span>. After reading <span class="w">aba</span> the word ends in <span class="w">a</span>, and that is exactly the situation that state 1 stands for. The word <span class="w">abab</span> shows why this matters: run it and watch the dot visit state 2 twice.</p>
+  </div>
+</details>
+
+<div class="table-wrap">
+<table class="ttable">
+  <thead><tr><th>state</th><th><span class="w">a</span></th><th><span class="w">b</span></th></tr></thead>
+  <tbody>
+    <tr><th>0</th><td>1</td><td>0</td></tr>
+    <tr><th>1</th><td>1</td><td>2</td></tr>
+    <tr><th>2</th><td>1</td><td>0</td></tr>
+  </tbody>
+  <caption>The table of the machine in Figure A.4. Start state 0, yes-state 2.</caption>
+</table>
+</div>
+
+<p>Look at the column for <span class="w">a</span>. Every entry is 1. Whatever state the machine is in, the letter <span class="w">a</span> sends it to state 1. Keep that in mind. It is a small case of what happened in the prologue: a letter like this is a reset word of one letter, in the sense of Chapter 2.</p>
+
+
+<h3>What a finite memory cannot do</h3>
+
+<p>Two or three states have gone a long way. Is there anything such a machine cannot do?</p>
+
+<p>Consider words made of some <span class="w">a</span>s followed by some <span class="w">b</span>s, and the task: say yes when there are exactly as many <span class="w">b</span>s as <span class="w">a</span>s. So <span class="w">aabb</span> is in and <span class="w">aab</span> is out.</p>
+
+<details class="pause">
+  <summary>Could a machine with, say, 10 states do this job? What would go wrong?</summary>
+  <div class="pause-body">
+    <p>Feed the machine rows of <span class="w">a</span>s: one <span class="w">a</span>, two <span class="w">a</span>s, three <span class="w">a</span>s, and so on up to eleven <span class="w">a</span>s. That is 11 words and the machine has only 10 states. There are more words than states. So two of the words must leave the machine in the same state. Say they are the row of three <span class="w">a</span>s and the row of seven <span class="w">a</span>s. Any other two rows go the same way.</p>
+    <p>From that moment on, the machine cannot tell the two apart. Feed it three <span class="w">b</span>s next. After three <span class="w">a</span>s and three <span class="w">b</span>s it should say yes. After seven <span class="w">a</span>s and three <span class="w">b</span>s it should say no. But it is in the same state in both cases, so it gives the same answer to both. One answer is wrong.</p>
+    <p>Nothing was special about 10. The same argument defeats any number of states.</p>
+  </div>
+</details>
+
+<p>A machine has a fixed number of states, so it can keep track of only a fixed amount of information. It cannot count without limit. This is why the question "how much must be remembered?" was the right first question for each machine in this side trip.</p>
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>Without using the figure, decide to which of these words the machine of Figure A.4 says yes: <span class="w">ab</span>, <span class="w">abb</span>, <span class="w">aab</span>, <span class="w">bbab</span>, and the empty word. Write down the list of states for each. Then check with the figure.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p><span class="w">ab</span>: states 0, 1, 2. Yes.<br>
+        <span class="w">abb</span>: states 0, 1, 2, 0. No.<br>
+        <span class="w">aab</span>: states 0, 1, 1, 2. Yes.<br>
+        <span class="w">bbab</span>: states 0, 0, 0, 1, 2. Yes.<br>
+        The empty word: the machine stays in state 0. No, as it should be, since the empty word does not end in <span class="w">ab</span>.</p>
+      </details>
+    </li>
+    <li>
+      <p>Design a machine over <span class="w">a</span> and <span class="w">b</span> that says yes to exactly the words containing <span class="w">aa</span> somewhere. Hint: once <span class="w">aa</span> has been seen, nothing can spoil it.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>State 0: no progress. State 1: the last letter was <span class="w">a</span> and <span class="w">aa</span> has not yet appeared. State 2: <span class="w">aa</span> has appeared. State 2 is the yes-state and both letters keep the machine there.</p>
+        <figure class="fig">
+          <div data-automaton><script type="application/json">
+          {"mode": "run", "title": "Does the word contain aa?", "layout": "line",
+           "letters": {"a": [1, 2, 2], "b": [0, 0, 2]},
+           "start": 0, "accept": [2], "input": true, "examples": ["abab", "baab", "abaab"]}
+          </script></div>
+        </figure>
+      </details>
+    </li>
+    <li>
+      <p>A harder design. A word of 0s and 1s can be read as a number written in binary. In binary the last digit counts ones, the digit before it counts twos, the one before that counts fours, and so on: 110 is $4 + 2 = 6$ and 101 is $4 + 1 = 5$. Design a machine that says yes to exactly the binary numbers divisible by 3. Hint: reading one more digit doubles the number read so far and then adds the new digit. For example, 11 is three, and 110 is $2 \times 3 + 0 = 6$. Remember only the remainder of the number so far on division by 3.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Use states 0, 1, 2 for the remainder. A digit doubles the old remainder, adds the digit, and takes the remainder on division by 3. For example, from remainder 2 the digit 1 gives $2 \times 2 + 1 = 5$, and 5 leaves remainder 2. That gives the table below. Start in state 0, and make state 0 the yes-state. Check: 110 (six) visits 0, 1, 0, 0, and the answer is yes; 101 (five) visits 0, 1, 2, 2, and the answer is no.</p>
+        <div class="table-wrap">
+        <table class="ttable">
+          <thead><tr><th>remainder</th><th><span class="w">0</span></th><th><span class="w">1</span></th></tr></thead>
+          <tbody>
+            <tr><th>0</th><td>0</td><td>1</td></tr>
+            <tr><th>1</th><td>2</td><td>0</td></tr>
+            <tr><th>2</th><td>1</td><td>2</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <figure class="fig">
+          <div data-automaton><script type="application/json">
+          {"mode": "run", "title": "Is the binary number divisible by 3?",
+           "letters": {"0": [0, 2, 1], "1": [1, 0, 2]},
+           "start": 0, "accept": [0], "input": true, "examples": ["110", "101", "1001", "1100"]}
+          </script></div>
+        </figure>
+      </details>
+    </li>
+  
+    <li>
+      <p>Looking back. (a) In the machine of Figure A.4, the letter <span class="w">a</span> sends every state to state 1. Is there a single word that sends every state of the even-or-odd checker of <a href="#s3-1">Figure A.2</a> to the same state? (b) What about the turnstile of <a href="#s1-2">Section 1.1</a>?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>(a) No. The letter 0 leaves both states where they are and the letter 1 swaps them. Either way, two different states go to two different states. However many letters are applied, E and O never arrive at the same place.</p>
+        <p>(b) Yes, and one letter is enough. A coin leaves the turnstile unlocked whether it was locked or not. A push leaves it locked. This is how you would deal with a turnstile in the dark: push once, and you know it is locked.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s3-2">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>the words that end in ab</td><td>The language $\Sigma^* ab$ over $\Sigma = \{a, b\}$.</td></tr>
+        <tr><td>what to remember</td><td>Two words $u, v$ must lead to different states if some $w$ has $uw \in L$ and $vw \notin L$. The classes of words that need not be told apart are the states of the smallest DFA for $L$ (Myhill–Nerode theorem).</td></tr>
+        <tr><td>What a finite memory cannot do</td><td>The language $\{\, a^k b^k : k \ge 0 \,\}$ is not regular: the words $a^k$ must all lead to different states.</td></tr>
+      </tbody>
+    </table>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/Regular_language">Regular language</a> (Wikipedia).</li>
+      <li><a href="https://en.wikipedia.org/wiki/Pumping_lemma_for_regular_languages">Pumping lemma for regular languages</a> and <a href="https://en.wikipedia.org/wiki/Myhill%E2%80%93Nerode_theorem">Myhill–Nerode theorem</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s3-3" data-title="Missing arrows">
+<h2><span class="sec">A.3</span>Missing arrows</h2>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>This machine should say yes to a word as long as it never contains <span class="w">bb</span>. Something is unusual about its diagram. Find the shortest word that breaks the machine. What do you think the machine should answer for that word?</p>
+</aside>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "run", "title": "No two b's in a row (with a missing arrow)", "layout": "line",
+   "letters": {"a": [0, 0], "b": [1, null]},
+   "start": 0, "accept": [0, 1],
+   "examples": ["abab", "abba"]}
+  </script></div>
+  <figcaption><b>Figure A.5.</b> A machine for "no two b's in a row". Both states are yes-states.</figcaption>
+</figure>
+
+
+<p>The machines of this book have exactly one arrow for each state and each letter. That was the rule of <a href="#s1-2">Section 1.1</a>. Two looser kinds of machine appear in other books, and you should know them when you meet them. This section looks at missing arrows and the next one at extra arrows.</p>
+
+<h3>A machine with missing arrows</h3>
+
+
+
+<p>Suppose the answer for a word over <span class="w">a</span> and <span class="w">b</span> is yes as long as the word never contains <span class="w">bb</span>. One natural drawing has two states, "the last letter was not b" and "the last letter was b", and simply has no arrow for a second <span class="w">b</span>. If that letter arrives, the machine is stuck and the answer is no.</p>
+
+<p>A machine with missing arrows can always be filled in. Add one new state, called a <strong class="term">trap</strong>. Send every missing arrow there. Make every letter keep the trap where it is. The trap is not a yes-state, so the machine says yes to the same words as before.</p>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "run", "title": "No two b's in a row (filled in)", "layout": "line",
+   "states": ["0", "1", "T"],
+   "letters": {"a": [0, 0, 2], "b": [1, 2, 2]},
+   "start": 0, "accept": [0, 1],
+   "examples": ["abab", "abba"]}
+  </script></div>
+  <figcaption><b>Figure A.6.</b> The same machine with a trap state T. Once the dot enters T it never leaves.</figcaption>
+</figure>
+
+
+<h3>Why the precision matters</h3>
+
+<p>For the question "which words get a yes?", the trap changes nothing. For the question of this book it changes everything.</p>
+
+<p>In the filled-in machine of Figure A.6, the word <span class="w">bb</span> sends every state to T: state 0 goes to 1 and then to T, state 1 goes to T and stays, and T stays. So <span class="w">bb</span> is a reset word, in the sense of the prologue. The trap swallows everything. The same happens in any machine filled in this way, as soon as some word leads to the trap from every state.</p>
+
+<p>In Figure A.6 this does little harm, because the letter <span class="w">a</span> alone already sends both original states to state 0. But a trap can also create reset words where there were none. Take two states, 0 and 1, a letter <span class="w">a</span> that swaps them, and a letter <span class="w">b</span> that keeps state 0 and has no arrow at state 1. No word ever brings the two states together. Add a trap, and the word <span class="w">bab</span> sends everything into it: state 0 goes to 0, to 1, to T, and state 1 goes to T at once.</p>
+
+<p>So whether a machine can be reset, and how fast, depends on whether any arrows are missing. The Černý conjecture is about machines with exactly one arrow for each state and letter. That condition is part of the question.</p>
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>A machine has states 0, 1, 2 and letters <span class="w">a</span> and <span class="w">b</span>, and its table has two holes. The letter <span class="w">a</span> sends 0 to 1 and 1 to 2, and has no arrow at state 2. The letter <span class="w">b</span> sends 0 to 0 and 2 to 0, and has no arrow at state 1. Fill in the machine by adding a trap state T. Write down the new table. Then find a shortest word that sends all four states to T.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>The holes are at state 2 with letter <span class="w">a</span> and at state 1 with letter <span class="w">b</span>. Both now lead to T.</p>
+        <div class="table-wrap">
+        <table class="ttable">
+          <thead><tr><th>state</th><th><span class="w">a</span></th><th><span class="w">b</span></th></tr></thead>
+          <tbody>
+            <tr><th>0</th><td>1</td><td>0</td></tr>
+            <tr><th>1</th><td>2</td><td>T</td></tr>
+            <tr><th>2</th><td>T</td><td>0</td></tr>
+            <tr><th>T</th><td>T</td><td>T</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>The word <span class="w">aaa</span> works: state 0 goes to 1, 2, T; state 1 goes to 2, T, T; state 2 goes to T at once. No word of length 2 works: the only word of two letters that sends state 0 to T is <span class="w">ab</span>, and it sends state 1 to 2 and then to 0.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>A machine with missing arrows has 7 states. It is filled in with a trap. How many states does the new machine have? Does it say yes to the same words?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>It has 8 states: the trap is the only new one. It says yes to the same words, provided the trap is not a yes-state: a word that got stuck before now ends in the trap and gets a no, and every other word runs exactly as before.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s3-3">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>missing arrows</td><td>A <b>partial</b> (incomplete) deterministic automaton: $\delta$ is a partial function.</td></tr>
+        <tr><td>trap</td><td>A <b>sink</b> state added to make the automaton complete. All missing transitions lead to it, and every letter fixes it.</td></tr>
+        <tr><td>exactly one arrow for each state and letter</td><td>A <b>complete</b> deterministic automaton. The Černý conjecture is stated for these.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p>In a complete automaton with a sink $s$, every reset word sends all states to $s$, since $s \cdot w = s$.</p>
+    </div>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/Deterministic_finite_automaton">Deterministic finite automaton</a> and <a href="https://en.wikipedia.org/wiki/Semiautomaton">Semiautomaton</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s3-4" data-title="Machines with a choice">
+<h2><span class="sec">A.4</span>Machines with a choice</h2>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>In this machine, state 0 has two arrows for the letter <span class="w">a</span>. When that letter comes, you choose which arrow the token follows. Read the word <span class="w">baab</span> and make the token end in the double circle. Then try <span class="w">abb</span>. Can any choices make the token end in the double circle?</p>
+</aside>
+
+<figure class="fig">
+  <div data-nfa><script type="application/json">
+  {"title": "You choose the arrow", "mode": "choose", "layout": "line",
+   "letters": {"a": [[0, 1], [2], []], "b": [[0], [2], []]}, "start": [0], "accept": [2],
+   "words": ["baab", "abb", "aba", "bab"]}
+  </script></div>
+  <figcaption><b>Figure A.7.</b> A machine with a choice. State 2 has no arrows at all: a token that is there when a letter arrives is lost.</figcaption>
+</figure>
+
+<details class="pause">
+  <summary>Which of the four words can be made to end in the double circle? What do those words have in common?</summary>
+  <div class="pause-body">
+    <p><span class="w">baab</span> and <span class="w">bab</span> can. <span class="w">abb</span> and <span class="w">aba</span> cannot, whatever you choose.</p>
+    <p>To end in state 2 the token must leave state 0 exactly two letters before the end, and it can leave only on an <span class="w">a</span>. So the words that can succeed are those whose second letter from the end is <span class="w">a</span>. The machine has to guess, at some <span class="w">a</span>, that only one more letter will follow.</p>
+  </div>
+</details>
+
+<p>One can also allow a state to have several arrows with the same letter. Such a machine is <strong class="term">a machine with a choice</strong>. On reading a letter it may have to choose an arrow. It says yes to a word if at least one way of choosing ends in a yes-state.</p>
+
+<p>A machine with a choice sounds more powerful, and it is often smaller and easier to design. Yet it can do nothing new. It has been proved that every machine with a choice can be replaced by a machine without choices that says yes to the same words. The trick is to keep track of the set of all states the machine could be in. The machine without choices may need many more states, but it exists.</p>
+
+<p>Keeping track of a set of possible states should sound familiar: it is what the ghosts did in the prologue. Tick <em>show every place a token could be</em> in Figure A.7 and read a word again: the dashed rings are that set. <a href="#s4-3">Section C.2</a> builds the machine without choices from them.</p>
+
+
+<h3>Why the precision matters</h3>
+
+<p>For a machine with a choice, the words "says yes" need care. They mean: <em>at least one</em> way of choosing ends in a yes-state. They do not mean that every way does, and they do not mean that a way chosen by luck does. With the word <span class="w">baab</span> you can easily end in state 0, and the answer for the word is yes all the same.</p>
+
+<p>Remember the rule of <a href="#s1-2">Section 1.1</a>: outside this side trip and side trip C, every machine has exactly one arrow for each state and each letter.</p>
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>In Figure A.7, tick <em>show every place a token could be</em> and read <span class="w">baab</span>. Write down the set of possible states after each letter.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>$\{0\}$ at the start, then $\{0\}$, $\{0,1\}$, $\{0,1,2\}$, $\{0,2\}$. The last set contains the yes-state 2, so some way of choosing ends in a yes.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>Change the task: say yes to the words whose <em>third</em> letter from the end is <span class="w">a</span>. How many states does a machine with a choice need, built on the pattern of Figure A.7?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Four: state 0 with loops for both letters and one extra arrow for <span class="w">a</span> to state 1, then a chain 1 to 2 to 3 that takes any two letters, with state 3 the yes-state. In the same way, "the tenth letter from the end is <span class="w">a</span>" needs 11 states on this pattern: always one more than the position counted from the end. <a href="#s4-3">Section C.2</a> shows that a machine without choices needs many more.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s3-4">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>a machine with a choice</td><td>A <b>nondeterministic finite automaton</b> (NFA): $\delta(q, a)$ is a subset of $Q$, possibly empty.</td></tr>
+        <tr><td>at least one way of choosing</td><td>An NFA accepts $w$ if some path labelled $w$ leads from the initial state to an accepting state.</td></tr>
+        <tr><td>can be replaced by a machine without choices</td><td>Every NFA with $n$ states is equivalent to a DFA with at most $2^n$ states (Rabin and Scott, 1959).</td></tr>
+      </tbody>
+    </table>
+    <ul class="maths-refs">
+      <li>M. O. Rabin, D. Scott, <i>Finite automata and their decision problems</i>, IBM J. Res. Dev. 3(2):114–125, 1959, <a href="https://doi.org/10.1147/rd.32.0114">doi:10.1147/rd.32.0114</a>.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Powerset_construction">Powerset construction</a> and <a href="https://en.wikipedia.org/wiki/Nondeterministic_finite_automaton">Nondeterministic finite automaton</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+

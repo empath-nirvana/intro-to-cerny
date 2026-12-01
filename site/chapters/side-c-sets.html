@@ -1,0 +1,223 @@
+<header class="chapter-head">
+  <p class="chapter-num">Side trip C</p>
+  <h1>Two machines side by side, and machines whose states are sets</h1>
+  <p class="chapter-lede"><strong>This side trip is optional.</strong> The book is complete without it. Two constructions that every textbook on machines has. The first is the idea behind the pairs of <a href="#s5-3">Section 2.3</a>. The second is the idea behind the map of sets of <a href="#s5-2">Section 2.2</a>. Both use yes-or-no machines of side trip A, and they say what you need to know if you skipped it.</p>
+</header>
+
+<section class="section" data-id="s4-2" data-title="Two machines side by side">
+<h2><span class="sec">C.1</span>Two machines side by side</h2>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>Two machines read the same word, letter by letter. The left one says yes when the word contains an even number of <span class="w">a</span>s. The right one is the machine of <a href="#s3-2">Section A.2</a>: it says yes when the word ends in <span class="w">ab</span>. (If you skipped side trip A: each machine starts at the state with the short grey arrow, and it says yes to a word when the word leaves its token on a double circle.) Find a word to which both say yes. Then find the shortest one. Last, try to visit every cell of the grid under the machines with a single word.</p>
+</aside>
+
+<figure class="fig">
+  <div data-product><script type="application/json">
+  {"title": "Two machines, one word",
+   "left": {"title": "Even number of a's", "states": ["E", "O"], "layout": "line",
+            "letters": {"a": [1, 0], "b": [0, 1]}, "start": 0, "accept": [0]},
+   "right": {"title": "Ends in ab", "letters": {"a": [1, 1, 1], "b": [0, 2, 0]}, "start": 0, "accept": [2]}}
+  </script></div>
+  <figcaption><b>Figure C.1.</b> Each key moves both tokens. The grid has one row for each state of the left machine and one column for each state of the right machine. The dot in the grid shows the two tokens at once.</figcaption>
+</figure>
+
+<details class="pause">
+  <summary>What is the shortest word to which both machines say yes? How many cells of the grid can be visited?</summary>
+  <div class="pause-body">
+    <p>The shortest is <span class="w">aab</span>. It ends in <span class="w">ab</span> and has two <span class="w">a</span>s. The only word of length 2 that ends in <span class="w">ab</span> is <span class="w">ab</span> itself, with one <span class="w">a</span>, so nothing shorter works.</p>
+    <p>All six cells can be visited. The word <span class="w">abbab</span> does it in five letters.</p>
+  </div>
+</details>
+
+<p>While you played, you were watching two tokens. The grid shows that they can be seen as one. At each moment the pair of tokens is in one cell: the row says where the left token is, the column says where the right token is. A letter moves the pair from one cell to another, and the cell it moves to depends only on the cell it is in. So the grid is itself a machine, with the cells as its states.</p>
+
+<div class="defn">
+  <span class="box-label">The grid machine</span>
+  <p>Take two machines that read the same letters. Run them side by side, as one <strong class="term">grid machine</strong>. A state of the grid machine is a cell: a state of the first machine together with a state of the second. A letter moves both parts at once, each along its own machine's arrow.</p>
+  <p>To count the cells, multiply. Two states and three states give $2 \times 3 = 6$ cells. The start state of the grid machine is the cell of the two start states.</p>
+</div>
+
+<p>When the grid machine says yes is up to us. Shade the cells where <em>both</em> parts are on a yes-state, and the grid machine says yes to the words to which both machines say yes. Shade the cells where <em>at least one</em> part is on a yes-state, and it says yes to the words to which at least one machine says yes. The button under the grid switches between the two.</p>
+
+<h3>Why the precision matters</h3>
+
+<p>The number of states is $2 \times 3 = 6$, and not $2 + 3 = 5$. To answer both questions at the end of the word, the machine must know both states at every moment, and there are six combinations. Your word that visited every cell showed that all six can occur.</p>
+
+<p>The two machines must read the same letters. And the grid machine has one set of states with one rule of movement, which serves for "both" and for "at least one". Only the shading differs.</p>
+
+<h3>One machine, two tokens</h3>
+
+<p>The two machines may be the same machine. Then a cell of the grid is a pair of tokens on one diagram, moved by the same letters. The cells on the diagonal of the grid are special: there the two tokens stand on the same state. From a diagonal cell every letter leads to a diagonal cell, because two tokens on one state move together from then on.</p>
+
+<p>So "bring two tokens together" means "reach the diagonal of the grid". The pair test of <a href="#s5-3">Section 2.3</a> is a statement about this grid: a machine can be reset exactly when the diagonal can be reached from every cell.</p>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>In Figure C.1, how many cells are shaded when the rule is "both accept"? How many when the rule is "at least one accepts"? Answer first, then check with the button.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>For "both": one cell, (E, 2). For "at least one": the whole row E, which has three cells, and the cell (O, 2). That is four cells.</p>
+      </details>
+    </li>
+    <li>
+      <p>Three machines with 2, 3 and 4 states read the same word. How many states does a machine need that follows all three?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Run the first two side by side. That grid machine has $2 \times 3 = 6$ states. Then run it side by side with the third: $6 \times 4 = 24$ states.</p>
+      </details>
+    </li>
+    <li>
+      <p>Not every cell need be reachable. Run the left machine of Figure C.1 side by side with itself. Both tokens start in E. Which cells can the pair reach?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Only (E, E) and (O, O). Both tokens read the same word from the same start, so they are always on the same state. The grid machine has four states, and two of them are never used. The grid has a cell for every pair. How many of them occur depends on where you start.</p>
+      </details>
+    </li>
+    <li>
+      <p>Take the round building of <a href="#s2-1">Section 1.2</a> twice, side by side. The grid has 16 cells. (a) How many are on the diagonal? (b) Which cells off the diagonal does the letter <span class="w">b</span> send onto the diagonal? (c) Does the letter <span class="w">a</span> ever send a cell off the diagonal onto it?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>(a) Four: (0,0), (1,1), (2,2), (3,3).</p>
+        <p>(b) The cells (3, 0) and (0, 3). The letter <span class="w">b</span> sends room 3 to room 0 and keeps room 0, so both tokens end in room 0.</p>
+        <p>(c) Never. The letter <span class="w">a</span> only rearranges the rooms, so two tokens in different rooms stay in different rooms.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s4-2">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>grid machine</td><td>The <b>product automaton</b> $\mathscr{A} \times \mathscr{B}$: states $Q_A \times Q_B$ and $(p, q) \cdot a = (p \cdot a,\, q \cdot a)$.</td></tr>
+        <tr><td>both machines say yes</td><td>Accepting states $F_A \times F_B$: the product recognizes the intersection $L_A \cap L_B$. With "at least one" it recognizes the union $L_A \cup L_B$.</td></tr>
+        <tr><td>One machine, two tokens</td><td>The square $\mathscr{A} \times \mathscr{A}$.</td></tr>
+        <tr><td>diagonal</td><td>$\Delta = \{\, (q, q) : q \in Q \,\}$, which is closed under all letters. The pair criterion: $\mathscr{A}$ is synchronizing if and only if from every $(p, q)$ some word leads into $\Delta$.</td></tr>
+      </tbody>
+    </table>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/Deterministic_finite_automaton">Deterministic finite automaton</a> and <a href="https://en.wikipedia.org/wiki/Semiautomaton">Semiautomaton</a> (Wikipedia).</li>
+      <li><a href="https://en.wikipedia.org/wiki/Regular_language">Regular language</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s4-3" data-title="Machines whose states are sets">
+<h2><span class="sec">C.2</span>Machines whose states are sets</h2>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>Here is the machine with a choice from <a href="#s3-4">Section A.4</a>. If you skipped that section, read it first. It is short. This time nobody chooses. When a token stands on a state with two arrows for the letter, it splits and follows both. When it stands on a state with no arrow, it disappears. Before each press, predict which circles will hold a token afterwards. How many different patterns of tokens can you produce? Which words leave a token on the double circle?</p>
+</aside>
+
+<figure class="fig">
+  <div data-nfa><script type="application/json">
+  {"title": "Tokens that split", "mode": "tokens", "layout": "line",
+   "letters": {"a": [[0, 1], [2], []], "b": [[0], [2], []]}, "start": [0], "accept": [2]}
+  </script></div>
+  <figcaption><b>Figure C.2.</b> The machine of Figure A.7 with every choice followed at once. The figure collects the patterns of tokens you have seen.</figcaption>
+</figure>
+
+<details class="pause">
+  <summary>How many patterns are there? Guess what decides the pattern after a long word.</summary>
+  <div class="pause-body">
+    <p>Four: $\{0\}$, $\{0,1\}$, $\{0,2\}$ and $\{0,1,2\}$. You cannot produce any other.</p>
+    <p>For a word of at least two letters, the pattern depends only on its last two letters. After <span class="w">bb</span> it is $\{0\}$, after <span class="w">ba</span> it is $\{0,1\}$, after <span class="w">ab</span> it is $\{0,2\}$, and after <span class="w">aa</span> it is $\{0,1,2\}$. A token is on the double circle, state 2, exactly when the second letter from the end is <span class="w">a</span>.</p>
+  </div>
+</details>
+
+<p>The tokens are the dashed rings of Figure A.7: at each moment they mark every state in which some sequence of choices could have left the machine. The answer for a word is yes when at least one token is on a yes-state at the end.</p>
+
+<p>Now look at the patterns themselves. From a given pattern, a letter always leads to the same next pattern. Nothing is left to choice. So the patterns are the states of a new machine, and this machine has no choices.</p>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "run", "title": "The machine whose states are patterns",
+   "states": ["0", "01", "02", "012"],
+   "letters": {"a": [1, 3, 1, 3], "b": [0, 2, 0, 2]},
+   "start": 0, "accept": [2, 3], "input": true, "examples": ["baab", "abb", "aba", "bab"]}
+  </script></div>
+  <figcaption><b>Figure C.3.</b> Each state stands for a pattern of tokens in Figure C.2: the state 02 is the pattern $\{0, 2\}$. A state is a yes-state when its pattern contains state 2. Run the same word in both figures and compare.</figcaption>
+</figure>
+
+<div class="defn">
+  <span class="box-label">The machine whose states are sets</span>
+  <p>Take a machine in which a state may have several arrows, or none, for a letter. Build a new machine. Each state of the new machine is a set of states of the old one. A letter sends a set to the set of all states that some arrow with that letter reaches from some state in it. A set is a yes-state if it contains a yes-state of the old machine.</p>
+  <p>The new machine has exactly one arrow for each state and each letter. It says yes to the same words as the machine we began with.</p>
+</div>
+
+<p>This is the machine without choices that <a href="#s3-4">Section A.4</a> promised. How many states can it have? In a set, each state of the old machine is either in or out. So a machine with 3 states has $2 \times 2 \times 2 = 8$ sets of states, and each extra state doubles the number. This count includes the set with nothing in it. The new machine can never have more states than that. In our example there are 8 sets, and only 4 of them are ever reached.</p>
+
+<h3>Why the precision matters</h3>
+
+<p><strong>The doubling can really happen.</strong> The machine of Figure C.2 has 3 states and its version without choices has 4. Could a cleverer machine without choices do the same job with 3? No. Take the four words <span class="w">aa</span>, <span class="w">ab</span>, <span class="w">ba</span>, <span class="w">bb</span>, and suppose two of them led a machine without choices to the same state. If the two words differ in their first letter, one of them should get a yes and the other a no, and one state cannot do both. If they differ only in their second letter, feed one more letter to both. The machine is still in one state for both, and now their second letters from the end differ. So four states are needed. With "the third letter from the end" in place of "the second", the same argument needs 8 states, while the machine with a choice has only 4. Each step further from the end doubles the first number and adds only one to the second.</p>
+
+<p><strong>Sets can grow here.</strong> In <a href="#s2-3">Section 1.3</a> a set of possible states never grew. Here the first <span class="w">a</span> turns $\{0\}$ into $\{0, 1\}$. The difference is the choice: there, each token had exactly one arrow to follow.</p>
+
+<h3>The same idea for the machines of this book</h3>
+
+<p>For a machine with exactly one arrow for each state and letter, all this looks pointless: one token stays one token. It becomes useful as soon as you do not know where the machine starts. Put a token on every state and follow the set. This is what the ghosts of the prologue did, and what the dots of the round building did. The states of that machine of sets are sets of states of the machine. A letter sends a set to the set of states where its tokens land. The sets never grow.</p>
+
+<p>You have walked through such machines of sets already. They are the maps of sets of <a href="#s5-2">Section 2.2</a>: the map under the fog train, and the landscape of the round building. Solving a puzzle means walking from the top of its map to the bottom.</p>
+
+<aside class="background">
+  <span class="box-label">Background</span>
+  <h3>Read more</h3>
+  <ul>
+    <li><a href="https://en.wikipedia.org/wiki/Powerset_construction">Powerset construction</a> and <a href="https://en.wikipedia.org/wiki/Nondeterministic_finite_automaton">Nondeterministic finite automaton</a> on Wikipedia</li>
+  </ul>
+</aside>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>Can the pattern with no token at all occur in Figure C.2?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>No. State 0 has an arrow to itself for both letters, and the first token starts there. So there is always a token on state 0.</p>
+      </details>
+    </li>
+    <li>
+      <p>Build the machine with choices for "the third letter from the end is <span class="w">a</span>", as in the exercise of <a href="#s3-4">Section A.4</a>. It has 4 states. How many patterns of tokens can occur? What would the numbers be for "the tenth letter from the end"?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Eight patterns: state 0 always holds a token, and each of the states 1, 2, 3 holds one or not, according to the last three letters. That gives $2 \times 2 \times 2 = 8$. For the tenth letter from the end the machine with choices has 11 states. The machine without choices needs ten 2s multiplied together, which is 1024.</p>
+      </details>
+    </li>
+    <li>
+      <p>The round building of <a href="#s2-3">Section 1.3</a> has four rooms, so it has $2 \times 2 \times 2 \times 2 = 16$ sets of rooms. One of them has no room in it, and that leaves 15. Starting with a dot in every room, how many of these 15 sets do you think can be reached by some word? Explore in <a href="#s2-3">Figure 1.6</a> before you answer.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>All 15. The round building wastes nothing: every set of rooms with at least one room in it is the set of possible rooms after some word. <a href="#s5-2">Section 2.2</a> draws all of them.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s4-3">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>The machine whose states are sets</td><td>The <b>powerset construction</b> (subset construction): from an NFA with states $Q$, a DFA whose states are subsets of $Q$, with $S \cdot a = \bigcup_{q \in S} \delta(q, a)$.</td></tr>
+        <tr><td>each extra state doubles the number</td><td>At most $2^n$ subsets: <span class="mval" data-f="words" data-k="2" data-l="3">8</span> for $n = 3$. The bound can be reached.</td></tr>
+        <tr><td>the second letter from the end</td><td>The language of words whose $k$-th letter from the end is $a$: an NFA with $k + 1$ states recognizes it, and every DFA for it has at least $2^k$ states.</td></tr>
+        <tr><td>machines of sets</td><td>For a complete deterministic automaton the construction, started from all subsets, gives the <b>power automaton</b> $\mathcal{P}(\mathscr{A})$ of <a href="#s5-2">Section 2.2</a>.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p><b>Who.</b> The construction and the equivalence of NFA and DFA are due to Rabin and Scott (1959).</p>
+    </div>
+    <ul class="maths-refs">
+      <li>M. O. Rabin, D. Scott, <i>Finite automata and their decision problems</i>, IBM J. Res. Dev. 3(2):114–125, 1959, <a href="https://doi.org/10.1147/rd.32.0114">doi:10.1147/rd.32.0114</a>.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Powerset_construction">Powerset construction</a> and <a href="https://en.wikipedia.org/wiki/Nondeterministic_finite_automaton">Nondeterministic finite automaton</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+

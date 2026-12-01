@@ -1,0 +1,12 @@
+states  price list added up  (n^3-n)/6  conjectured  difference  ratio
+2  1  1  1  0  1.00
+3  4  4  4  0  1.00
+4  10  10  9  1  1.11
+5  20  20  16  4  1.25
+6  35  35  25  10  1.40
+10  165  165  81  84  2.04
+100  166650  166650  9801  156849  17.00
+the two counts of Chapter 2 (Sections 2.2 and 2.4) are never smaller than the price-list sum, 2 to 200 states: true
+first size where the proved number is more than twice the conjectured one: 10
+one sixth = 0.1667; 0.16539 is 0.77% smaller
+five rooms, a walks round, every b: 3125 tables, 3005 can be reset, longest shortest reset word 16, reached by 5

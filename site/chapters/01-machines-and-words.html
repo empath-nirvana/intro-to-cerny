@@ -1,0 +1,444 @@
+<header class="chapter-head">
+  <p class="chapter-num">Chapter 1</p>
+  <h1>Machines and words</h1>
+  <p class="chapter-lede">A machine with a memory so small that you can draw all of it. First we read it as a table and as a diagram. Then we press its buttons one after another, which makes a word. We follow one token, then all the tokens at once.</p>
+</header>
+
+<section class="section" data-id="s1-2" data-title="A machine, as a table and as a diagram">
+<h2><span class="sec">1.1</span>A machine, as a table and as a diagram</h2>
+
+<p>In the prologue every puzzle became a drawing of dots and arrows. This section looks at such a drawing more closely: first one button at a time, and then all the buttons together.</p>
+
+<h3>One button</h3>
+
+<p>Here are the two tools of the belt, each drawn on its own. The states before the tool are on the left, and the states after it are on the right.</p>
+
+<figure class="fig">
+  <div class="map-row">
+    <div data-map><script type="application/json">{"letter": "t", "map": [1, 2, 3, 0], "states": ["→", "↓", "←", "↑"]}</script></div>
+    <div data-map><script type="application/json">{"letter": "g", "map": [0, 2, 2, 2], "states": ["→", "↓", "←", "↑"]}</script></div>
+  </div>
+  <figcaption><b>Figure 1.1.</b> Turn (t) and Gate (g) of the prologue, drawn as arrows. Each state on the left has exactly one arrow leaving it. A state on the right may receive several arrows, or none.</figcaption>
+</figure>
+
+<p>Arrows can <strong>collide</strong>: under Gate, three arrows arrive at the state ←. When two different states are sent to the same state, the button has erased the difference between them. This is what the gate did to the two sideways pegs. Under Turn no two arrows collide, and every state receives exactly one arrow. A button like that <strong class="term">only rearranges</strong> the states: it erases nothing, so it can never make the number of possibilities smaller.</p>
+
+<h3>All the buttons together</h3>
+
+<p>Think of the turnstile at a station entrance. It has two states, locked (L) and unlocked (U), and two letters, a coin (<span class="w">c</span>) and a push (<span class="w">p</span>). A coin unlocks it, and a coin dropped into an unlocked turnstile is wasted. A push locks it again, and pushing a locked turnstile does nothing. All of this fits in a table with one row for each state and one column for each letter.</p>
+
+<div class="table-wrap">
+<table class="ttable">
+  <thead><tr><th>state</th><th><span class="w">c</span> (coin)</th><th><span class="w">p</span> (push)</th></tr></thead>
+  <tbody>
+    <tr><th>L</th><td>U</td><td>L</td></tr>
+    <tr><th>U</th><td>U</td><td>L</td></tr>
+  </tbody>
+  <caption>The turnstile's table. Row L, column c reads: from locked, a coin leads to unlocked.</caption>
+</table>
+</div>
+
+<p>A table says the same thing as a drawing of dots and arrows. Each entry of the table is one arrow, and each column of the table is one button. The drawing is easier on the eye. The table is easier to check, since an empty cell would show at once.</p>
+
+<aside class="tryit">
+  <span class="box-label">Try it</span>
+  <p>In the next figure the table is live: press a cell and its arrow moves. Build a machine with three states in which button <span class="w">a</span> sends every state to state 0, and button <span class="w">b</span> moves 0 to 1, 1 to 2 and 2 back to 0. Then test it with the buttons. If you built it correctly, one press of <span class="w">a</span> leaves a single dot.</p>
+</aside>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "title": "Build a machine", "arrows": "all", "edit": true,
+   "letters": {"a": [0, 1, 2], "b": [0, 1, 2]}}
+  </script></div>
+  <figcaption><b>Figure 1.2.</b> A table and a diagram that stay in step. At the start every arrow is a loop: both buttons do nothing.</figcaption>
+</figure>
+
+<div class="defn">
+  <span class="box-label">What a machine is</span>
+  <p>A <strong class="term">machine</strong> consists of three things:</p>
+  <ul>
+    <li>a set of <strong>states</strong>, which you could finish counting;</li>
+    <li>a set of <strong>letters</strong>, which you could also finish counting;</li>
+    <li>a <strong>rule</strong> that gives, for each state and each letter, exactly one next state.</li>
+  </ul>
+  <p>Experts call it an automaton.</p>
+</div>
+
+<p>The words <em>exactly one</em> matter. Every state has exactly one arrow for every letter: no cell of the table is empty, and no cell holds two states. So what happens next is always fixed by the present state and the letter. The Černý conjecture is about machines like this, with no missing arrows and no choices.</p>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>Counting machines. Fix two states and two letters. How many different tables are there? How many for three states and two letters?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>A table for two states and two letters has 4 cells, and each cell holds one of 2 states. That gives $2 \times 2 \times 2 \times 2 = 16$ tables. A table for three states and two letters has 6 cells, and each cell holds one of 3 states. That gives $3 \times 3 \times 3 \times 3 \times 3 \times 3 = 729$ tables. These are the machines you can build in Figure 1.2. The rule is always the same: count the cells, and multiply the number of states by itself once for each cell. For four states and two letters there are 8 cells, and the count is already 65 536.</p>
+      </details>
+    </li>
+    <li>
+      <p>In Figure 1.2, build a machine in which both buttons only rearrange the states, and neither leaves every state where it is. Press buttons for a while. Can you ever get down to fewer than three dots?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>One choice: <span class="w">a</span> moves 0 to 1, 1 to 2 and 2 to 0, and <span class="w">b</span> swaps 0 and 1 and keeps 2. You never get fewer than three dots. Neither button has two arrows that collide, so three dots always land on three different states.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s1-2">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>machine</td><td>A complete deterministic finite automaton $\mathscr{A} = (Q, \Sigma, \delta)$: a finite set $Q$ of states, a finite alphabet $\Sigma$, and a <b>transition function</b> $\delta : Q \times \Sigma \to Q$. One writes $q \cdot a$ for $\delta(q, a)$.</td></tr>
+        <tr><td>table</td><td>The <b>transition table</b>: the values $\delta(q, a)$, one row for each state and one column for each letter.</td></tr>
+        <tr><td>exactly one next state</td><td>$\delta$ is a function defined on all of $Q \times \Sigma$. <b>Deterministic</b>: at most one next state. <b>Complete</b>: at least one.</td></tr>
+        <tr><td>Arrows can collide</td><td>The map $q \mapsto q \cdot a$ is not injective: $p \cdot a = q \cdot a$ for some $p \ne q$.</td></tr>
+        <tr><td>only rearranges the states</td><td>The letter acts as a <b>permutation</b> of $Q$.</td></tr>
+        <tr><td>Counting machines</td><td>There are $n^{nk}$ transition tables with $n$ states and $k$ letters: <span class="mval" data-f="tables" data-n="2" data-k="2">16</span>, <span class="mval" data-f="tables" data-n="3" data-k="2">729</span> and <span class="mval" data-f="tables" data-n="4" data-k="2">65 536</span> for $k = 2$ and $n = 2, 3, 4$.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p>A letter that is not a permutation has <b>deficiency</b> $n - |Q \cdot a| \ge 1$. On a finite set a map is injective exactly when it is surjective, so "no two arrows collide" and "every state receives an arrow" say the same thing.</p>
+    </div>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/Deterministic_finite_automaton">Deterministic finite automaton</a> and <a href="https://en.wikipedia.org/wiki/Semiautomaton">Semiautomaton</a> (Wikipedia).</li>
+      <li><a href="https://en.wikipedia.org/wiki/Image_(mathematics)">Image</a> and <a href="https://en.wikipedia.org/wiki/Permutation">Permutation</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s2-1" data-title="Words">
+<h2><span class="sec">1.2</span>Words</h2>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>A lock knows two letters, <span class="w">a</span> and <span class="w">b</span>. It opens on exactly one sequence of three letters, and it tells you nothing except "open" or "locked". Type sequences into the box until it opens. Then ask: if you are as unlucky as possible, how many sequences must you try? Check your answer with codes of four and five letters.</p>
+</aside>
+
+<figure class="fig">
+  <div data-lock><script type="application/json">
+  {"title": "A lock with two buttons", "letters": "ab", "length": 3, "lengths": [3, 4, 5]}
+  </script></div>
+  <figcaption><b>Figure 1.3.</b> Every sequence you try is listed under the box. <em>New lock</em> picks a new secret code.</figcaption>
+</figure>
+
+<details class="pause">
+  <summary>How many different sequences of three letters are there? Of four? Of five?</summary>
+  <div class="pause-body">
+    <p>For the first letter there are 2 choices. For each of them there are 2 choices for the second letter, and again 2 for the third. That is $2 \times 2 \times 2 = 8$ sequences. With four letters there are 16, and with five there are 32. Each extra letter doubles the number.</p>
+  </div>
+</details>
+
+<p>The sequences you typed into the lock have a name. One letter after another makes a <strong class="term">word</strong>. The codes you tried, such as <span class="w">aba</span>, were words. So was <span class="w">gtg</span>, the answer of the belt. A word here is any row of letters, as short or as long as you like, as long as it ends. It need not mean anything in any language. The <strong class="term">length</strong> of a word is its number of letters, repeats included: the length of <span class="w">gtg</span> is 3.</p>
+
+<p>From here to the end of this chapter the figures and puzzles have no buttons for the letters. You type a word instead, as you did for the lock.</p>
+
+<div class="claim">
+  <span class="box-label">Counting words</span>
+  <p>With two letters there are 2 words of length 1, then 4 of length 2, then 8 of length 3. Each extra place doubles the number.</p>
+  <p>With three letters each extra place triples it: 3, then 9, then 27. The rule is the same for any number of letters. Multiply the number of letters by itself, once for each place in the word.</p>
+</div>
+
+<details class="pause">
+  <summary>Why the precision matters: the lock with a code of 20 letters. Could you open it by trying everything?</summary>
+  <div class="pause-body">
+    <p>Start from 2 and double nineteen times. There are 1 048 576 words of length 20. At one try a second that is about twelve days without sleep. The number of words grows so fast with the length that "try all words" stops being a method almost at once. Much of this book is about finding a good word without trying them all.</p>
+  </div>
+</details>
+
+<h3>A word acts</h3>
+
+<p>The robot from the prologue has moved to a harder building. Four rooms, numbered 0, 1, 2, 3, are arranged in a ring. For now the lights are on, and you can see the robot: it is in room 2.</p>
+
+<p>You can radio it two commands, and it will obey without replying.</p>
+
+<ul>
+  <li>Command <span class="w">a</span>: walk clockwise into the next room. From room 3 this leads to room 0.</li>
+  <li>Command <span class="w">b</span>: use the chute. Only room 3 has a chute, and it drops into room 0. In the other rooms there is no chute and the robot stays where it is.</li>
+</ul>
+
+<aside class="tryit">
+  <span class="box-label">Try it</span>
+  <p>Bring the robot from room 2 to room 0 with as few commands as you can. Then find a second way that is just as short. Each letter acts as you type it, and deleting a letter takes it back.</p>
+</aside>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "run", "title": "One robot, lights on", "family": "cerny", "n": 4, "start": 2, "input": true}
+  </script></div>
+  <figcaption><b>Figure 1.4.</b> The round building. Blue arrows show command a, red arrows command b. The solid dot is the robot. The line under the word box records the rooms it passes through.</figcaption>
+</figure>
+
+<aside class="tryit">
+  <span class="box-label">And a second question</span>
+  <p>Does the order of the commands matter? In the next figure the robot starts in room 3. Type <span class="w">ab</span>. Clear the box and type <span class="w">ba</span>. Before each run, predict where the robot will end.</p>
+</aside>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "run", "title": "The robot starts in room 3", "family": "cerny", "n": 4, "start": 3, "examples": ["ab", "ba"]}
+  </script></div>
+  <figcaption><b>Figure 1.5.</b> The same building. Type a word to watch it run.</figcaption>
+</figure>
+
+<details class="pause">
+  <summary>What did you find?</summary>
+  <div class="pause-body">
+    <p>From room 2, two commands are enough, and there are two ways: <span class="w">aa</span> walks through room 3 to room 0, and <span class="w">ab</span> walks to room 3 and takes the chute. One command is not enough.</p>
+    <p>From room 3, the word <span class="w">ab</span> ends in room 0: the robot walks to room 0, and there is no chute there. The word <span class="w">ba</span> ends in room 1: the robot drops to room 0 and then walks on. The order matters.</p>
+  </div>
+</details>
+
+<p>A word acts on a state one letter at a time. We say that the word <em>sends</em> the state to the state reached after all its letters have been applied in order. You have just found that <span class="w">aa</span> sends room 2 to room 0, and so does <span class="w">ab</span>.</p>
+
+<p>For numbers, $3 \times 5$ and $5 \times 3$ are the same. For words they are not: <span class="w">ab</span> sends room 3 to room 0, and <span class="w">ba</span> sends it to room 1. So we must fix an order and keep to it. In this book words are always read from left to right, and the first letter acts first.</p>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>A lock has three buttons and a code of four letters. How many tries can it take at worst?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Each of the four places can hold any of three letters, so it can take $3 \times 3 \times 3 \times 3 = 81$ tries.</p>
+      </details>
+    </li>
+
+    <li>
+      <p>In the round building, where does the word <span class="w">aab</span> send room 1? Where does it send room 2? Check with Figure 1.4.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>From room 1 the robot goes 1, 2, 3, 0. From room 2 it goes 2, 3, 0, 0. Both end in room 0. Two different rooms have been sent to the same room, which is the subject of the next section.</p>
+      </details>
+    </li>
+
+    <li>
+      <p>Find a word that sends every room of the round building back to itself.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p><span class="w">aaaa</span> walks every robot once round the ring. Four commands have been sent, and nothing has changed.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s2-1">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>word</td><td>An element of $\Sigma^*$, the set of all finite sequences of letters (the <b>free monoid</b> on $\Sigma$).</td></tr>
+        <tr><td>length</td><td>$|w|$, the number of letters of $w$, counted with repeats.</td></tr>
+        <tr><td>Counting words</td><td>There are $k^\ell$ words of length $\ell$ over $k$ letters: <span class="mval" data-f="words" data-k="2" data-l="3">8</span>, <span class="mval" data-f="words" data-k="2" data-l="4">16</span>, <span class="mval" data-f="words" data-k="2" data-l="5">32</span> for two letters, <span class="mval" data-f="words" data-k="3" data-l="4">81</span> for the lock of exercise 1, and <span class="mval" data-f="words" data-k="2" data-l="20">1 048 576</span> for $\ell = 20$.</td></tr>
+        <tr><td>the word sends the state</td><td>The action of letters extends to words: $q \cdot (ua) = (q \cdot u) \cdot a$. So every word $w$ defines a map $Q \to Q$, $q \mapsto q \cdot w$.</td></tr>
+        <tr><td>The order matters</td><td>Composition of maps is not commutative: in general $q \cdot ab \ne q \cdot ba$.</td></tr>
+        <tr><td>read from left to right</td><td>A <b>right action</b>: $q \cdot (uv) = (q \cdot u) \cdot v$. The first letter acts first.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p>The maps $q \mapsto q \cdot w$, for all words $w$, form the <b>transition monoid</b> of the automaton. It is a submonoid of the monoid of all maps $Q \to Q$. A reset word is a word whose map is constant.</p>
+    </div>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/Free_monoid">Free monoid</a> and <a href="https://en.wikipedia.org/wiki/Transformation_semigroup">Transformation semigroup</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s2-3" data-title="All tokens at once">
+<h2><span class="sec">1.3</span>All tokens at once</h2>
+
+<p>Now the lights of the round building go off, and the robot's sensors are dead. It could be in any of the four rooms. The commands are the same as before: <span class="w">a</span> walks clockwise into the next room, and <span class="w">b</span> uses the chute from room 3 to room 0 and does nothing in the other rooms.</p>
+
+<p>In the figure, a solid dot marks every room where the robot might be. At the start that is all four. When you type a letter, every dot obeys the command, sliding along its arrow.</p>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "title": "Where is the robot?", "family": "cerny", "n": 4, "moves": true}
+  </script></div>
+  <figcaption><b>Figure 1.6.</b> Blue arrows show command a, red arrows command b. The line under the word box records the set of possible rooms after each command, with a mark after each command that is explained below.</figcaption>
+</figure>
+
+<aside class="tryit">
+  <span class="box-label">Try it</span>
+  <p>Find a sequence of commands after which only one dot is left. It exists. It is longer than you might expect, so do not give up early, and delete letters freely.</p>
+</aside>
+
+<details class="pause">
+  <summary>Before you read on: which command is worth sending first, a or b? What does each do to the four dots?</summary>
+  <div class="pause-body">
+    <p>Command <span class="w">a</span> moves every dot one room round. Four dots in four rooms become four dots in four rooms. You have learned nothing.</p>
+    <p>Command <span class="w">b</span> moves the dot in room 3 down the chute to room 0, where there is already a dot. The two merge. Three possibilities are left: rooms 0, 1 and 2. That is progress.</p>
+    <p>But now <span class="w">b</span> is useless, because no dot is in room 3. You must first send <span class="w">a</span> a few times to bring a dot back to the chute, and you must do it so that a dot is waiting in room 0 when it drops.</p>
+  </div>
+</details>
+
+<h3>Keeping track of what might be true</h3>
+
+<p>The dots are a bookkeeping device, and they deserve a precise description.</p>
+
+<p>At each moment there is a set of rooms where the robot could be. A <strong class="term">set</strong> is a collection of things in which order does not matter and nothing is listed twice. We write it by listing its things between curly brackets. At the start the set is $\{0, 1, 2, 3\}$.</p>
+
+<p>When a command is sent, each room in the set is replaced by the room that the command leads to. If two rooms lead to the same room, that room appears once in the new set. Here is command <span class="w">b</span> acting on the starting set, drawn like the two tools in <a href="#s1-2">Figure 1.1</a>: before on the left, after on the right.</p>
+
+<figure class="fig">
+  <div class="map-row">
+    <div data-map><script type="application/json">{"letter": "b", "map": [0, 1, 2, 0], "occupied": [0, 1, 2, 3]}</script></div>
+    <div data-map><script type="application/json">{"letter": "a", "map": [1, 2, 3, 0], "occupied": [0, 1, 2]}</script></div>
+  </div>
+  <figcaption><b>Figure 1.7.</b> Left: command b applied to the set $\{0,1,2,3\}$. Rooms 0 and 3 collide, and the result is $\{0,1,2\}$. Right: command a applied to $\{0,1,2\}$. No two arrows collide, and the result $\{1,2,3\}$ still has three rooms. The faded arrow starts at a room that is not in the set, so it plays no part.</figcaption>
+</figure>
+
+<div class="defn">
+  <span class="box-label">The set after a letter</span>
+  <p>Take a set of states of a machine, and a letter. <strong class="term">The set after the letter</strong> is the set of all states that the letter sends the states of the set to.</p>
+  <p>For a word, <strong class="term">the set after the word</strong> is what you get by applying the letters of the word one after another.</p>
+</div>
+
+<p>In these words Figure 1.7 says two things. The set $\{0,1,2,3\}$ after <span class="w">b</span> is $\{0,1,2\}$. The set $\{0,1,2\}$ after <span class="w">a</span> is $\{1,2,3\}$. Typing a letter in Figure 1.6 replaces the set of solid dots by the set after that letter.</p>
+
+<p>Two simple facts govern everything that follows.</p>
+
+<div class="claim">
+  <span class="box-label">Two facts about the set after a letter</span>
+  <p><strong>The set never grows.</strong> Each state of the old set contributes one state to the new set, so the new set has at most as many states as the old one.</p>
+  <p><strong>It shrinks exactly when two of its states collide.</strong> The new set is smaller than the old one precisely when the letter sends two different states of the old set to the same state.</p>
+</div>
+
+<p>One letter never makes the set larger, so a whole word never does either. Along a word the size of the set can only go down or stay level.</p>
+
+<p>So sending a command never makes you less certain. Uncertainty can only stay the same or decrease. The whole game is to arrange collisions.</p>
+
+<p>The marks in the line under the word box of Figure 1.6 say which commands did that. They are the two kinds of move of <a href="#sp-2">Section P.3</a>: ✦ after a payoff move, which made the set smaller, and ↻ after a setup move, which kept its size. In the round building only <span class="w">b</span> can pay, and only when there are dots in room 3 and in room 0. Every <span class="w">a</span> is marked ↻, and yet without the <span class="w">a</span>s the second <span class="w">b</span> would never pay.</p>
+
+<details class="pause">
+  <summary>Why the precision matters: "the set never grows" was proved for machines with exactly one arrow per state and letter. Where did the proof use that?</summary>
+  <div class="pause-body">
+    <p>In the sentence "each state of the old set contributes one state to the new set". A state with two arrows for the same letter would contribute two states, and the set could grow. The optional <a href="#s4-3">side trip C.2</a> shows a machine where that happens.</p>
+  </div>
+</details>
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>In the round building, start with the set of all four rooms, $\{0,1,2,3\}$. Find the set of possible rooms after <span class="w">b</span>, after <span class="w">baaa</span> and after <span class="w">baaab</span>. Mark each of the five letters of <span class="w">baaab</span> as setup or payoff.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>After <span class="w">b</span> the set is $\{0,1,2\}$. After <span class="w">baaa</span> it is $\{0,1,3\}$. After <span class="w">baaab</span> it is $\{0,1\}$. The sizes along the word are 4, 3, 3, 3, 3, 2. So the marks are ✦ ↻ ↻ ↻ ✦: two payoff moves, with three setup moves between them.</p>
+      </details>
+    </li>
+
+    <li>
+      <p>Find a word that is all setup and no payoff, however long you make it. Then find a state of affairs in which <span class="w">b</span> is a wasted move: it merges nothing and changes nothing.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Any word made only of <span class="w">a</span>s: <span class="w">a</span> only rearranges the rooms, so it never merges two dots. And <span class="w">b</span> changes nothing whenever no dot is in room 3. For example, right after a first <span class="w">b</span> the set is $\{0,1,2\}$, and a second <span class="w">b</span> leaves it as it is.</p>
+      </details>
+    </li>
+
+    <li>
+      <p>In the round building the word <span class="w">baaabaaab</span> leaves a single possible room. Type more letters after it. Can a second dot ever come back? Say why in one or two sentences.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>No. After <span class="w">baaabaaab</span> the set has one room. Each extra letter sends one room to one room, so the set keeps exactly one room. The same reason works in every machine.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s2-3">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>the round building</td><td>The Černý automaton $\mathscr{C}_4$ on $Q = \{0, 1, 2, 3\}$: $i \cdot a = i + 1 \bmod 4$; $3 \cdot b = 0$ and $i \cdot b = i$ for $i \ne 3$.</td></tr>
+        <tr><td>set</td><td>A <b>subset</b> $S \subseteq Q$.</td></tr>
+        <tr><td>the set after the letter</td><td>The <b>image</b> $S \cdot a = \{\, q \cdot a : q \in S \,\}$; for a word, $S \cdot w = \{\, q \cdot w : q \in S \,\}$.</td></tr>
+        <tr><td>The set never grows</td><td>$|S \cdot w| \le |S|$ for every subset $S$ and every word $w$.</td></tr>
+        <tr><td>two of its states collide</td><td>$|S \cdot a| &lt; |S|$ exactly when $a$ is not injective on $S$: $p \cdot a = q \cdot a$ for some $p \ne q$ in $S$.</td></tr>
+        <tr><td>a single possible room</td><td>$|Q \cdot w| = 1$. The number $|Q \cdot w|$ is the <b>rank</b> of $w$, and a reset word is a word of rank 1.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p>Along a word $w = a_1 a_2 \cdots a_\ell$ the ranks $|Q \cdot a_1 \cdots a_i|$ are non-increasing in $i$. For $w = baaab$ in $\mathscr{C}_4$ they are <span class="mquote">4, 3, 3, 3, 3, 2</span> (exercise 1).</p>
+      <p>Once $|S \cdot w| = 1$, every longer word $wv$ has $|S \cdot wv| = 1$ (exercise 3).</p>
+    </div>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/Image_(mathematics)">Image</a> and <a href="https://en.wikipedia.org/wiki/Permutation">Permutation</a> (Wikipedia).</li>
+      <li><a href="https://en.wikipedia.org/wiki/Synchronizing_word">Synchronizing word</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s2-4" data-title="Four puzzles with long answers">
+<h2><span class="sec">1.4</span>Four puzzles with long answers</h2>
+
+<p>A word is a plan: a list of moves, written down before the first one is made. So in these four puzzles you write the plan. They have no move buttons. Type one letter for each move; the letters are listed above the box. To take a move back, delete its letter. In the puzzles of the prologue the plans had at most five letters. These four need longer ones, and in three of them most of the letters are setup moves.</p>
+
+<p>Each puzzle can be switched to <em>Dots and arrows</em>. Some of these puzzles are easier to think about in the story, and some in the drawing. Try both.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="building-9" data-diagram="on"></div></figure>
+
+<details class="pause">
+  <summary>Before the next three: each of them has five or six places. Guess how many moves the hardest one needs.</summary>
+  <div class="pause-body">
+    <p>The lift needs 9 moves, the remote needs 9 and the lock needs 10. In each of them only three moves make the set of possibilities smaller. All the others are setup moves.</p>
+  </div>
+</details>
+
+<figure class="puzzle-fig"><div data-puzzle="elevator-6" data-diagram="on"></div></figure>
+
+<figure class="puzzle-fig"><div data-puzzle="remote-skip" data-diagram="on"></div></figure>
+
+<figure class="puzzle-fig"><div data-puzzle="lock-5" data-diagram="on"></div></figure>
+
+<p>Look at the coloured numbers under the finished lock. They read 3, 3, 2, 2, 2, 2, 2, 2, 2, 1: three payoff moves and seven setup moves. The number of payoff moves is at most one less than the number of places, because each payoff move removes at least one possibility. So a long answer is long because of its setup moves. How much setup can a puzzle force on you? That is the question the rest of the book is about.</p>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>Write the shortest answer of the stubborn lift as a word, with <span class="w">d</span> for Down 2 and <span class="w">u</span> for Up 3. Mark each letter as a payoff move or a setup move.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>The word is <span class="w">ddudududd</span>. The numbers of possible floors after each letter are 4, 2, 2, 2, 2, 2, 2, 2, 1. So the first two letters and the last one are payoff moves, and the six in between are setup moves.</p>
+      </details>
+    </li>
+    <li>
+      <p>In the stubborn lift, after two presses of <em>Down 2</em> the lift is on the ground floor or on floor 1. Why is this pair so hard to join?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Both buttons move two neighbouring floors together, as long as both can make the trip, so they stay neighbours. The pair must first be carried to floors 2 and 3. There <em>Up 3</em> lifts the lower one to floor 5 and leaves the upper one where it is. Now they are two floors apart, and two presses of <em>Down 2</em> bring both to floor 1.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s2-4">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>plan</td><td>A word fixed in advance. No information comes back while it is applied. In the terms of Moore (1956) this is an experiment without outputs.</td></tr>
+        <tr><td>payoff moves</td><td>Steps $S \to S \cdot a$ with $|S \cdot a| &lt; |S|$.</td></tr>
+        <tr><td>setup moves</td><td>Steps with $|S \cdot a| = |S|$.</td></tr>
+        <tr><td>one less than the number of places</td><td>A reset word has at most $n - 1$ payoff moves, since $|Q \cdot a_1 \cdots a_i|$ falls from $n$ to 1. A reset word of length $\ell$ has at least $\ell - (n - 1)$ setup moves.</td></tr>
+        <tr><td>How much setup can a puzzle force on you?</td><td>How large can $\rt(\mathscr{A})$ be for a synchronizing automaton with $n$ states? This is the question of the Černý conjecture.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p>The reset thresholds of the three long puzzles are <span class="mval" data-f="puzzle" data-id="elevator-6">9</span> (lift, $n = 6$), <span class="mval" data-f="puzzle" data-id="remote-skip">9</span> (remote, $n = 5$) and <span class="mval" data-f="puzzle" data-id="lock-5">10</span> (lock, $n = 5$). All are below $(n-1)^2$.</p>
+    </div>
+    <ul class="maths-refs">
+      <li>E. F. Moore, <i>Gedanken-experiments on sequential machines</i>, in <i>Automata Studies</i>, Annals of Mathematics Studies 34, Princeton Univ. Press, 1956, pp. 129–153.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Synchronizing_word">Synchronizing word</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>

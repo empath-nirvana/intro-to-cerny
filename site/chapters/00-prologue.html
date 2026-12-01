@@ -1,0 +1,489 @@
+<header class="chapter-head">
+  <p class="chapter-num">Prologue</p>
+  <h1>Puzzles in the dark</h1>
+  <p class="chapter-lede">Something is hidden and you are not allowed to look. All you can do is give orders. Can you still become certain where it is?</p>
+</header>
+
+<section class="section" data-id="sp-1" data-title="Lost in the dark">
+<h2><span class="sec">P.1</span>Lost in the dark</h2>
+
+<p>The TV screen has gone black. The TV still works: it is on one of its five channels, and the remote still changes them. You just cannot see which channel it is on.</p>
+
+<p>Your job is to be <strong>sure</strong> which channel the TV is on, without ever seeing the screen. Play first, and read on afterwards.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="remote-home" data-diagram="off"></div></figure>
+
+<details class="pause">
+  <summary>How can pressing buttons tell you anything, when the TV never answers?</summary>
+  <div class="pause-body">
+    <p>Press <em>Home</em>. Whatever channel the TV was on, it is on channel 1 now.</p>
+    <p>The TV never told you anything. You did not find out where it <em>was</em>. You made sure where it <em>is</em>.</p>
+  </div>
+</details>
+
+<h3>Thinking about every possibility at once</h3>
+
+<p>The picture shows what a careful thinker keeps in their head: a mark on <em>every</em> channel where the TV might be. At the start that is all five. When you press a button, every mark obeys it. Marks that land in the same place become one mark. You have won when only one mark is left.</p>
+
+<p>Above the buttons there is a switch with two sides.</p>
+
+<ul>
+  <li><strong>All possibilities</strong> is the view you have just used.</li>
+  <li><strong>One hidden TV</strong> shows the puzzle as it really is: one TV, on one channel, in the dark. <em>Peek</em> turns the light on for a moment, which a real black screen would not let you do. Try your answer there too: it works wherever the TV starts.</li>
+</ul>
+
+<p><em>Home</em> sends every channel to the same place, so one press is enough. A button like that is a reset button. Very few things in this book have one. In every other puzzle you must <em>build</em> a reset out of moves that are not resets.</p>
+
+<aside class="tryit">
+  <span class="box-label">Try it</span>
+  <p>Each puzzle counts your moves and gives stars. Three stars mean that no shorter answer exists. <em>Hint</em> helps when you are stuck, and <em>Show me</em> plays an answer. Now try the next three puzzles. In each of them, look for moves that make the number of possibilities smaller.</p>
+</aside>
+
+<figure class="puzzle-fig"><div data-puzzle="elevator-5" data-diagram="off"></div></figure>
+
+<figure class="puzzle-fig"><div data-puzzle="tilt-open" data-diagram="off"></div></figure>
+
+<figure class="puzzle-fig"><div data-puzzle="corridor-4" data-diagram="off"></div></figure>
+
+<details class="pause">
+  <summary>Nine squares on the tray took fewer moves than four rooms in the corridor. Why?</summary>
+  <div class="pause-body">
+    <p>In the corridor a command moves the robot one room, and only the robot at the wall is stopped. One possibility disappears per move, so four rooms need three moves.</p>
+    <p>On the tray one tilt sends three squares in a line to the same place. Nine possibilities become three, and a second tilt makes them one. How many moves a puzzle needs depends on what the moves do, not only on how many places there are.</p>
+  </div>
+</details>
+
+<p>Here is what the four puzzles had in common.</p>
+
+<ul>
+  <li>Something is in one of a few places, and you do not know which.</li>
+  <li>Each move sends each place to exactly one place. There is no luck in it.</li>
+  <li>When a move sends two places to the same place, two possibilities become one.</li>
+  <li>You have won when one possibility is left.</li>
+</ul>
+
+<p>In all four, every move of a good answer made the number of possibilities smaller. That will not last.</p>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>In the lift, find all answers with two presses. Then find an answer in which both buttons are used.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p><em>Up 2, Up 2</em> is the only answer with two presses. Many longer answers use both buttons, for example <em>Down 1, Up 2, Up 2</em>. Once you are certain, any further press keeps you certain.</p>
+      </details>
+    </li>
+    <li>
+      <p>In the corridor, is <em>Left, Left, Left</em> the only answer with three moves? Is there an answer with two?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p><em>Right, Right, Right</em> also works and ends in room 4. No other three moves work. Two moves are never enough: the possible robots in rooms 1 and 4 start three rooms apart, and one command brings them at most one room closer.</p>
+      </details>
+    </li>
+    <li>
+      <p>A corridor has ten rooms. How many moves does it need? What about a hundred rooms?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Nine moves, and ninety-nine. The two end rooms start as far apart as they can be, and each move closes the gap by one room at most. Pressing <em>Left</em> that many times does the job.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="sp-1">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>places</td><td>The <b>state set</b> $Q$, a finite set. Its size is written $n = |Q|$.</td></tr>
+        <tr><td>move</td><td>A <b>letter</b> $a$ of a finite <b>alphabet</b> $\Sigma$. It acts as a map $Q \to Q$, written $q \mapsto q \cdot a$.</td></tr>
+        <tr><td>possibilities</td><td>A <b>subset</b> $S \subseteq Q$. A move replaces it by its <b>image</b> $S \cdot a = \{\, q \cdot a : q \in S \,\}$.</td></tr>
+        <tr><td>reset button</td><td>A letter that acts as a <b>constant map</b>: $|Q \cdot a| = 1$.</td></tr>
+        <tr><td>answer</td><td>A <b>reset word</b> (also: synchronizing word): a finite sequence $w$ of letters with $|Q \cdot w| = 1$.</td></tr>
+        <tr><td>no shorter answer exists</td><td>The length of the answer is the <b>reset threshold</b> $\rt(\mathscr{A})$, the least length of a reset word.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p>The corridor with $n$ rooms has $\rt = n - 1$. A command changes the distance between two robots by at most one, and the two end rooms are $n - 1$ apart. This is the general answer to exercise 3.</p>
+    </div>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/Synchronizing_word">Synchronizing word</a> (Wikipedia).</li>
+      <li>M. V. Volkov, <i>Synchronizing automata and the Černý conjecture</i>, LATA 2008, LNCS 5196, pp. 11–27, <a href="https://doi.org/10.1007/978-3-540-88282-4_4">doi:10.1007/978-3-540-88282-4_4</a>. A survey; the notation of these panels follows it.</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s0-1" data-title="The belt without sensors">
+<h2><span class="sec">P.2</span>The belt without sensors</h2>
+
+<p>Puzzles like the ones you have just played are not only games. Factories meet them every day. Here is one from a factory floor. It is a little harder than the robot in the corridor, because for the first time one of the moves you need will not make the number of possibilities smaller.</p>
+
+<p>Picture a conveyor belt seen from above. Small square blocks ride along it, one at a time. Each block has a single peg sticking out of one side. Further down the line a machine will pick each block up by its peg, so the peg had better be where the machine expects it.</p>
+
+<p>The blocks were tipped onto the belt from a bin. A block's peg may point forwards along the belt, backwards, or to either side. Nobody knows which, and there is no camera to find out.</p>
+
+<p>You may bolt two simple tools onto the line, in any order and as many times as you like.</p>
+
+<ul>
+  <li><strong>Turn.</strong> A turntable gives the block a quarter turn clockwise, whatever its position.</li>
+  <li><strong>Gate.</strong> Two fixed rails, one on each side of the belt, form a gap just wide enough for the block's body. A peg that sticks out sideways catches on a rail and is dragged round until it trails behind the block. A peg that already points forwards or backwards slips through untouched.</li>
+</ul>
+
+<p>The puzzle shows the block with four ghostly pegs, one for each way it might be lying. They are the marks of <a href="#sp-1">Section P.1</a> again: one ghost for every possibility. When you apply a tool, every ghost moves as that tool would move it. Two ghosts that end up in the same place merge into one, because from then on those two possibilities can no longer be told apart and no longer need to be.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="belt-gate" data-diagram="off"></div></figure>
+
+<aside class="tryit">
+  <span class="box-label">Try it</span>
+  <p>Find a sequence of tools that leaves a single peg. Then look for the shortest such sequence. Use <em>Start again</em> as often as you like. While you play, watch the number of ghosts. Can you find a tool that makes it go <em>up</em>?</p>
+</aside>
+
+<details class="pause">
+  <summary>Before you read on: what happens if you only ever use Turn? What if you only ever use Gate?</summary>
+  <div class="pause-body">
+    <p>Turn alone never helps. It moves all four ghosts a quarter turn, and four ghosts a quarter turn apart are still four ghosts. You know nothing more than before.</p>
+    <p>Gate alone helps once. It sweeps the two sideways pegs to the back, so four possibilities become two: the peg points forwards or backwards. A second gate changes nothing, since neither of those pegs touches a rail.</p>
+    <p>The two tools must work together.</p>
+  </div>
+</details>
+
+<details class="pause">
+  <summary>Did the number of ghosts ever go up? Why not?</summary>
+  <div class="pause-body">
+    <p>It never does. A tool moves each ghost to exactly one new position. Four ghosts can land in four places, or in fewer if some of them land together. They can never land in more than four.</p>
+    <p>So the ghosts are a record of what you know. At every moment there is a set of orientations that are still possible. A tool can leave that set the same size or make it smaller. It cannot make it larger.</p>
+  </div>
+</details>
+
+<h3>Three tools are enough</h3>
+
+<p>Here is one answer: <strong>Gate, Turn, Gate</strong>. Press <em>Start again</em> and play it in the puzzle, one tool at a time.</p>
+
+<ol>
+  <li>The first gate sweeps both sideways pegs to the back. Two possibilities remain: forwards or backwards.</li>
+  <li>The turn changes those into the two sideways positions. Nothing has merged, yet the block is now set up for the gate.</li>
+  <li>The second gate sweeps both to the back again. One possibility remains.</li>
+</ol>
+
+<p>After these three tools the peg trails behind the block. This is true for every block, whichever way it fell onto the belt. To stand on the factory floor, switch the puzzle to <em>One hidden peg</em>: a single block lies in the dark, turned a random way. Send it through the three tools and press <em>Peek</em>. Do this a few times. Each block ends with its peg trailing.</p>
+
+<p>The line never measured anything. It did not need to: it arranged matters so that all four starting positions lead to the same final one.</p>
+
+<p>Could two tools do it? There are only four sequences of length two, and you can check each in the puzzle. None works. So three is the true minimum for this puzzle.</p>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>Check the claim that no sequence of two tools orients the block. There are four sequences to try: Gate Gate, Gate Turn, Turn Gate, Turn Turn. How many orientations remain after each?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Gate Gate leaves 2. Gate Turn leaves 2. Turn Gate leaves 2. Turn Turn leaves 4. A single gate can at best merge the two sideways pegs, and after one gate two pegs are left, so two tools can never reach one.</p>
+      </details>
+    </li>
+    <li>
+      <p>One rail of the gate breaks off. The remaining rail catches a peg pointing up in the picture and drags it to the back. Pegs in the other three positions pass untouched. Can the line still orient every block? How many tools does it need?</p>
+      <figure class="fig">
+        <div data-part><script type="application/json">
+        {"title": "A gate with one rail",
+         "tools": {"g": {"name": "Gate", "turn": [0, 0, 0, -90], "rails": ["top"]},
+                   "t": {"name": "Turn", "turn": [90, 90, 90, 90], "spin": true}}}
+        </script></div>
+      </figure>
+      <details class="answer"><summary>Answer</summary>
+        <p>Yes. Gate, Turn, Gate, Turn, Gate works and has five tools. Each gate now merges only two ghosts, and four ghosts need three merges, so at least three gates are needed. Between two gates there must be a turn, because a second gate straight after the first changes nothing. That gives at least five tools, so five is the minimum.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s0-1">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>ghosts</td><td>The elements of the image $Q \cdot w$ of the state set under the word $w$ applied so far.</td></tr>
+        <tr><td>tool</td><td>A letter $a \in \Sigma$.</td></tr>
+        <tr><td>the number of ghosts</td><td>The <b>rank</b> of the word: $|Q \cdot w|$. A reset word is a word of rank 1.</td></tr>
+        <tr><td>Turn alone never helps</td><td>Turn is a <b>permutation</b> of $Q$ (a bijection), so $|S \cdot t| = |S|$ for every subset $S$.</td></tr>
+        <tr><td>Gate alone helps once</td><td>Gate is an <b>idempotent</b> map: $q \cdot gg = q \cdot g$. Its rank is <span class="mval" data-f="rank" data-maps="[[0,2,2,2]]" data-main="no">2</span>, so its <b>deficiency</b> $n - |Q \cdot g|$ is <span class="mval" data-f="defect" data-maps="[[0,2,2,2]]" data-main="no">2</span>.</td></tr>
+        <tr><td>the true minimum</td><td>The reset threshold $\rt(\mathscr{A})$. For the belt it is <span class="mval" data-f="rtmaps" data-maps="[[1,2,3,0],[0,2,2,2]]">3</span>; with one rail broken off (exercise 2) it is <span class="mval" data-f="rtmaps" data-maps="[[1,2,3,0],[0,1,2,2]]">5</span>.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p><b>The number of ghosts never goes up.</b> For every subset $S$ and letter $a$, $|S \cdot a| \le |S|$, because $S \cdot a$ is the image of $S$ under a map. So the rank $|Q \cdot w|$ cannot increase when $w$ is made longer.</p>
+    </div>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/Synchronizing_word">Synchronizing word</a> (Wikipedia).</li>
+      <li><a href="https://en.wikipedia.org/wiki/Image_(mathematics)">Image</a> and <a href="https://en.wikipedia.org/wiki/Permutation">Permutation</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="sp-2" data-title="Moves that only get ready">
+<h2><span class="sec">P.3</span>Moves that only get ready</h2>
+
+<p>On the belt, the answer was Gate, Turn, Gate. The Turn in the middle merged nothing. Two ghosts went in and two came out. Yet without it the second gate would have done nothing at all.</p>
+
+<p>The next five puzzles are full of moves like that. Play them, and watch the little numbers that appear after each move: they count the possibilities that are left.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="cups-3" data-diagram="off"></div></figure>
+
+<details class="pause">
+  <summary>Which of your moves made the number smaller? What were the other moves for?</summary>
+  <div class="pause-body">
+    <p>The shortest answer is Tip, Round, Tip, and the numbers are 2, 2, 1. The first Tip joins two possibilities. After it the right-hand cup is certainly empty, so another Tip would be wasted. Round joins nothing. It carries a cup that might hide the ball to the right-hand end, where Tip can reach it.</p>
+  </div>
+</details>
+
+<div class="theme">
+  <span class="box-label">Two kinds of move</span>
+  <p>A <span class="tile payoff">✦ payoff move</span> makes the number of possibilities smaller. A <span class="tile setup">↻ setup move</span> leaves the number as it is and gets things ready for a payoff later.</p>
+  <p>In the puzzles a payoff move shows its number in green, and a setup move in amber. Setup moves look like wasted moves. They are where the thinking happens.</p>
+</div>
+
+<figure class="puzzle-fig"><div data-puzzle="building-6" data-diagram="off"></div></figure>
+
+<p>In the house every first move helps, and still no answer is made of payoff moves only. One setup move is needed, to carry possibilities to a wall that stops just one of them.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="train-5" data-diagram="off"></div></figure>
+
+<figure class="puzzle-fig"><div data-puzzle="lamps-3" data-diagram="off"></div></figure>
+
+<p>In the lamp puzzle nothing moves from place to place. What you do not know is a <em>pattern</em>: which lamps are on. The pale frames mark the patterns that are still possible. A possibility need not be a place. It can be any way that things might be.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="simon-5" data-diagram="off"></div></figure>
+
+<details class="pause">
+  <summary>In the last puzzle nothing was hidden. Why does it belong with the others?</summary>
+  <div class="pause-body">
+    <p>Look again at the robot puzzle of <a href="#sp-1">Section P.1</a>: four pale robots, all obeying the same command. Five players obeying Simon are the same thing, only real.</p>
+    <p>So there are two ways to tell every puzzle in this book. One hidden thing that might be in several places. Or one thing in <em>each</em> place, all moving together, that you want to bring to one spot. The moves and the answers are the same in both stories.</p>
+  </div>
+</details>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>In the fog train puzzle, explain why three moves cannot be enough.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Chug never joins two possibilities, so the answer must contain an Express. After the first Express the train is at A or at C. Another Express straight away only swaps A and C. One Chug puts the possible trains at B and D, and an Express from there sends them to C and A. So after the first Express at least two Chugs are needed before an Express can join the last two, and that makes four moves.</p>
+      </details>
+    </li>
+    <li>
+      <p>In the lamp puzzle, suppose there were five lamps on the turntable. How many patterns are there? How many moves would you need?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>There are 2 × 2 × 2 × 2 × 2 = 32 patterns. Every lamp must be snuffed once, and there must be a Turn between two Snuffs, so nine moves: five Snuffs and four Turns.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="sp-2">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>payoff move</td><td>A step $S \to S \cdot a$ with $|S \cdot a| &lt; |S|$: two states of $S$ have the same image. The literature has no fixed name for such a step; "payoff move" belongs to this book.</td></tr>
+        <tr><td>setup move</td><td>A step with $|S \cdot a| = |S|$: the letter $a$ is <b>injective</b> on $S$. The name "setup move" belongs to this book.</td></tr>
+        <tr><td>pattern</td><td>A state need not be a location. For $k$ lamps the state set is $\{\text{on}, \text{off}\}^k$, with $2^k$ states. Five lamps give <span class="mval" data-f="words" data-k="2" data-l="5">32</span> patterns.</td></tr>
+        <tr><td>all moving together</td><td>One word acts on all of $Q$ at once: the map $q \mapsto q \cdot w$. The set of possibilities is its image $Q \cdot w$.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p>A reset word of an automaton with $n$ states contains at most $n - 1$ payoff moves, since each lowers $|S|$ by at least one, from $n$ down to 1. All its other letters are setup moves.</p>
+    </div>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/Synchronizing_word">Synchronizing word</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="sp-3" data-title="Tubes, mazes and longer plans">
+<h2><span class="sec">P.4</span>Tubes, mazes and longer plans</h2>
+
+<p>Four more puzzles, none of them short. In all of them you will need setup moves. Look closely at how the first one is drawn.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="hamster-1" data-diagram="off"></div></figure>
+
+<p>The hamster's house has a den for every place where the hamster can be. Out of every den goes one blue tube and one red tube, or a wheel where a tube would lead straight back. A bell sends the hamster through the tube of that colour. Nothing else is in the picture, and nothing else is needed. Keep it in mind: the next section draws <em>every</em> puzzle this way.</p>
+
+<p>Now the marble tray of <a href="#sp-1">Section P.1</a>, which took two tilts. Somebody has glued three little walls onto it.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="tilt-walls" data-diagram="off"></div></figure>
+
+<p>Five tilts now, where two were enough before. A small change in the rules can make a puzzle much longer.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="cups-4" data-diagram="off"></div></figure>
+
+<figure class="puzzle-fig"><div data-puzzle="frog-ring-5" data-diagram="off"></div></figure>
+
+<details class="pause">
+  <summary>In the frog puzzle, count the green and the amber numbers of the shortest answer. What do you notice?</summary>
+  <div class="pause-body">
+    <p>The answer is Snake, Hop, Hop, Hop, Snake, and the numbers are 3, 3, 3, 3, 1. Two payoff moves and three setup moves. For the first time the setup moves are in the majority.</p>
+    <p>The snake can only reach two pads. After it has struck, the possible frogs sit on other pads, and you must walk them all the way round before the snake can do anything again. Keep that picture too. It comes back at the very end of the book.</p>
+  </div>
+</details>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>In the hamster house, which bell would you ring first, and why?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Either bell can start an answer, but only the red bell starts a shortest one: red, blue, red, blue. The first red bell joins two possibilities in den D: a hamster in A runs up to D, and a hamster in D runs in its wheel and stays. The blue bell then joins two more in den A, where two blue tubes end. Now the hamster is in A or in C. The second red bell is the setup move. It lifts a possible hamster from A up to D, and the blue tubes from D and from C both lead into A.</p>
+      </details>
+    </li>
+    <li>
+      <p>Write down the possible lily pads after each move of Snake, Hop, Hop, Hop, Snake.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Pads 3, 4, 5; then 4, 5, 1; then 5, 1, 2; then 1, 2, 3; then pad 3 alone. The last Snake joins three possibilities in one move.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="sp-3">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>den</td><td>A state $q \in Q$.</td></tr>
+        <tr><td>bell</td><td>A letter $a \in \Sigma$.</td></tr>
+        <tr><td>tube</td><td>A <b>transition</b> $q \xrightarrow{a} q \cdot a$: an edge of the transition graph, labelled by its letter.</td></tr>
+        <tr><td>wheel</td><td>A loop: a transition with $q \cdot a = q$. The state $q$ is a <b>fixed point</b> of the letter $a$.</td></tr>
+        <tr><td>how the first one is drawn</td><td>The <b>transition graph</b> (state diagram) of the automaton. Every state has exactly one outgoing edge for each letter.</td></tr>
+      </tbody>
+    </table>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/State_diagram">State diagram</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s0-3" data-title="One drawing that fits every puzzle">
+<h2><span class="sec">P.5</span>One drawing that fits every puzzle</h2>
+
+<p>The hamster house of <a href="#sp-3">Section P.4</a> was drawn with dens and tubes. Take away the hamster and the fur. Draw each den as a round dot and each tube as an arrow. What is left is a drawing made of dots and arrows, and every puzzle you have played has one.</p>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>The figure below has four dots and two buttons, and no story. A solid dot marks a possibility. Every solid dot obeys the button you press, by sliding along its arrow. Press buttons until one solid dot is left. Then ask yourself where you have seen this puzzle before.</p>
+</aside>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "title": "The block puzzle as a diagram",
+   "states": ["→", "↓", "←", "↑"],
+   "layout": [[68, 0], [0, 68], [-68, 0], [0, -68]],
+   "letters": {"t": [1, 2, 3, 0], "g": [0, 2, 2, 2]},
+   "names": {"t": "Turn", "g": "Gate"},
+   "demo": "gtg"}
+  </script></div>
+  <figcaption><b>Figure P.1.</b> The belt runs to the right, so → is a peg pointing forwards and ← a peg trailing behind. A solid dot marks an orientation that is still possible. Hover over a button to see that tool's arrows; press it to send every dot along its arrow. Tick <em>all arrows</em> to see both tools at once (t for Turn, g for Gate).</figcaption>
+</figure>
+
+<h3>The same puzzle, drawn differently</h3>
+
+<p>It is the block on the belt. Forget the belt for a moment and keep only what mattered. There were four situations the block could be in. There were two things we could do. For each situation and each tool, we knew exactly which situation came next.</p>
+
+<p>That information fits in one small diagram. Draw a dot for each orientation, labelled with the direction of the peg. For each tool, draw an arrow from each dot to the dot that the tool leads to. That is the figure you have just played with.</p>
+
+<p>Play <strong>Gate, Turn, Gate</strong> in it and compare with the belt of <a href="#s0-1">Section P.2</a>. It is the same puzzle. The solid dots are the ghosts.</p>
+
+<p>Mathematicians have names for the pieces of this picture.</p>
+
+<ul>
+  <li>Each situation the system can be in is a <strong class="term">state</strong>. Here the states are the four orientations.</li>
+  <li>Each thing we can do is a <strong class="term">letter</strong>. Here the letters are Turn and Gate. The name comes from the habit of writing a sequence of actions as a string of symbols, such as <span class="w">gtg</span>.</li>
+  <li>A sequence of letters is a <strong class="term">word</strong>.</li>
+  <li>A word that brings every state to one and the same state, as <span class="w">gtg</span> does, is a <strong class="term">reset word</strong>.</li>
+</ul>
+
+<p>This book is about reset words: when they exist, and how short they can be.</p>
+
+<h3>Every puzzle has its drawing</h3>
+
+<p>From now on every puzzle in the book has a switch above its picture: <em>Picture</em>, <em>Dots and arrows</em>, <em>Sets</em>. Here is a puzzle you know. Switch it to <em>Dots and arrows</em>. The picture fades and a dot stays where each cup was, so you can see which dot stands for which cup. Make a move, switch back, and check that the picture has made the same move. The third side of the switch, <em>Sets</em>, is explained in Chapter 2.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="cups-3" data-diagram="on"></div></figure>
+
+<details class="pause">
+  <summary>The three cups: what are the states, and what are the letters? Where do arrows of the same colour meet?</summary>
+  <div class="pause-body">
+    <p>The states are the three places where the ball can be. The letters are Tip and Round. Two Tip arrows end at the middle dot: one from the right-hand dot, and one from the middle dot to itself. That is where two possibilities become one. The Round arrows never meet: each dot has exactly one Round arrow coming in.</p>
+    <p>You can read the rule for merging off any such drawing. Possibilities can only become one at a dot where two arrows of the same colour arrive. A letter whose arrows never meet, like Round, is always a setup move.</p>
+  </div>
+</details>
+
+<p>The other puzzles have their drawings too. In the <a href="#puzzles">puzzle room</a>, switch the dark corridor of <a href="#sp-1">Section P.1</a> to <em>Dots and arrows</em>. Its states are the four rooms and its letters are the two commands. Where the robot bumps into a wall, the arrow leads from a dot back to itself. A block on a belt and a robot in a corridor look nothing alike. As dots and arrows they are the same kind of thing.</p>
+
+<p>The drawing forgets the story. It keeps the places, the moves and where each move leads, and those are all that decide whether a puzzle can be solved and in how many moves. So from here on the book studies the drawings. Anything it finds out is true for cups, trains, lamps and robots at once, and for puzzles nobody has invented yet.</p>
+
+<h3>The question of this book</h3>
+
+<p>The block needed three letters and the corridor needed three. Each has four states. The marble maze has nine states and needed five letters. The lamps have eight states and needed five. Is there a pattern? If a puzzle can be solved at all, how many letters might the shortest reset word have to have, for a given number of states?</p>
+
+<p>You will meet harder cases soon. One puzzle with four states needs nine letters, and nothing shorter will do. It is one of a family of puzzles, one for each number of states. To find how many letters a puzzle of the family needs, take its number of states, subtract one, and multiply the result by itself. For four states that is 3 × 3 = 9, and for six states it is 5 × 5 = 25.</p>
+
+<p>Nobody has ever found a puzzle that needs more. The statement that none exists is the <strong class="term">Černý conjecture</strong>, named after the mathematician Ján Černý, who described that family in 1964. A conjecture is a statement that mathematicians believe to be true and have not yet proved. This one has resisted proof for about sixty years.</p>
+
+<p>The rest of the book leads up to that question. Chapter 1 says carefully what a machine is, and presses many buttons in a row. Chapter 2 is about reset words, and Chapter 3 is about the conjecture. There are more puzzles on the way, and all of them are in the <a href="#puzzles">puzzle room</a>. After the puzzle room come four side trips. They are optional, and the book is complete without them.</p>
+
+<aside class="background">
+  <span class="box-label">Where this comes from</span>
+  <h3>Orienting parts without sensors</h3>
+  <p>The block and its gate are a toy that we made up. The rule for each tool was chosen to be simple. In real parts feeders the rule comes from the shape of the part and the mechanics of pushing it, and it has many more states.</p>
+  <p>The idea is real, though. Since the 1980s the design of parts orienters has been studied as a problem about automata. There are efficient methods that compute reset sequences for the automata that arise there, and polygonal parts can be oriented with a simple gripper and no sensors.</p>
+</aside>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s0-3">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>a drawing made of dots and arrows</td><td>The transition graph of a <b>complete deterministic finite automaton</b> $\mathscr{A} = (Q, \Sigma, \delta)$ with no start state and no accepting states (also called a semiautomaton). Here $\delta : Q \times \Sigma \to Q$ and $q \cdot a = \delta(q, a)$.</td></tr>
+        <tr><td>state</td><td>An element $q$ of the finite set $Q$.</td></tr>
+        <tr><td>letter</td><td>An element $a$ of the finite alphabet $\Sigma$.</td></tr>
+        <tr><td>word</td><td>A finite sequence of letters: an element of $\Sigma^*$.</td></tr>
+        <tr><td>reset word</td><td>Also: <b>synchronizing word</b>. A word $w$ with $p \cdot w = q \cdot w$ for all $p, q \in Q$.</td></tr>
+        <tr><td>a puzzle can be solved</td><td>The automaton is <b>synchronizing</b>: it has a reset word.</td></tr>
+        <tr><td>the shortest reset word</td><td>Its length is the <b>reset threshold</b> $\rt(\mathscr{A})$.</td></tr>
+        <tr><td>a family of puzzles, one for each number of states</td><td>The <b>Černý automata</b> $\mathscr{C}_n$, with $\rt(\mathscr{C}_n) = (n-1)^2$: <span class="mval" data-f="cerny" data-n="4">9</span> for four states and <span class="mval" data-f="cerny" data-n="6">25</span> for six. Defined in the panel of <a href="#s6-2">Section 3.2</a>.</td></tr>
+        <tr><td>Černý conjecture</td><td>Every synchronizing automaton with $n$ states has a reset word of length at most $(n-1)^2$.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p><b>The drawing forgets the story.</b> Two automata are <b>isomorphic</b> if a renaming of states and of letters turns one into the other. Isomorphic automata have the same reset words up to the renaming of letters, and so the same reset threshold.</p>
+      <p><b>Who.</b> The family $\mathscr{C}_n$ is due to Černý (1964). On parts orienters: Natarajan (1986) posed their design as a problem about automata; Eppstein (1990) gave an algorithm that finds a shortest reset word for the monotonic automata that arise there; Goldberg (1993) showed how to orient polygonal parts with a parallel-jaw gripper and no sensors.</p>
+    </div>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/Deterministic_finite_automaton">Deterministic finite automaton</a> and <a href="https://en.wikipedia.org/wiki/Semiautomaton">Semiautomaton</a> (Wikipedia).</li>
+      <li><a href="https://en.wikipedia.org/wiki/Synchronizing_word">Synchronizing word</a> (Wikipedia).</li>
+      <li>J. Černý, <i>Poznámka k homogénnym experimentom s konečnými automatmi</i>, Matematicko-fyzikálny časopis SAV 14(3):208–216, 1964. English translation: <i>A note on homogeneous experiments with finite automata</i>, J. Autom. Lang. Comb. 24(2–4):123–132, 2019, <a href="https://doi.org/10.25596/jalc-2019-123">doi:10.25596/jalc-2019-123</a>.</li>
+      <li>B. K. Natarajan, <i>An algorithmic approach to the automated design of parts orienters</i>, 27th FOCS, IEEE, 1986, pp. 132–142, <a href="https://doi.org/10.1109/SFCS.1986.5">doi:10.1109/SFCS.1986.5</a>.</li>
+      <li>D. Eppstein, <i>Reset sequences for monotonic automata</i>, SIAM J. Comput. 19(3):500–510, 1990, <a href="https://doi.org/10.1137/0219033">doi:10.1137/0219033</a>.</li>
+      <li>K. Y. Goldberg, <i>Orienting polygonal parts without sensors</i>, Algorithmica 10(2–4):201–225, 1993, <a href="https://doi.org/10.1007/BF01891840">doi:10.1007/BF01891840</a>.</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+

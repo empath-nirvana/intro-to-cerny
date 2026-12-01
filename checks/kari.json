@@ -1,0 +1,10 @@
+{
+  "name": "Kari's automaton (Kari 2001)",
+  "source": "Transcribed from M. V. Volkov, Synchronizing automata and the Cerny conjecture, LATA 2008, LNCS 5196, pp. 11-27, Fig. 10 (https://people.irisa.fr/Nicolas.Markey/PDF/Papers/lata2008-Vol.pdf, page 22). Labels a, b as in that figure.",
+  "states": [0, 1, 2, 3, 4, 5],
+  "letters": ["a", "b"],
+  "delta": {
+    "a": [1, 2, 0, 5, 3, 4],
+    "b": [0, 1, 3, 2, 2, 5]
+  }
+}

@@ -1,0 +1,644 @@
+<header class="chapter-head">
+  <p class="chapter-num">Chapter 2</p>
+  <h1>Resetting a machine</h1>
+  <p class="chapter-lede">All the tokens on the diagram at once. We name the words that bring them together, draw the landscape they move in, and find that it is enough to watch two tokens at a time.</p>
+</header>
+
+<section class="section" data-id="s5-1" data-title="Reset words">
+<h2><span class="sec">2.1</span>Reset words</h2>
+
+<p>From here on you choose how to play a puzzle: with its buttons, or by typing a word as in Chapter 1. The switch <em>Buttons</em> / <em>Type a word</em> is next to each puzzle.</p>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>Here is the hamster house of <a href="#sp-3">Section P.4</a> again, this time with its drawing. As a word, the blue bell is the letter <span class="w">a</span> and the red bell is the letter <span class="w">b</span>. You have solved this puzzle once. Now find the smallest number of bells that will do, and write your answer as a word.</p>
+</aside>
+
+<figure class="puzzle-fig"><div data-puzzle="hamster-1" data-diagram="on"></div></figure>
+
+<details class="pause">
+  <summary>How few bells did you need? Which of them were setup moves?</summary>
+  <div class="pause-body">
+    <p>Four are enough and three are not. The word <span class="w">baba</span> takes the set of possible dens through $\{B,C,D\}$, $\{A,C\}$, $\{C,D\}$ and $\{A\}$. Its second <span class="w">b</span> merges nothing: it lifts a possible hamster from den A up to den D, from where the last <span class="w">a</span> brings it back to den A at the same moment as the hamster from den C. One setup move, three payoff moves.</p>
+  </div>
+</details>
+
+<p>A word like <span class="w">baba</span>, which leaves a single possibility whatever the start, is what this chapter is about. First a second example, and then a name for such words.</p>
+
+<h3>The round building again</h3>
+
+
+<p>The round building of <a href="#s2-3">Section 1.3</a> has such a word too. Perhaps you found one there. Here is one:</p>
+
+<div class="display">$$\lb\,\la\la\la\,\lb\,\la\la\la\,\lb$$</div>
+
+<p>It has nine letters. Watch it run. Press <em>Step</em> to advance one letter at a time and predict, before each step, which dots will move and whether two will merge.</p>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "title": "Nine commands", "family": "cerny", "n": 4, "demo": "baaabaaab", "moves": true}
+  </script></div>
+  <figcaption><b>Figure 2.1.</b> The word <span class="w">baaabaaab</span> collapses four possibilities to one. A ring flashes around a room whenever two dots merge there.</figcaption>
+</figure>
+
+<p>The number of dots goes 4, 3, 3, 3, 3, 2, 2, 2, 2, 1. It drops only at the three <span class="w">b</span>s, and each time for the same reason: rooms 3 and 0 are both in the set, and the chute merges them. The <span class="w">a</span>s in between do the patient work of rotating the set until that is true again. In the language of <a href="#s2-3">Section 1.3</a>: three payoff moves, and six setup moves.</p>
+
+<p>After the ninth command the robot is in room 0. You never learned where it started, and you no longer need to know.</p>
+
+<div class="defn">
+  <span class="box-label">Reset words</span>
+  <p>A word is a <strong class="term">reset word</strong> if it sends every state to the same state. After a reset word a single dot is left, whatever the start.</p>
+  <p>A machine that has a reset word is a machine that <strong class="term">can be reset</strong>.</p>
+</div>
+
+<p>Experts call a machine that can be reset <em>synchronizing</em>. The round building, the hamster house, the conveyor of the prologue and the corridor can all be reset.</p>
+
+<details class="pause">
+  <summary>Suppose you have a reset word. You send some extra commands before it, or after it. Is the longer word still a reset word?</summary>
+  <div class="pause-body">
+    <p>Yes, in both cases.</p>
+    <p>Extra commands <em>before</em>: they move the robot to some room. You do not know which, but you did not know before either. The reset word then brings it to its usual destination whatever that room was.</p>
+    <p>Extra commands <em>after</em>: once the reset word is finished the robot is in one known room. Further commands move it along a known route to another known room.</p>
+    <p>So reset words are never in short supply. If one exists there are infinitely many. The interesting ones are the short ones.</p>
+  </div>
+</details>
+
+
+<h3>Two puzzles with a new button</h3>
+
+<p>Every puzzle so far had an answer. The next two have a new button: <em>It cannot be done</em>. Try each puzzle properly, and press that button only when you are convinced. If you are right, you win three stars and an explanation.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="cups-swaps" data-diagram="on"></div></figure>
+
+<figure class="puzzle-fig"><div data-puzzle="train-6" data-diagram="on"></div></figure>
+
+<h3>Machines that cannot be reset</h3>
+
+
+<p>Does every machine have a reset word? The two puzzles say no. To see why, go back to the round building and change it. Remove the chute, and let command <span class="w">b</span> mean: walk two rooms clockwise.</p>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "title": "A building with no chute",
+   "letters": {"a": [1, 2, 3, 0], "b": [2, 3, 0, 1]}, "solver": true}
+  </script></div>
+  <figcaption><b>Figure 2.2.</b> Both commands walk the robot round the ring. Try to merge two dots. Then press the search button, which examines every possibility.</figcaption>
+</figure>
+
+<p>Nothing works, and the two facts of <a href="#s2-3">Section 1.3</a> say why. The set of possible rooms never grows, and it shrinks exactly when two states collide. So to shrink the set, some letter must make two rooms collide. Here neither letter ever does: each one moves the four rooms to four different rooms.</p>
+
+<p>A letter under which no two states collide only rearranges the states. We call it a <strong class="term">rearranging letter</strong>. <a href="#s1-2">Section 1.1</a> met such buttons. Turn was a rearranging letter in the prologue, and so is <span class="w">a</span> in the round building. A machine whose letters are all rearranging letters, and which has at least two states, can never be reset. A reset word needs at least one letter that makes two states collide. As the round building shows, it also needs that letter to be used at the right moments.</p>
+
+<p>The shuffler of the three cups is exactly this case: both swaps are rearranging letters, so three possibilities stay three. The fog train on six stations is not. Express does join possibilities, and the puzzle still fails. So a letter that makes two states collide is needed, and it is not enough. <a href="#s5-3">Section 2.3</a> finds the exact test.</p>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>We argued that a reset word stays a reset word when letters are added in front or behind. Say it again with sets of possible rooms. Suppose a reset word sends every room to room 0. You send some extra letters first, and then the reset word. What is the set of possible rooms at the end? Now you send the reset word first, and then the extra letters. How many rooms are in the set at the end?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Extra letters first: after them the set of possible rooms holds some of the rooms, and at least one. The reset word sends each of them to room 0. So the set at the end is $\{0\}$.</p>
+        <p>Extra letters last: after the reset word the set is $\{0\}$. Each further letter sends one room to one room. So the set at the end holds a single room. It need not be room 0.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>Explain why a machine with at least two states in which every letter is a rearranging letter has no reset word. Use the two facts of <a href="#s2-3">Section 1.3</a>.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>A set shrinks only when a letter makes two of its states collide. A rearranging letter never does. Start with the set of all states. After any letter the set has as many states as before, and the same is true after any number of letters. With at least two states, the set after a word is never a single state.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>A building has three rooms in a ring, numbered 0, 1 and 2, and one side room, room 3. Command <span class="w">a</span> walks round the ring, from 0 to 1 to 2 and back to 0, and from the side room into room 0. Command <span class="w">b</span> keeps room 0, and sends room 1 to 3, room 2 to 1 and room 3 to 2. Find a reset word. The shortest one has 8 letters. How close can you get before you press the search button?</p>
+      <figure class="fig">
+        <div data-automaton><script type="application/json">
+        {"mode": "subset", "title": "A slower side room", "moves": true, "solver": true,
+         "letters": {"a": [1, 2, 0, 0], "b": [0, 3, 1, 2]},
+         "layout": [[0, -30], [60, 60], [-60, 60], [0, -125]]}
+        </script></div>
+      </figure>
+      <details class="answer"><summary>Answer</summary>
+        <p>One shortest reset word is <span class="w">abbaabba</span>. The only collision in this machine is that <span class="w">a</span> sends rooms 2 and 3 to room 0. The letter <span class="w">b</span> only rearranges the rooms, so every <span class="w">b</span> is a setup move.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s5-1">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>reset word</td><td>Also: <b>synchronizing word</b>. A word $w$ with $|Q \cdot w| = 1$; equivalently $p \cdot w = q \cdot w$ for all $p, q \in Q$.</td></tr>
+        <tr><td>a machine that can be reset</td><td>A <b>synchronizing automaton</b>: an automaton that has a reset word.</td></tr>
+        <tr><td>extra commands before it, or after it</td><td>If $w$ is a reset word then so is $uwv$, for all words $u, v$. The reset words form a two-sided <b>ideal</b> of $\Sigma^*$.</td></tr>
+        <tr><td>rearranging letter</td><td>A <b>permutation letter</b>: $q \mapsto q \cdot a$ is a bijection of $Q$.</td></tr>
+        <tr><td>A machine whose letters are all rearranging letters</td><td>A <b>permutation automaton</b>. Its transition monoid is a group of permutations of $Q$. For $n \ge 2$ it is not synchronizing.</td></tr>
+        <tr><td>the smallest number of bells that will do</td><td>The reset threshold $\rt(\mathscr{A})$. For the hamster house it is <span class="mval" data-f="puzzle" data-id="hamster-1">4</span>.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p><b>Proof of the ideal property.</b> $Q \cdot u \subseteq Q$ gives $|Q \cdot uw| \le |Q \cdot w| = 1$, and a set with one state has an image with one state, so $|Q \cdot uwv| = 1$.</p>
+      <p>In $\mathscr{C}_4$ the word $baaabaaab$ is a reset word of length <span class="mval" data-f="rtmaps" data-maps="[[1,2,3,0],[0,1,2,0]]">9</span>, and no shorter one exists. The automaton of exercise 3 has $\rt = $ <span class="mval" data-f="rtmaps" data-maps="[[1,2,0,0],[0,3,1,2]]">8</span>.</p>
+    </div>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/Synchronizing_word">Synchronizing word</a> (Wikipedia).</li>
+      <li>M. V. Volkov, <i>Synchronizing automata and the Černý conjecture</i>, LATA 2008, LNCS 5196, pp. 11–27, <a href="https://doi.org/10.1007/978-3-540-88282-4_4">doi:10.1007/978-3-540-88282-4_4</a>. A survey; the notation of these panels follows it.</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s5-2" data-title="The map of sets">
+<h2><span class="sec">2.2</span>The map of sets</h2>
+
+<p>Start from the fog train of <a href="#sp-2">Section P.3</a>, switched to <em>Sets</em>. Under the diagram is a map. Each circle is a set of stations where the train might be. The top circle is the set of all five stations, and the green circles at the bottom are the sets with a single station. There are 11 circles, because 11 sets can come up in this puzzle. Each move takes you along a line to another circle, and never to a higher row.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="train-5" data-diagram="on" data-rep="sets"></div></figure>
+
+<p>Play Express, Chug, Chug, Express and watch your route on the map: one step down, two steps sideways, one step down. The steps down are the payoff moves and the steps sideways are the setup moves. Solving the puzzle and finding a route from the top of the map to the bottom are the same thing. The rest of this section studies such maps, starting with the map of the round building.</p>
+
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>Every box in the figure is a set of rooms of the round building: 013 stands for $\{0,1,3\}$. The box at the top is the set of all four rooms. The bottom row holds the single rooms. A command moves you from one box to another, and never upwards. You know a route from the top to the bottom row with nine commands. Look for a shorter one. Some boxes will tempt you.</p>
+</aside>
+
+<figure class="fig">
+  <div data-landscape><script type="application/json">
+  {"title": "All sets of rooms of the round building", "family": "cerny", "n": 4}
+  </script></div>
+  <figcaption><b>Figure 2.3.</b> The 15 sets of rooms, arranged by size. The filled box is where you are. Coloured arrows show where each command leads from there. The grey line is the route you have taken.</figcaption>
+</figure>
+
+
+<p>Nine commands for a building with four rooms seems like a lot. Perhaps the word of <a href="#s5-1">Section 2.1</a> was clumsy. Is there a shorter reset word?</p>
+
+<details class="pause">
+  <summary>Take a guess: what is the length of the shortest reset word for the round building? And how would you make sure that nothing shorter exists?</summary>
+  <div class="pause-body">
+    <p>The answer is nine. To be sure of it we cannot try all words, since there are infinitely many. We can do something better: follow the <em>sets</em>.</p>
+  </div>
+</details>
+
+<p>A building with four rooms has only a few sets of rooms. Each room is in a set or out of it, so there are 2 × 2 × 2 × 2 = 16 ways to choose. One of them chooses no room at all. That leaves 15 sets. So we can explore them all, in order of distance from the start.</p>
+
+<ul>
+  <li>Step 0. Write down the starting set $\{0,1,2,3\}$.</li>
+  <li>Step 1. Apply each letter to it. Write down every set you have not seen before.</li>
+  <li>Step 2. Apply each letter to the sets found in step 1. Again write down only the new ones.</li>
+  <li>Continue until a set with a single room appears, or until no new sets appear.</li>
+</ul>
+
+<p>A set found at step 3 can be reached by a word with 3 letters and by no shorter word. The same holds for every step. So the step at which a single room first appears is the length of the shortest reset word. This is a search step by step: it looks at everything one step away before anything two steps away.</p>
+
+<p>For the round building the search is short enough to do by hand. Here is its complete record.</p>
+
+<div class="table-wrap">
+<table class="ttable">
+  <thead><tr><th>step</th><th>sets reached for the first time</th></tr></thead>
+  <tbody>
+    <tr><th>0</th><td>{0, 1, 2, 3}</td></tr>
+    <tr><th>1</th><td>{0, 1, 2}</td></tr>
+    <tr><th>2</th><td>{1, 2, 3}</td></tr>
+    <tr><th>3</th><td>{0, 2, 3}</td></tr>
+    <tr><th>4</th><td>{0, 1, 3} and {0, 2}</td></tr>
+    <tr><th>5</th><td>{0, 1} and {1, 3}</td></tr>
+    <tr><th>6</th><td>{1, 2}</td></tr>
+    <tr><th>7</th><td>{2, 3}</td></tr>
+    <tr><th>8</th><td>{0, 3}</td></tr>
+    <tr><th>9</th><td>{0}</td></tr>
+  </tbody>
+  <caption>The search step by step on the sets of rooms of the round building. No single room appears before step 9.</caption>
+</table>
+</div>
+
+<p>You can check every row with Figure 2.3: press <em>Show the fewest letters to reach each set</em>, and the step at which each set is first reached appears under its box. Row 4 holds a temptation. The set $\{0,2\}$ already has only two rooms, a step earlier than the route of <a href="#s5-1">Section 2.1</a> manages. It does not pay: from $\{0,2\}$ the only new set is $\{1,3\}$, and from there the commands lead back to $\{0,2\}$ or on to $\{0,1\}$, which the other route reaches sooner.</p>
+
+<p>The table shows that the shortest reset word of the round building has 9 letters. For every machine that can be reset we will ask the same question: how long is its shortest reset word? Chapter 3 lets the computer run the same search on the smaller and larger relatives of this building.</p>
+
+
+<h3>Every machine has a map of sets</h3>
+
+<p>Figure 2.3 is the <strong class="term">map of sets</strong> of the round building, drawn as a landscape. It shows every set of states except the empty one, and each letter leads from a set to the set after that letter. Every machine has such a map. A word is a path on it, and as on the map of the fog train the path never climbs. A reset word is a path from the top to the bottom row, and the shortest reset word is the shortest such path. The best route in Figure 2.3 has three steps down and six sideways.</p>
+
+<h3>A first guarantee</h3>
+
+<p>The map already gives a number of letters that is always enough, for every machine that can be reset. We call such a number a <strong class="term">guarantee</strong>. A shortest reset word never visits the same set twice, since a repeat could be cut out, and every set it visits except the last has at least two states. So it has at most as many letters as there are sets with at least two states. For four states that is 15 − 4 = 11, not far from the 9 letters that the round building needs.</p>
+
+<p>But this count roughly doubles with every new state: for 20 states it is more than a million. It says nothing useful about a large machine. The rest of this chapter looks for something better. The key is to stop looking at whole sets.</p>
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>Here is a new machine with four states. Find a reset word by hand before you use the search. How long is its shortest reset word?</p>
+      <figure class="fig">
+        <div data-automaton><script type="application/json">
+        {"mode": "subset", "title": "A machine to reset",
+         "letters": {"a": [1, 2, 0, 0], "b": [0, 3, 2, 2]}, "solver": true}
+        </script></div>
+      </figure>
+      <details class="answer"><summary>Answer</summary>
+        <p>The shortest reset word has 5 letters. One such word is <span class="w">baaba</span>: the sets are $\{0,1,2,3\}$, $\{0,2,3\}$, $\{0,1\}$, $\{1,2\}$, $\{2,3\}$, $\{0\}$. The search button confirms that nothing shorter exists.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>A machine with five states has 2 × 2 × 2 × 2 × 2 = 32 sets of states, counting the empty set. How many of them have at least two states? Use this to explain, in your own words, why a machine with five states that can be reset has a reset word with at most 26 letters.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Remove the empty set and the 5 sets with a single state: 32 − 1 − 5 = 26 sets remain. Now take a shortest reset word and look at the set just before each of its letters. These sets are all different, because if a set came up twice, the letters between the two visits could be deleted to give a shorter reset word. Each of them has at least two states, because the word is shortest. So the word has no more letters than there are such sets, and that is 26.</p>
+      </details>
+    </li>
+    
+    <li>
+      <p>In Figure 2.3, which set is farthest from the top, and how many commands does it take to reach it?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>The single room $\{3\}$, after 12 commands. The search reaches $\{0\}$ at step 9, and from there <span class="w">a</span> leads to $\{1\}$, $\{2\}$ and $\{3\}$ at steps 10, 11 and 12. Every one of the 15 sets is reached.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s5-2">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>the map of sets</td><td>The <b>power automaton</b> $\mathcal{P}(\mathscr{A})$: its states are the non-empty subsets of $Q$, and a letter sends $S$ to $S \cdot a$. For $n = 4$ it has <span class="mval" data-f="nonempty" data-n="4">15</span> states.</td></tr>
+        <tr><td>a search step by step</td><td><b>Breadth-first search</b> in $\mathcal{P}(\mathscr{A})$, starting from $Q$.</td></tr>
+        <tr><td>the shortest reset word</td><td>A shortest path in $\mathcal{P}(\mathscr{A})$ from $Q$ to a set with one state. Its length is the <b>reset threshold</b> $\rt(\mathscr{A})$. For $\mathscr{C}_4$ it is <span class="mval" data-f="rtmaps" data-maps="[[1,2,3,0],[0,1,2,0]]">9</span>.</td></tr>
+        <tr><td>guarantee</td><td>An <b>upper bound</b> on $\rt(\mathscr{A})$ that holds for every synchronizing automaton with $n$ states: an upper bound on the <b>Černý function</b> $C(n)$, the largest reset threshold of a synchronizing automaton with $n$ states.</td></tr>
+        <tr><td>A first guarantee</td><td>$C(n) \le 2^n - n - 1$ (Černý, 1964). This is <span class="mval" data-f="sets" data-n="4">11</span> for $n = 4$ and <span class="mval" data-f="sets" data-n="5">26</span> for $n = 5$ (exercise 2).</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p><b>Proof.</b> Let $a_1 \cdots a_\ell$ be a shortest reset word. The sets $Q \cdot a_1 \cdots a_i$ for $0 \le i &lt; \ell$ are pairwise distinct, or the word could be shortened, and each has at least two states. There are $2^n - n - 1$ subsets with at least two states, so $\ell \le 2^n - n - 1$.</p>
+    </div>
+    <ul class="maths-refs">
+      <li>J. Černý, <i>Poznámka k homogénnym experimentom s konečnými automatmi</i>, Matematicko-fyzikálny časopis SAV 14(3):208–216, 1964. English translation: <i>A note on homogeneous experiments with finite automata</i>, J. Autom. Lang. Comb. 24(2–4):123–132, 2019, <a href="https://doi.org/10.25596/jalc-2019-123">doi:10.25596/jalc-2019-123</a>.</li>
+      <li>M. V. Volkov, <i>Synchronizing automata and the Černý conjecture</i>, LATA 2008, LNCS 5196, pp. 11–27, <a href="https://doi.org/10.1007/978-3-540-88282-4_4">doi:10.1007/978-3-540-88282-4_4</a>. A survey; the notation of these panels follows it.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Breadth-first_search">Breadth-first search</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s5-3" data-title="Pairs are enough">
+<h2><span class="sec">2.3</span>Pairs are enough</h2>
+
+<p>Start from the fog train on six stations of <a href="#s5-1">Section 2.1</a>, the one that could not be found. Its <em>Sets</em> view is switched to <em>Pairs</em>. Each square of the grid stands for two stations. The number in it says how few moves bring two trains at those stations together. A filled square is a pair of stations that are both still possible.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="train-6" data-diagram="on" data-rep="sets" data-sets="pairs"></div></figure>
+
+<p>Three squares say <em>never</em>: A with D, B with E, and C with F, the pairs of opposite stations. Press Express and look at the one square that is still filled. It is one of those three, and whatever you press next, the filled square stays on a <em>never</em>. The grid shows at a glance why the puzzle of Section 2.1 cannot be done. This section explains why looking at pairs is always enough, using the round building.</p>
+
+
+<p>Put two tokens on one diagram and move both with the same letters. If the two tokens ever land on the same state, they move together from then on. So once two tokens have been brought together, no later letter can part them.</p>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>Back to the round building, but with two tokens only. Choose any two rooms: press a pair under the figure, or press two rooms in the picture. Then bring the two tokens together. Do this for all six pairs. Which pair is the hardest?</p>
+</aside>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "title": "Two tokens in the round building", "family": "cerny", "n": 4,
+   "start": [1, 2], "pick": 2, "pairs": "explore", "moves": true}
+  </script></div>
+  <figcaption><b>Figure 2.4.</b> A pair turns green when you have merged it, and remembers the fewest commands you needed.</figcaption>
+</figure>
+
+<aside class="tryit">
+  <span class="box-label">And a second machine</span>
+  <p>Do the same here. Is there a pair that you cannot merge?</p>
+</aside>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "title": "Two wings", "start": [0, 1], "pick": 2, "pairs": "explore", "moves": true,
+   "letters": {"a": [1, 0, 3, 2], "b": [0, 0, 2, 2]}, "layout": "line"}
+  </script></div>
+  <figcaption><b>Figure 2.5.</b> Command a swaps rooms 0 and 1, and swaps rooms 2 and 3. Command b sends room 1 to room 0 and room 3 to room 2.</figcaption>
+</figure>
+
+<details class="pause">
+  <summary>Here is the question of this section. Suppose every pair of tokens can be brought together. Can all the tokens be brought together? Guess yes or no, and think about what could go wrong.</summary>
+  <div class="pause-body">
+    <p>In the round building every pair can be merged, and the building has a reset word. In the machine with two wings, the pairs $\{0,1\}$ and $\{2,3\}$ can be merged and the other four cannot, and the machine has no reset word.</p>
+    <p>What could go wrong in general is this. The word that merges one pair may pull another pair apart. Merging the tokens two at a time looks like a task that never ends. The answer is yes all the same, and the reason is one that you already know.</p>
+  </div>
+</details>
+
+<p>Say that a word <strong class="term">merges</strong> two states if it sends both of them to the same state.</p>
+
+<div class="claim">
+  <span class="box-label">The pair test</span>
+  <p>A machine can be reset exactly when every pair of its states can be merged by some word.</p>
+</div>
+
+<p>The test makes two claims. If a machine can be reset, then every pair can be merged. And if every pair can be merged, then the machine can be reset.</p>
+
+<p>The first claim is easy. A reset word sends all states to one state, so it merges every pair.</p>
+
+<p>The second claim is the surprise. Watch it happen before you read why it is true. In the next figure, press <em>Build a reset word pair by pair</em> and play the result.</p>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "title": "Pair by pair", "family": "cerny", "n": 4, "moves": true, "greedy": true}
+  </script></div>
+  <figcaption><b>Figure 2.6.</b> The figure picks two occupied rooms, applies a word that merges them, and repeats until one dot is left. All the dots move at every step, and not only the two that were picked.</figcaption>
+</figure>
+
+<p>Here is the argument. Put a token on every state. As long as at least two tokens are left, do this:</p>
+
+<ol>
+  <li>Pick any two states that hold tokens.</li>
+  <li>Take a word that merges those two states, and apply it to <em>all</em> the tokens.</li>
+</ol>
+
+<p>The two chosen tokens are now on one state. The other tokens have moved as well, and we have no idea where. It does not matter. A word never makes a set of tokens larger, and this word has merged two of them, so there is at least one token fewer than before. A machine with four states has four tokens at the start, so after at most three rounds a single token is left. In general the number of rounds is at most the number of states minus one. The words of all the rounds, written one after another, form a reset word.</p>
+
+<p>The worry in the pause was real: a round may pull other tokens apart, in the sense that they move to rooms from which they are harder to merge. But it can never create a token. The count is what matters, and the count only goes down.</p>
+
+<h3>Pairs instead of sets</h3>
+
+<p>To use the test we need to know which pairs can be merged. For that, follow a pair of tokens through the machine: a letter sends the pair to the two states where the tokens land, or to a single state if the two collide. A machine has far fewer pairs than sets. The round building has 15 sets of rooms and only 6 pairs. A machine with 20 states has more than a million sets and only 190 pairs. The pair test says that the pairs already know whether a reset word exists.</p>
+
+<h3>Why the precision matters</h3>
+
+<p>The test says <em>every</em> pair. In the machine with two wings some pairs can be merged, and that is not enough.</p>
+
+<p>It also says that each pair has <em>some</em> word, and the word may be different for each pair. What we get is stronger than what we asked for: one single word that merges all pairs at once.</p>
+
+<p>And the argument applied each word to all the tokens. That step is safe only because sets of tokens never grow, which in turn needs exactly one arrow for each state and letter. In a machine where a token can split in two, the argument would fail. The optional <a href="#s4-3">side trip C.2</a> shows one.</p>
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>How many pairs of states does a machine with 4 states have? With 10? Describe a rule that works for any number of states.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>6 and 45. The rule: multiply the number of states by one less, and halve the result. For 10 states, choose the first state in 10 ways and the second in 9 ways. That makes 90, and each pair has been counted twice, so there are 45.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>A machine has two states, E and O, and two letters. The letter <span class="w">0</span> keeps both states where they are, and the letter <span class="w">1</span> swaps them. (It is the even-or-odd checker of the optional <a href="#s3-1">side trip A.1</a>.) Two states make a single pair. Can it be merged? What does the pair test say?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>No. Both letters only rearrange the states, so two tokens on different states stay on different states. One pair cannot be merged, so by the pair test there is no reset word. This agrees with <a href="#s5-1">Section 2.1</a>.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>In Figure 2.6 the pair-by-pair word for the round building has 10 letters. The shortest reset word has 9. Does this contradict the argument for the pair test?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>No. The argument promises a reset word. It does not promise a short one. The figure picks, in each round, the pair that is cheapest to merge at that moment: first $\{0,3\}$ with <span class="w">b</span>, then $\{1,2\}$ with <span class="w">aab</span>. That leaves tokens in rooms 0 and 2, the worst pair of the building, which costs 6 more letters. Taking the cheapest payoff first spoiled the setup for later.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>A machine has 10 states and every pair can be merged. In the pair-by-pair argument, what is the largest possible number of rounds? Can a round remove more than one token?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>At most 9 rounds, since each round removes at least one of the 10 tokens and the rounds stop at one token. A round can remove several tokens at once, when other tokens happen to collide as well. Then fewer rounds are needed.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s5-3">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>a word merges two states</td><td>$p \cdot w = q \cdot w$. One also says that $w$ synchronizes the pair $\{p, q\}$.</td></tr>
+        <tr><td>The pair test</td><td>The <b>pair criterion</b> of Černý (1964): an automaton is synchronizing if and only if for all $p, q \in Q$ there is a word $w$ with $p \cdot w = q \cdot w$.</td></tr>
+        <tr><td>rounds</td><td>The steps of the proof of the criterion. Start with $S = Q$. While $|S| > 1$, choose $p \ne q$ in $S$ and a word $w$ with $p \cdot w = q \cdot w$, and replace $S$ by $S \cdot w$. Since $|S \cdot w| &lt; |S|$, there are at most $n - 1$ rounds.</td></tr>
+        <tr><td>Pairs instead of sets</td><td>The <b>pair automaton</b> $\mathcal{P}^{[2]}(\mathscr{A})$: the part of the power automaton on the subsets with one or two states. It has $n$ sets with one state and $\binom{n}{2} = n(n-1)/2$ pairs: <span class="mval" data-f="pairs" data-n="4">6</span> pairs for $n = 4$, <span class="mval" data-f="pairs" data-n="10">45</span> for $n = 10$ and <span class="mval" data-f="pairs" data-n="20">190</span> for $n = 20$.</td></tr>
+        <tr><td>exactly one arrow for each state and letter</td><td>The proof uses $|S \cdot w| \le |S|$, which needs a deterministic automaton. It fails for nondeterministic automata.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p><b>The rule of exercise 1.</b> A set with $n$ elements has $\binom{n}{2} = n(n-1)/2$ subsets with two elements.</p>
+    </div>
+    <ul class="maths-refs">
+      <li>J. Černý, <i>Poznámka k homogénnym experimentom s konečnými automatmi</i>, Matematicko-fyzikálny časopis SAV 14(3):208–216, 1964. English translation: <i>A note on homogeneous experiments with finite automata</i>, J. Autom. Lang. Comb. 24(2–4):123–132, 2019, <a href="https://doi.org/10.25596/jalc-2019-123">doi:10.25596/jalc-2019-123</a>.</li>
+      <li>M. V. Volkov, <i>Synchronizing automata and the Černý conjecture</i>, LATA 2008, LNCS 5196, pp. 11–27, <a href="https://doi.org/10.1007/978-3-540-88282-4_4">doi:10.1007/978-3-540-88282-4_4</a>. A survey; the notation of these panels follows it.</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s5-4" data-title="How fast pairs merge">
+<h2><span class="sec">2.4</span>How fast pairs merge</h2>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>The round building now has five rooms, so there are ten pairs. Which pair do you expect to be the slowest to merge? Choose it, and merge it with as few commands as you can. Then press <em>Show the fewest letters for each pair</em>. How does the largest number compare with the number of pairs?</p>
+</aside>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "title": "Two tokens, five rooms", "family": "cerny", "n": 5,
+   "start": [0, 4], "pick": 2, "pairs": "explore", "moves": true}
+  </script></div>
+  <figcaption><b>Figure 2.7.</b> The round building with five rooms: a walks one room clockwise, and b is the chute from room 4 to room 0.</figcaption>
+</figure>
+
+<details class="pause">
+  <summary>What is the slowest pair, and how many commands does it need? Guess before you reveal the numbers.</summary>
+  <div class="pause-body">
+    <p>The pair $\{0, 2\}$ needs 10 commands: <span class="w">aaaabaaaab</span>. Nine of the ten are setup moves and only the last one pays.</p>
+    <p>Ten is also the number of pairs. That is no accident. On its way, the pair of tokens passes through</p>
+    <p>$\{0,2\}, \{1,3\}, \{2,4\}, \{0,3\}, \{1,4\}, \{0,1\}, \{1,2\}, \{2,3\}, \{3,4\}, \{0,4\}$</p>
+    <p>and only then merges. It visits every pair of rooms once.</p>
+  </div>
+</details>
+
+<p>Could some machine with five states have a pair that needs 11 letters, or 20? It could not, and the reason is the one that gave the first guarantee in <a href="#s5-2">Section 2.2</a>, applied to pairs in place of sets.</p>
+
+<div class="claim">
+  <span class="box-label">One pair</span>
+  <p>Count the pairs of states of a machine. A pair that can be merged at all can be merged by a word with at most that many letters. For five states that is 10 letters.</p>
+</div>
+
+<p>Take a shortest word that merges the pair, and follow the two tokens. Before the last letter they are always on two different states, so at each of those moments they form a pair. No pair comes up twice: if it did, the letters between the two visits could be cut out, and a shorter word would merge the pair. So the word passes through a different pair before each of its letters, the starting pair included. A machine with five states has only 10 pairs. So the word has at most 10 letters. The same count works for any number of states.</p>
+
+<p>Now put this into the argument for the pair test. That argument ran a number of rounds: at most the number of states minus one. Each round applied one word that merges one pair.</p>
+
+<div class="claim">
+  <span class="box-label">All the tokens, pair by pair</span>
+  <p>Multiply the number of pairs by the number of rounds. A machine that can be reset has a reset word with at most that many letters. For five states that is</p>
+  <div class="display">$$10 \times 4 = 40.$$</div>
+</div>
+
+<p>For a large machine this number is close to half of the number of states multiplied by itself three times. For 100 states it is 4950 × 99 = 490 050. That is large, but the count through all sets of <a href="#s5-2">Section 2.2</a> gives a number with 31 digits for 100 states.</p>
+
+<h3>Why the precision matters</h3>
+
+<p>The count for one pair cannot be improved: you have just seen a pair that needs exactly 10 letters in a machine with 10 pairs. Nine of those letters are setup moves, and no clever choice avoids them. The count for all the tokens can be improved. It charges every round the full price, and the rounds are not all that expensive: in the round building with four rooms the three rounds of <a href="#s5-3">Figure 2.6</a> cost 1 + 3 + 6 = 10 letters, where the count allows 6 × 3 = 18. <a href="#s6-3">Section 3.3</a> returns to this. And no count of this kind is the true answer: the round building with four rooms needs 9.</p>
+
+<h3>Easy and hard</h3>
+
+<p>Whether a machine can be reset is easy to test, even for a large machine: a computer only has to go through the pairs. The optional <a href="#s5-5">side trip D</a> plays this test as a colouring game. How long the shortest reset word of one given machine is, is hard to compute. And how long it can be in the worst case, over all machines with a given number of states, is the Černý conjecture.</p>
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>Compute four numbers for a machine with 4 states, and again for a machine with 10 states. First, the number of sets with at least two states. Ten states have 1024 sets in all, counting the empty one. Second, the number of pairs times the number of rounds. Third, the sharper count of <a href="#s6-3">Section 3.3</a>: multiply the number of states by itself three times, subtract the number of states, and divide by 6. Fourth, the number of the Černý conjecture, which the prologue gave: the number of states minus one, times itself.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>For 4 states: 16 − 1 − 4 = 11 sets, pair by pair 6 × 3 = 18, the sharper count (64 − 4) ÷ 6 = 10, and the number of the conjecture 3 × 3 = 9.</p><p>For 10 states: 1024 − 1 − 10 = 1013 sets, pair by pair 45 × 9 = 405, the sharper count (1000 − 10) ÷ 6 = 165, and the number of the conjecture 9 × 9 = 81.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>In the round building with four rooms, the pair $\{0, 2\}$ needs 6 letters. Find its word and list the pairs it passes through. Use <a href="#s5-3">Figure 2.4</a>.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>The word is <span class="w">abaaab</span>, and the pairs are $\{0,2\}$, $\{1,3\}$, $\{0,1\}$, $\{1,2\}$, $\{2,3\}$, $\{0,3\}$, and then the single room $\{0\}$. All six pairs are visited. Notice the <span class="w">b</span> in second place: it moves a token down the chute and merges nothing. It is a setup move made with the payoff letter.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>A word with 7 letters merges two tokens. After its 2nd letter the tokens are in rooms 1 and 3. After its 5th letter they are in rooms 1 and 3 again. Find a shorter word that merges the same two tokens. How many letters does it have? What does this say about a <em>shortest</em> word that merges a pair?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Delete the 3rd, 4th and 5th letters. The first two letters still bring the tokens to rooms 1 and 3. The last two letters merge tokens that stand in rooms 1 and 3, because that is what they did in the long word. So the 4 letters that remain merge the two tokens. A shortest word that merges a pair can therefore never pass through the same pair twice: the letters in between could be deleted.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s5-4">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>One pair</td><td>If a pair $\{p, q\}$ can be merged, then some word of length at most $\binom{n}{2}$ merges it: a shortest path in the pair automaton visits no pair twice. For $n = 5$ this is <span class="mval" data-f="pairs" data-n="5">10</span>.</td></tr>
+        <tr><td>All the tokens, pair by pair</td><td>$\rt(\mathscr{A}) \le \binom{n}{2}(n-1) = n(n-1)^2/2$ for every synchronizing automaton: <span class="mval" data-f="pairrounds" data-n="4">18</span>, <span class="mval" data-f="pairrounds" data-n="5">40</span>, <span class="mval" data-f="pairrounds" data-n="10">405</span> and <span class="mval" data-f="pairrounds" data-n="100">490 050</span> for $n = 4, 5, 10, 100$.</td></tr>
+        <tr><td>the count through all sets</td><td>$2^n - n - 1$: <span class="mval" data-f="sets" data-n="4">11</span> and <span class="mval" data-f="sets" data-n="10">1013</span> for $n = 4, 10$.</td></tr>
+        <tr><td>the sharper count</td><td>$(n^3 - n)/6$, the bound of Pin (1983) and Frankl (1982): <span class="mval" data-f="fp" data-n="4">10</span> and <span class="mval" data-f="fp" data-n="10">165</span>. See the panel of <a href="#s6-3">Section 3.3</a>.</td></tr>
+        <tr><td>the number of the Černý conjecture</td><td>$(n-1)^2$: <span class="mval" data-f="cerny" data-n="4">9</span> and <span class="mval" data-f="cerny" data-n="10">81</span>.</td></tr>
+        <tr><td>easy to test</td><td>Whether an automaton is synchronizing can be decided in time $O(|\Sigma| \cdot n^2)$, by a search in the pair automaton.</td></tr>
+        <tr><td>hard to compute</td><td>To decide whether a given synchronizing automaton has a reset word of length at most a given $\ell$ is <b>NP-complete</b> (Eppstein, 1990).</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p><b>The bound for one pair is tight.</b> In $\mathscr{C}_5$ the pair $\{0, 2\}$ needs exactly $\binom{5}{2}$ letters: the word $a^4 b a^4 b$.</p>
+      <p>For large $n$ the four bounds grow like $2^n$, $n^3/2$, $n^3/6$ and $n^2$.</p>
+    </div>
+    <ul class="maths-refs">
+      <li>M. V. Volkov, <i>Synchronizing automata and the Černý conjecture</i>, LATA 2008, LNCS 5196, pp. 11–27, <a href="https://doi.org/10.1007/978-3-540-88282-4_4">doi:10.1007/978-3-540-88282-4_4</a>. A survey; the notation of these panels follows it.</li>
+      <li>D. Eppstein, <i>Reset sequences for monotonic automata</i>, SIAM J. Comput. 19(3):500–510, 1990, <a href="https://doi.org/10.1137/0219033">doi:10.1137/0219033</a>.</li>
+      <li><a href="https://en.wikipedia.org/wiki/NP-completeness">NP-completeness</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s5-6" data-title="Can it be done? Seven puzzles">
+<h2><span class="sec">2.5</span>Can it be done? Seven puzzles</h2>
+
+<p>You now have a test. A puzzle can be solved exactly when every two possibilities can be brought together. To show that a puzzle is impossible, it is enough to find two possibilities that no moves can ever join, and to say why.</p>
+
+<p>The fog train on six stations was like that: its two last possibilities stood on opposite sides of the loop, and <a href="#s5-3">Section 2.3</a> showed that they stay there.</p>
+
+<p>Here are seven puzzles. Some can be solved and some cannot. For each one, decide first, and press <em>It cannot be done</em> only when you can name two possibilities that stay apart for ever. Switch a puzzle to <em>Sets</em> and then to <em>Pairs</em> to see its grid of pairs.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="hamster-nests" data-diagram="on"></div></figure>
+
+<figure class="puzzle-fig"><div data-puzzle="tilt-box" data-diagram="on"></div></figure>
+
+<figure class="puzzle-fig"><div data-puzzle="lamps-2" data-diagram="on"></div></figure>
+
+<details class="pause">
+  <summary>Three puzzles, three reasons. Which two possibilities stay apart in each?</summary>
+  <div class="pause-body">
+    <p><strong>Hamster.</strong> The two nests. A nest is a place that no move leaves. A reset word must end in one place, so a puzzle with two places that no move leaves has no reset word.</p>
+    <p><strong>Marble.</strong> The square inside the box and any square outside it. The tray is two separate puzzles that never mix.</p>
+    <p><strong>Lamps.</strong> A pattern and its opposite, such as <em>both off</em> and <em>both on</em>. Whatever a button does to one, it does the opposite to the other.</p>
+  </div>
+</details>
+
+<figure class="puzzle-fig"><div data-puzzle="cups-swaps-tip" data-diagram="on"></div></figure>
+
+<figure class="puzzle-fig"><div data-puzzle="mats-4" data-diagram="on"></div></figure>
+
+<figure class="puzzle-fig"><div data-puzzle="mats-4c" data-diagram="on"></div></figure>
+
+<details class="pause">
+  <summary>Two of these puzzles were made out of impossible ones by adding one move. What kind of move was added in each?</summary>
+  <div class="pause-body">
+    <p><strong>Cups.</strong> The swaps only rearrange the possibilities, and rearranging letters alone can never reset anything (<a href="#s5-1">Section 2.1</a>). The new move, Tip, is the first move that joins two possibilities. One such move was enough, because the swaps can carry any two possibilities to the place where Tip works.</p>
+    <p><strong>Simon.</strong> The new call, Clockwise, is a rearranging letter. It never joins two groups. What it adds is setup: it breaks up the pair of mats that the other calls could only swap.</p>
+    <p>So a puzzle needs both kinds of move: at least one that joins, and enough that carry.</p>
+  </div>
+</details>
+
+<figure class="puzzle-fig"><div data-puzzle="lock-6" data-diagram="on"></div></figure>
+
+<details class="pause">
+  <summary>When you have decided: you have met a lock like this before. What is different here?</summary>
+  <div class="pause-body">
+    <p>Compare this lock with the lock with five numbers in <a href="#s2-4">Section 1.4</a>, which took ten moves. Nothing about the buttons changed. Whether a puzzle can be solved may depend on a detail as small as whether a number is odd or even.</p>
+  </div>
+</details>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>In the marble tray with a box, what is the smallest number of possibilities you can reach, and in how few tilts?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Two, in three tilts and no fewer: <em>Tilt up</em>, <em>Tilt right</em>, <em>Tilt up</em>. After the first two, a marble that started in square 8 is in square 9, held back by the box. The third tilt brings it to the top right corner with the rest. The marble in the box is the second possibility.</p>
+      </details>
+    </li>
+    <li>
+      <p>The fog train on five stations could be found, and on six stations it could not. Move the second big station of the six-station loop from D to C. Can the train be found now?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Yes: Express, Chug, Chug, Express. After the first Express the train is at A or C. Two Chugs put the possible trains at C and E, and from both of those the next big station is A. The loop no longer looks the same after half a turn, and that was what protected the two trains from each other.</p>
+      </details>
+    </li>
+    <li>
+      <p>The four-mat game with three calls has an answer with seven calls. Explain why every answer must use <em>Reds move</em> at least three times.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>Cross over and Clockwise only rearrange the groups: they never make the number of occupied mats smaller. Reds move empties the red mat onto the yellow one, so it makes the number smaller by at most one. Going from four occupied mats to one takes at least three such steps.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s5-6">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>every two possibilities can be brought together</td><td>The pair criterion: for all $p, q \in Q$ some word $w$ has $p \cdot w = q \cdot w$.</td></tr>
+        <tr><td>a place that no move leaves</td><td>A <b>sink</b> state: $q \cdot a = q$ for every letter $a$. A synchronizing automaton has at most one sink, and every reset word ends in it.</td></tr>
+        <tr><td>two separate puzzles that never mix</td><td>Two disjoint non-empty subsets $S_1, S_2$ of $Q$, each closed under all letters: $S_i \cdot a \subseteq S_i$. Then no word merges a state of $S_1$ with a state of $S_2$.</td></tr>
+        <tr><td>A pattern and its opposite</td><td>An <b>automorphism</b> $\sigma$ of the automaton with no fixed point: a bijection of $Q$ with $\sigma(q \cdot a) = \sigma(q) \cdot a$ and $\sigma(q) \ne q$. Then $\sigma(q \cdot w) = \sigma(q) \cdot w \ne q \cdot w$, so no word merges $q$ with $\sigma(q)$.</td></tr>
+        <tr><td>rearranging letters</td><td>Permutation letters. They generate a group of permutations of $Q$.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p>A necessary condition, as in <a href="#s5-1">Section 2.1</a>: a synchronizing automaton with $n \ge 2$ states has a letter that is not a permutation.</p>
+    </div>
+    <ul class="maths-refs">
+      <li><a href="https://en.wikipedia.org/wiki/Synchronizing_word">Synchronizing word</a> (Wikipedia).</li>
+      <li>M. V. Volkov, <i>Synchronizing automata and the Černý conjecture</i>, LATA 2008, LNCS 5196, pp. 11–27, <a href="https://doi.org/10.1007/978-3-540-88282-4_4">doi:10.1007/978-3-540-88282-4_4</a>. A survey; the notation of these panels follows it.</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>

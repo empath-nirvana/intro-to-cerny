@@ -1,0 +1,8 @@
+360 px light: ok so far, 0 failures
+360 px dark: ok so far, 0 failures
+400 px light: ok so far, 0 failures
+400 px dark: ok so far, 0 failures
+1000 px light: ok so far, 0 failures
+1000 px dark: ok so far, 0 failures
+one exact search with ten rooms and three buttons, in the browser: at most 0.06 ms
+0 failures, 0 script errors

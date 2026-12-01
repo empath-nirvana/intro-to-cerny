@@ -1,0 +1,228 @@
+== 1. Cerny automaton C_4: a = rotation, b: 3->0, others fixed
+shortest reset word baaabaaab length 9
+  C_2: rt = 1, (n-1)^2 = 1
+  C_3: rt = 4, (n-1)^2 = 4
+  C_4: rt = 9, (n-1)^2 = 9
+  C_5: rt = 16, (n-1)^2 = 16
+  C_6: rt = 25, (n-1)^2 = 25
+  C_7: rt = 36, (n-1)^2 = 36
+== 2. Tadpole automata: cycle Z/3 = {0,1,2}, tail state 3, a: 0>1>2>0, 3>0; all controls b
+  rt = 1 for 4 controls; e.g. ((0, 0, 0, 0), 'b')
+  rt = 2 for 48 controls; e.g. ((0, 0, 0, 1), 'ab')
+  rt = 3 for 70 controls; e.g. ((0, 0, 1, 2), 'abb')
+  rt = 4 for 48 controls; e.g. ((0, 0, 2, 1), 'abab')
+  rt = 5 for 33 controls; e.g. ((0, 1, 0, 2), 'abaab')
+  rt = 6 for 14 controls; e.g. ((0, 1, 3, 0), 'bbaabb')
+  rt = 7 for 5 controls; e.g. ((1, 2, 3, 0), 'abaaaba')
+  rt = 8 for 2 controls; e.g. ((0, 3, 1, 2), 'abbaabba')
+  bound (m-1)(n-1)+ms with n=4,m=3,s=1: 9
+== 3. Cayley-walk coefficients on Z/3
+  Gamma={a}, phi(a)=1  p(t) coefficients: [1, 1, 1]
+   ell = [0, 1, 2]
+   q = 0  (range N >= m-1-q = 2)
+     g = (0,) sum ell = 0  K_{q,N}, N=0..5: [1, 1, 1, 1, 1, 1]
+     g = (1,) sum ell = 1  K_{q,N}, N=0..5: [0, 1, 1, 1, 1, 1]
+     g = (2,) sum ell = 2  K_{q,N}, N=0..5: [0, 0, 1, 1, 1, 1]
+   q = 1  (range N >= m-1-q = 1)
+     g = (0, 0) sum ell = 0  K_{q,N}, N=0..5: [1, 1, 1, 2, 2, 2]
+     g = (0, 1) sum ell = 1  K_{q,N}, N=0..5: [0, 1, 1, 1, 2, 2]
+     g = (0, 2) sum ell = 2  K_{q,N}, N=0..5: [0, 0, 1, 1, 1, 2]
+     g = (1, 0) sum ell = 1  K_{q,N}, N=0..5: [0, 1, 1, 1, 2, 2]
+     g = (1, 1) sum ell = 2  K_{q,N}, N=0..5: [0, 0, 1, 1, 1, 2]
+     g = (1, 2) sum ell = 3  K_{q,N}, N=0..5: [0, 0, 0, 1, 1, 1]
+     g = (2, 0) sum ell = 2  K_{q,N}, N=0..5: [0, 0, 1, 1, 1, 2]
+     g = (2, 1) sum ell = 3  K_{q,N}, N=0..5: [0, 0, 0, 1, 1, 1]
+     g = (2, 2) sum ell = 4  K_{q,N}, N=0..5: [0, 0, 0, 0, 1, 1]
+  Gamma={e,a}, phi(e)=0, phi(a)=1  p(t) coefficients: [1, -1, 1]
+   ell = [0, 1, 2]
+   q = 0  (range N >= m-1-q = 2)
+     g = (0,) sum ell = 0  K_{q,N}, N=0..5: [1, 0, 1, 2, 4, 8]
+     g = (1,) sum ell = 1  K_{q,N}, N=0..5: [0, 1, 1, 2, 4, 8]
+     g = (2,) sum ell = 2  K_{q,N}, N=0..5: [0, 0, 1, 2, 4, 8]
+   q = 1  (range N >= m-1-q = 1)
+     g = (0, 0) sum ell = 0  K_{q,N}, N=0..5: [1, 1, 2, 5, 12, 27]
+     g = (0, 1) sum ell = 1  K_{q,N}, N=0..5: [0, 1, 2, 4, 9, 21]
+     g = (0, 2) sum ell = 2  K_{q,N}, N=0..5: [0, 0, 1, 3, 7, 16]
+     g = (1, 0) sum ell = 1  K_{q,N}, N=0..5: [0, 1, 2, 4, 9, 21]
+     g = (1, 1) sum ell = 2  K_{q,N}, N=0..5: [0, 0, 1, 3, 7, 16]
+     g = (1, 2) sum ell = 3  K_{q,N}, N=0..5: [0, 0, 0, 1, 4, 11]
+     g = (2, 0) sum ell = 2  K_{q,N}, N=0..5: [0, 0, 1, 3, 7, 16]
+     g = (2, 1) sum ell = 3  K_{q,N}, N=0..5: [0, 0, 0, 1, 4, 11]
+     g = (2, 2) sum ell = 4  K_{q,N}, N=0..5: [0, 0, 0, 0, 1, 5]
+== 4. Running the proof on tadpole automata
+T1 reset word: baba
+== Pipeline: T1: b = (0>3, others fixed)  S = [0]
+  minimal witness: f=b w='' tau='a' r=0  u P_w x_tau = 1 ; nu(fw)=2 nu(w)=1 |S|=1
+  u = ['-1', '0', '0', '1']
+  prefix rows rank 1 of 1 ; |w|+1 <= n-1: True
+  dim L_j = [3]  dim W_j = [1]  delta = [1]  sum <= n-m: True
+  blocks [''] controls [] long blocks []
+    g=0 rho='' sigma='' tau_g='a' term=1  nu(f w sigma)=2
+    g=1 rho='a' sigma='a' tau_g='a' term=0  nu(f w sigma)=1
+    g=2 rho='aa' sigma='aa' tau_g='a' term=-1  nu(f w sigma)=0
+  short case: sum over g = 0 (must be 0, eq. 5.2)
+== Pipeline: T1: b = (0>3, others fixed)  S = [1]
+  minimal witness: f=b w='' tau='a' r=0  u P_w x_tau = -1 ; nu(fw)=0 nu(w)=1 |S|=1
+  u = ['-1', '0', '0', '1']
+  prefix rows rank 1 of 1 ; |w|+1 <= n-1: True
+  dim L_j = [3]  dim W_j = [1]  delta = [1]  sum <= n-m: True
+  blocks [''] controls [] long blocks []
+    g=0 rho='' sigma='' tau_g='a' term=-1  nu(f w sigma)=0
+    g=1 rho='a' sigma='a' tau_g='a' term=1  nu(f w sigma)=2
+    g=2 rho='aa' sigma='aa' tau_g='a' term=0  nu(f w sigma)=1
+  short case: sum over g = 0 (must be 0, eq. 5.2)
+== Pipeline: T1: b = (0>3, others fixed)  S = [2]
+  minimal witness: f=b w='a' tau='a' r=0  u P_w x_tau = -1 ; nu(fw)=0 nu(w)=1 |S|=1
+  u = ['-1', '0', '0', '1']
+  prefix rows rank 2 of 2 ; |w|+1 <= n-1: True
+  dim L_j = [3]  dim W_j = [1]  delta = [1]  sum <= n-m: True
+  blocks ['a'] controls [] long blocks [0]
+  q=0 eta=['a'] rho=[''] F=2 N=2  (N >= m-1-q: True; sum|rho| <= N-1: True)
+  p(t) = [1, 1, 1]
+    g=(0,) K=1 z='a' |fz|=2 term uP_z x=-1 nu(fz)=0
+    g=(1,) K=1 z='aa' |fz|=3 term uP_z x=1 nu(fz)=2
+    g=(2,) K=1 z='aaa' |fz|=4 term uP_z x=0 nu(fz)=1
+  long case: sum K * term = 0 (must be 0, eq. 6.10)
+== Pipeline: T1: b = (0>3, others fixed)  S = [0, 1]
+  minimal witness: f=b w='a' tau='a' r=0  u P_w x_tau = 1 ; nu(fw)=3 nu(w)=2 |S|=2
+  u = ['-1', '0', '0', '1']
+  prefix rows rank 2 of 2 ; |w|+1 <= n-1: True
+  dim L_j = [3]  dim W_j = [1]  delta = [1]  sum <= n-m: True
+  blocks ['a'] controls [] long blocks [0]
+  q=0 eta=['a'] rho=[''] F=2 N=2  (N >= m-1-q: True; sum|rho| <= N-1: True)
+  p(t) = [1, 1, 1]
+    g=(0,) K=1 z='a' |fz|=2 term uP_z x=1 nu(fz)=3
+    g=(1,) K=1 z='aa' |fz|=3 term uP_z x=-1 nu(fz)=1
+    g=(2,) K=1 z='aaa' |fz|=4 term uP_z x=0 nu(fz)=2
+  long case: sum K * term = 0 (must be 0, eq. 6.10)
+== Pipeline: T1: b = (0>3, others fixed)  S = [1, 2]
+  minimal witness: f=b w='' tau='a' r=0  u P_w x_tau = -1 ; nu(fw)=1 nu(w)=2 |S|=2
+  u = ['-1', '0', '0', '1']
+  prefix rows rank 1 of 1 ; |w|+1 <= n-1: True
+  dim L_j = [3]  dim W_j = [1]  delta = [1]  sum <= n-m: True
+  blocks [''] controls [] long blocks []
+    g=0 rho='' sigma='' tau_g='a' term=-1  nu(f w sigma)=1
+    g=1 rho='a' sigma='a' tau_g='a' term=0  nu(f w sigma)=2
+    g=2 rho='aa' sigma='aa' tau_g='a' term=1  nu(f w sigma)=3
+  short case: sum over g = 0 (must be 0, eq. 5.2)
+== Pipeline: T1: b = (0>3, others fixed)  S = [0, 2]
+  minimal witness: f=b w='' tau='a' r=0  u P_w x_tau = 1 ; nu(fw)=3 nu(w)=2 |S|=2
+  u = ['-1', '0', '0', '1']
+  prefix rows rank 1 of 1 ; |w|+1 <= n-1: True
+  dim L_j = [3]  dim W_j = [1]  delta = [1]  sum <= n-m: True
+  blocks [''] controls [] long blocks []
+    g=0 rho='' sigma='' tau_g='a' term=1  nu(f w sigma)=3
+    g=1 rho='a' sigma='a' tau_g='a' term=-1  nu(f w sigma)=1
+    g=2 rho='aa' sigma='aa' tau_g='a' term=0  nu(f w sigma)=2
+  short case: sum over g = 0 (must be 0, eq. 5.2)
+== 5. Tadpole T2 with the slowest control: b = (0>0, 1>3, 2>1, 3>2); rt = 8
+T2 reset word: abbaabba
+== Pipeline: T2  S = [0]
+  minimal witness: f=b w='b' tau='a' r=1  u P_w x_tau = 1 ; nu(fw)=2 nu(w)=1 |S|=1
+  u = ['0', '0', '-1', '1']
+  prefix rows rank 2 of 2 ; |w|+1 <= n-1: True
+  dim L_j = [1, 3]  dim W_j = [1, 1]  delta = [1, 0]  sum <= n-m: True
+  blocks ['', ''] controls ['b'] long blocks [1]
+  q=0 eta=[''] rho=[''] F=2 N=2  (N >= m-1-q: True; sum|rho| <= N-1: True)
+  p(t) = [1, 1, 1]
+    g=(0,) K=1 z='b' |fz|=2 term uP_z x=1 nu(fz)=2
+    g=(1,) K=1 z='ba' |fz|=3 term uP_z x=-1 nu(fz)=0
+    g=(2,) K=1 z='baa' |fz|=4 term uP_z x=0 nu(fz)=1
+  long case: sum K * term = 0 (must be 0, eq. 6.10)
+== Pipeline: T2  S = [1]
+  minimal witness: f=b w='ba' tau='a' r=1  u P_w x_tau = 1 ; nu(fw)=2 nu(w)=1 |S|=1
+  u = ['0', '0', '-1', '1']
+  prefix rows rank 3 of 3 ; |w|+1 <= n-1: True
+  dim L_j = [1, 3]  dim W_j = [1, 1]  delta = [1, 0]  sum <= n-m: True
+  blocks ['', 'a'] controls ['b'] long blocks [1]
+  q=0 eta=[''] rho=['a'] F=2 N=2  (N >= m-1-q: True; sum|rho| <= N-1: True)
+  p(t) = [1, 1, 1]
+    g=(0,) K=1 z='b' |fz|=2 term uP_z x=0 nu(fz)=1
+    g=(1,) K=1 z='ba' |fz|=3 term uP_z x=1 nu(fz)=2
+    g=(2,) K=1 z='baa' |fz|=4 term uP_z x=-1 nu(fz)=0
+  long case: sum K * term = 0 (must be 0, eq. 6.10)
+== Pipeline: T2  S = [2]
+  minimal witness: f=b w='b' tau='a' r=1  u P_w x_tau = -1 ; nu(fw)=0 nu(w)=1 |S|=1
+  u = ['0', '0', '-1', '1']
+  prefix rows rank 2 of 2 ; |w|+1 <= n-1: True
+  dim L_j = [1, 3]  dim W_j = [1, 1]  delta = [1, 0]  sum <= n-m: True
+  blocks ['', ''] controls ['b'] long blocks [1]
+  q=0 eta=[''] rho=[''] F=2 N=2  (N >= m-1-q: True; sum|rho| <= N-1: True)
+  p(t) = [1, 1, 1]
+    g=(0,) K=1 z='b' |fz|=2 term uP_z x=-1 nu(fz)=0
+    g=(1,) K=1 z='ba' |fz|=3 term uP_z x=0 nu(fz)=1
+    g=(2,) K=1 z='baa' |fz|=4 term uP_z x=1 nu(fz)=2
+  long case: sum K * term = 0 (must be 0, eq. 6.10)
+== Pipeline: T2  S = [0, 1]
+  minimal witness: f=b w='b' tau='a' r=1  u P_w x_tau = 1 ; nu(fw)=3 nu(w)=2 |S|=2
+  u = ['0', '0', '-1', '1']
+  prefix rows rank 2 of 2 ; |w|+1 <= n-1: True
+  dim L_j = [1, 3]  dim W_j = [1, 1]  delta = [1, 0]  sum <= n-m: True
+  blocks ['', ''] controls ['b'] long blocks [1]
+  q=0 eta=[''] rho=[''] F=2 N=2  (N >= m-1-q: True; sum|rho| <= N-1: True)
+  p(t) = [1, 1, 1]
+    g=(0,) K=1 z='b' |fz|=2 term uP_z x=1 nu(fz)=3
+    g=(1,) K=1 z='ba' |fz|=3 term uP_z x=0 nu(fz)=2
+    g=(2,) K=1 z='baa' |fz|=4 term uP_z x=-1 nu(fz)=1
+  long case: sum K * term = 0 (must be 0, eq. 6.10)
+== Pipeline: T2  S = [1, 2]
+  minimal witness: f=b w='b' tau='a' r=1  u P_w x_tau = -1 ; nu(fw)=1 nu(w)=2 |S|=2
+  u = ['0', '0', '-1', '1']
+  prefix rows rank 2 of 2 ; |w|+1 <= n-1: True
+  dim L_j = [1, 3]  dim W_j = [1, 1]  delta = [1, 0]  sum <= n-m: True
+  blocks ['', ''] controls ['b'] long blocks [1]
+  q=0 eta=[''] rho=[''] F=2 N=2  (N >= m-1-q: True; sum|rho| <= N-1: True)
+  p(t) = [1, 1, 1]
+    g=(0,) K=1 z='b' |fz|=2 term uP_z x=-1 nu(fz)=1
+    g=(1,) K=1 z='ba' |fz|=3 term uP_z x=1 nu(fz)=3
+    g=(2,) K=1 z='baa' |fz|=4 term uP_z x=0 nu(fz)=2
+  long case: sum K * term = 0 (must be 0, eq. 6.10)
+== Pipeline: T2  S = [0, 2]
+  minimal witness: f=b w='ba' tau='a' r=1  u P_w x_tau = -1 ; nu(fw)=1 nu(w)=2 |S|=2
+  u = ['0', '0', '-1', '1']
+  prefix rows rank 3 of 3 ; |w|+1 <= n-1: True
+  dim L_j = [1, 3]  dim W_j = [1, 1]  delta = [1, 0]  sum <= n-m: True
+  blocks ['', 'a'] controls ['b'] long blocks [1]
+  q=0 eta=[''] rho=['a'] F=2 N=2  (N >= m-1-q: True; sum|rho| <= N-1: True)
+  p(t) = [1, 1, 1]
+    g=(0,) K=1 z='b' |fz|=2 term uP_z x=0 nu(fz)=2
+    g=(1,) K=1 z='ba' |fz|=3 term uP_z x=-1 nu(fz)=1
+    g=(2,) K=1 z='baa' |fz|=4 term uP_z x=1 nu(fz)=3
+  long case: sum K * term = 0 (must be 0, eq. 6.10)
+== 6. Search 5-state automata (cycle Z/3, two tail states 3>4>0 under a) for a witness with r >= 1
+rt = 10
+== Pipeline: 5-state b=(4, 0, 3, 2, 1)  S = [0]
+  minimal witness: f=b w='ba' tau='aa' r=1  u P_w x_tau = -1 ; nu(fw)=0 nu(w)=1 |S|=1
+  u = ['0', '-1', '-1', '1', '1']
+  prefix rows rank 3 of 3 ; |w|+1 <= n-1: True
+  dim L_j = [2, 4]  dim W_j = [2, 2]  delta = [2, 0]  sum <= n-m: True
+  blocks ['', 'a'] controls ['b'] long blocks [1]
+  q=0 eta=[''] rho=['a'] F=2 N=3  (N >= m-1-q: True; sum|rho| <= N-1: True)
+  p(t) = [1, 1, 1]
+    g=(0,) K=1 z='b' |fz|=2 term uP_z x=0 nu(fz)=1
+    g=(1,) K=1 z='ba' |fz|=3 term uP_z x=-1 nu(fz)=0
+    g=(2,) K=1 z='baa' |fz|=4 term uP_z x=1 nu(fz)=2
+  long case: sum K * term = 0 (must be 0, eq. 6.10)
+
+rt = 10
+== Pipeline: 5-state b=(4, 0, 3, 2, 1)  S = [1]
+  minimal witness: f=b w='b' tau='aa' r=1  u P_w x_tau = 1 ; nu(fw)=2 nu(w)=1 |S|=1
+  u = ['0', '-1', '-1', '1', '1']
+  prefix rows rank 2 of 2 ; |w|+1 <= n-1: True
+  dim L_j = [2, 4]  dim W_j = [2, 2]  delta = [2, 0]  sum <= n-m: True
+  blocks ['', ''] controls ['b'] long blocks [1]
+  q=0 eta=[''] rho=[''] F=2 N=3  (N >= m-1-q: True; sum|rho| <= N-1: True)
+  p(t) = [1, 1, 1]
+    g=(0,) K=1 z='b' |fz|=2 term uP_z x=1 nu(fz)=2
+    g=(1,) K=1 z='ba' |fz|=3 term uP_z x=0 nu(fz)=1
+    g=(2,) K=1 z='baa' |fz|=4 term uP_z x=-1 nu(fz)=0
+  long case: sum K * term = 0 (must be 0, eq. 6.10)
+
+witnesses with r >= 1 found: 2 in 4 trials
+== 7. S_3 cluster with one tail state
+  control (6, 1, 2, 3, 4, 5, 6) rt = (10, 'cxcycycxcy')  bound (m-1)(n-1)+ms = 36
+  control (6, 0, 2, 3, 4, 5, 6) rt = (8, 'cyccyccy')  bound (m-1)(n-1)+ms = 36
+  control (1, 1, 2, 3, 4, 5, 6) rt = None  bound (m-1)(n-1)+ms = 36
+  elements: [(0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)]  x-map (2, 3, 0, 1, 5, 4, 0)  y-map (3, 2, 5, 4, 0, 1, 0)
+== 8. Search for a small example with two free slots (q = 1)
+examples with q >= 1 found: 0 in 3000 trials

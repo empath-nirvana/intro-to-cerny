@@ -1,0 +1,169 @@
+== Prologue
+gate/turn: rt = 3 gtg
+  after gg remain 2
+  after gt remain 2
+  after tg remain 2
+  after tt remain 4
+one-rail gate: rt = 5 gtgtg
+kick (= C_4): rt = 9 gtttgtttg
+corridor n=4: rt 3 reset words of length 3: eee www
+corridor with n rooms: rt = n-1 checked for n = 2..8
+== Chapter 1: counting tables
+2 states 2 letters: 16  3 states 2 letters: 729  4 states 2 letters: 65536
+partial 3-state table with 2 empty cells: fillings 9
+turnstile L.cppccp = L
+== Chapter 2: words in C_4
+  state 0 : q.ab = 1  q.ba = 1
+  state 1 : q.ab = 2  q.ba = 2
+  state 2 : q.ab = 0  q.ba = 3
+  state 3 : q.ab = 0  q.ba = 1
+  shortest word from 2 to 0: aa  2.aa = 0  2.ab = 0
+  1.aab = 0  2.aab = 0  Q.aab = {0,1,2}
+  Q.b = {0,1,2}  Q.baaa = {0,1,3}  Q.baaab = {0,1}
+  words of length 3 over 2 letters: 8  length 4: 16  length 5: 32
+  along baaabaaab: {0,1,2,3} {0,1,2} {1,2,3} {0,2,3} {0,1,3} {0,1} {1,2} {2,3} {0,3} {0}  sizes 4,3,3,3,3,2,2,2,2,1
+== Chapter 3: machines that accept
+  ends-in-ab "ab" 012 true
+  ends-in-ab "abb" 0120 false
+  ends-in-ab "aab" 0112 true
+  ends-in-ab "bbab" 00012 true
+  ends-in-ab "" 0 false
+  ends-in-ab "abab" 01212 true
+  ends-in-ab "aba" 0121 false
+  ends-in-ab and contains-aa machines agree with their rules on all words of length <= 8
+  binary 110: 0,1,0,0 true  101: 0,1,2,2 false
+  divisible-by-3 and parity machines checked on 0..511
+  ends-in-ab as an automaton: rt = "a"  parity: rt = null
+  completed no-bb machine: rt = bb  Q.bb = {2}
+  NFA "letter number 2 from the end is a": 3 states; reachable token patterns: 4 {0} {0,1} {0,1,2} {0,2}
+  NFA "letter number 3 from the end is a": 4 states; reachable token patterns: 8 
+  NFA "letter number 4 from the end is a": 5 states; reachable token patterns: 16 
+    baab {0} {0} {0,1} {0,1,2} {0,2} accepted
+    abb {0} {0,1} {0,2} {0} rejected
+    aba {0} {0,1} {0,2} {0,1} rejected
+    bab {0} {0} {0,1} {0,2} accepted
+  after aa, ab, ba, bb: {"aa":"{0,1,2}","ab":"{0,2}","ba":"{0,1}","bb":"{0}"}
+== Chapter 4.1: runs eventually cycle
+  n = 1 : all 1 maps. latest first repeat: press 1 ; longest run-up: 0 ; most strict drops of Q.a^i: 0
+  n = 2 : all 4 maps. latest first repeat: press 2 ; longest run-up: 1 ; most strict drops of Q.a^i: 1
+  n = 3 : all 27 maps. latest first repeat: press 3 ; longest run-up: 2 ; most strict drops of Q.a^i: 2
+  n = 4 : all 256 maps. latest first repeat: press 4 ; longest run-up: 3 ; most strict drops of Q.a^i: 3
+  n = 5 : all 3125 maps. latest first repeat: press 5 ; longest run-up: 4 ; most strict drops of Q.a^i: 4
+  n = 6 : all 46656 maps. latest first repeat: press 6 ; longest run-up: 5 ; most strict drops of Q.a^i: 5
+  T5, a-run from 3: 3,4,0,1,2,0,1
+  T1: Q.a = {0,1,2}  Q.aa = {0,1,2}
+  seven-state example [1,2,0,4,0,6,5] : {0,1,2,3,4,5,6} {0,1,2,4,5,6} {0,1,2,5,6} {0,1,2,5,6} {0,1,2,5,6}
+  permutation [1,2,0,4,3] returns to the identity after 6 presses
+== Chapter 4.2: product
+  even-number-of-a x ends-in-ab: cells 6 reachable 6  shortest word accepted by both: aab
+  cells where both accept: 1 ; cells where at least one accepts: 4
+  words of length 3 accepted by both: aab ; length <= 2: 0
+  order of visiting all six cells, one word: abbab (length 5)
+== Chapter 5.1: reset words
+  T1: rt 4 baba  baba: {0}
+  T2: rt 8 abbaabba  abbaabba: {0}
+  exercise automaton: rt 5 baaba  baaba: {0,1,2,3} {0,2,3} {0,1} {1,2} {2,3} {0}
+  no-chute building: rt null
+  T1 along baba: {0,1,2,3} {1,2,3} {0,2} {2,3} {0}
+== Chapter 5.2: the landscape of subsets
+  step 0 : {0,1,2,3}
+  step 1 : {0,1,2}
+  step 2 : {1,2,3}
+  step 3 : {0,2,3}
+  step 4 : {0,1,3} {0,2}
+  step 5 : {0,1} {1,3}
+  step 6 : {1,2}
+  step 7 : {2,3}
+  step 8 : {0,3}
+  step 9 : {0}
+  step 10 : {1}
+  step 11 : {2}
+  step 12 : {3}
+  sets reachable from Q in C_4: 15 of 15 nonempty sets
+  from {0,2}: {1,3} {0,2}  from {1,3}: {0,2} {0,1}
+  n = 2 : 2^n - n - 1 = 1  nonempty sets: 3
+  n = 3 : 2^n - n - 1 = 4  nonempty sets: 7
+  n = 4 : 2^n - n - 1 = 11  nonempty sets: 15
+  n = 5 : 2^n - n - 1 = 26  nonempty sets: 31
+  n = 10 : 2^n - n - 1 = 1013  nonempty sets: 1023
+  n = 20 : 2^n - n - 1 = 1048555  nonempty sets: 1048575
+  rt(C_n) = (n-1)^2 for n = 2..7
+== Chapter 5.3 and 5.4: pairs
+  two wings {"a":[1,0,3,2],"b":[0,0,2,2]} pairs: {"12":null,"13":null,"23":"b","01":"b","02":null,"03":null} rt: null
+  C_3: pair merge lengths {"12":2,"01":3,"02":1}  longest 3 for 01 ; n(n-1)/2 = 3
+  C_4: pair merge lengths {"12":3,"13":5,"23":2,"01":4,"02":6,"03":1}  longest 6 for 02 ; n(n-1)/2 = 6
+  C_5: pair merge lengths {"12":4,"13":9,"14":6,"23":3,"24":8,"34":2,"01":5,"02":10,"03":7,"04":1}  longest 10 for 02 ; n(n-1)/2 = 10
+  C_6: pair merge lengths   longest 15 for 03 ; n(n-1)/2 = 15
+  C_7: pair merge lengths   longest 21 for 03 ; n(n-1)/2 = 21
+  C_4 pair words: {"12":"aab","13":"baaab","23":"ab","01":"aaab","02":"abaaab","03":"b"}
+  C_4 pair {0,2} path: {0,2} {1,3} {0,1} {1,2} {2,3} {0,3} {0}
+  all 16 2-letter automata with 2 states: longest merge of a mergeable pair = 1 ; n(n-1)/2 = 1 ; automata reaching it: 12 e.g. {"a":[0,0],"b":[0,0]}
+  all 729 2-letter automata with 3 states: longest merge of a mergeable pair = 3 ; n(n-1)/2 = 3 ; automata reaching it: 72 e.g. {"a":[2,1,0],"b":[1,0,0]}
+  all 65536 2-letter automata with 4 states: longest merge of a mergeable pair = 6 ; n(n-1)/2 = 6 ; automata reaching it: 144 e.g. {"a":[0,3,1,2],"b":[2,1,0,0]}
+  all 9765625 2-letter automata with 5 states: longest merge of a mergeable pair = 10 ; n(n-1)/2 = 10 ; automata reaching it: 240 e.g. {"a":[0,1,2,3,0],"b":[2,4,3,1,0]}
+  n = 3 : pairs 3  greedy bound n(n-1)^2/2 = 6  (n^3-n)/6 = 4  (n-1)^2 = 4  2^n-n-1 = 4
+  n = 4 : pairs 6  greedy bound n(n-1)^2/2 = 18  (n^3-n)/6 = 10  (n-1)^2 = 9  2^n-n-1 = 11
+  n = 5 : pairs 10  greedy bound n(n-1)^2/2 = 40  (n^3-n)/6 = 20  (n-1)^2 = 16  2^n-n-1 = 26
+  n = 10 : pairs 45  greedy bound n(n-1)^2/2 = 405  (n^3-n)/6 = 165  (n-1)^2 = 81  2^n-n-1 = 1013
+  n = 20 : pairs 190  greedy bound n(n-1)^2/2 = 3610  (n^3-n)/6 = 1330  (n-1)^2 = 361  2^n-n-1 = 1048555
+  n = 100 : pairs 4950  greedy bound n(n-1)^2/2 = 490050  (n^3-n)/6 = 166650  (n-1)^2 = 9801  2^n-n-1 = 1.268e+30
+  2^20 = 1048576  2^100 = 1.268e+30  digits: 31
+== Chapter 5.4: pair by pair (greedy), with the rule the figure uses
+  C4: greedy baababaaab (10) steps 03:b 12:aab 02:abaaab ; shortest 9
+  C5: greedy baabaabaaaabaaaab (17) steps 04:b 23:aab 23:aab 02:aaaabaaaab ; shortest 16
+  T1: greedy baba (4) steps 03:b 23:a 02:ba ; shortest 4
+  T2: greedy abbaabba (8) steps 23:a 12:bba 01:abba ; shortest 8
+  wings: greedy fails ; shortest none
+== Chapter 5.5: colouring pairs round by round
+  C_4 rounds: [["03"],["23"],["12"],["01"],["13"],["02"]]
+  T2 rounds: [["23"],["13"],["12"],["01"],["02","03"]]
+  two wings rounds: [["01","23"]]
+  six-state check machine: [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1]  pairs 15  nonempty sets 63
+== Chapter 6.1: the slowest machines (exhaustive over all tables)
+  n = 2 , 2 letters: 16 tables, 12 synchronizing; largest reset threshold 1 = (n-1)^2 ? true ; tables reaching it: 12 e.g. [[0,0],[0,0]]
+  n = 3 , 2 letters: 729 tables, 549 synchronizing; largest reset threshold 4 = (n-1)^2 ? true ; tables reaching it: 24 e.g. [[2,0,1],[1,0,0]]
+  n = 4 , 2 letters: 65536 tables, 51520 synchronizing; largest reset threshold 9 = (n-1)^2 ? true ; tables reaching it: 96 e.g. [[0,3,1,2],[2,1,0,0]]
+  n = 5 , 2 letters: 9765625 tables, 8063385 synchronizing; largest reset threshold 16 = (n-1)^2 ? true ; tables reaching it: 240 e.g. [[0,1,2,3,0],[2,4,3,1,0]]
+  n = 2 , 3 letters: 64 tables, 56 synchronizing; largest reset threshold 1 = (n-1)^2 ? true ; tables reaching it: 56 e.g. [[0,0],[0,0],[0,0]]
+  n = 3 , 3 letters: 19683 tables, 18375 synchronizing; largest reset threshold 4 = (n-1)^2 ? true ; tables reaching it: 396 e.g. [[2,0,1],[1,0,0],[1,0,0]]
+  n = 4 , 3 letters: 16777216 tables, 16235200 synchronizing; largest reset threshold 9 = (n-1)^2 ? true ; tables reaching it: 1296 e.g. [[0,3,1,2],[2,1,0,0],[2,1,0,0]]
+== Chapter 6.2 and 6.3
+  C_3: word (b a^2)^1 b, length 4 , payoff moves 2 , setup moves 2 , rt 4
+  C_4: word (b a^3)^2 b, length 9 , payoff moves 3 , setup moves 6 , rt 9
+  C_5: word (b a^4)^3 b, length 16 , payoff moves 4 , setup moves 12 , rt 16
+  C_6: word (b a^5)^4 b, length 25 , payoff moves 5 , setup moves 20 , rt 25
+  C_7: word (b a^6)^5 b, length 36 , payoff moves 6 , setup moves 30 , rt 36
+  n = 2 : (n-1)^2 = 1  (n^3-n)/6 = 1  difference 0 = (n-1)(n-2)(n-3)/6 = -0  2^n-n-1 = 1
+  n = 3 : (n-1)^2 = 4  (n^3-n)/6 = 4  difference 0 = (n-1)(n-2)(n-3)/6 = 0  2^n-n-1 = 4
+  n = 4 : (n-1)^2 = 9  (n^3-n)/6 = 10  difference 1 = (n-1)(n-2)(n-3)/6 = 1  2^n-n-1 = 11
+  n = 5 : (n-1)^2 = 16  (n^3-n)/6 = 20  difference 4 = (n-1)(n-2)(n-3)/6 = 4  2^n-n-1 = 26
+  n = 10 : (n-1)^2 = 81  (n^3-n)/6 = 165  difference 84 = (n-1)(n-2)(n-3)/6 = 84  2^n-n-1 = 1013
+  n = 100 : (n-1)^2 = 9801  (n^3-n)/6 = 166650  difference 156849 = (n-1)(n-2)(n-3)/6 = 156849  2^n-n-1 = > 10^30
+  first n with proved bound more than twice the conjectured one: 10  values 165 162
+  first n with ratio above 3: 16
+  ratio at n = 30: 5.34
+== Site functions agree with the independent search
+  4000 random 2-letter automata with 2..6 states: shortestReset agrees; greedy succeeds exactly when a reset word exists; greedy length within [rt, n(n-1)^2/2]
+  difference(ends-in-ab, itself) = null  ; against a wrong machine: {"word":"abb","mine":true}
+all assertions passed
+== Extra: sections 1.3, 3.3, 2.2, 2.1
+  partial machine a=[1,2,-], b=[0,-,0] from state 0: stuck words of length <= 3: ab aaa aba abb bab
+  completed with a trap (state 3): rt 3 aaa
+  two-letter words sending 2 to 0 in C_4: aa ab ; aaaa is the identity: true
+  words of length <= 3 over {a,b}: 15 ; 3 letters, length 4: 81 ; maps of a 4-set: 256 ; bijections: 24
+  NFA exercise: a: 0->1, 1->{0,2}, 2->2. from 1 by aa: {1,2}; from 0 by aa: {0,2}
+  baaab in C_4 sizes: 4,3,3,3,3,2
+== Extra: chapter 4
+  4-state set machine (states 0, 01, 02, 012) accepts exactly "second letter from the end is a": all words of length <= 10; baab ends in state 02
+  T5: Q.a, Q.aa, Q.aaa = {0,1,2,4} {0,1,2} {0,1,2}
+  permutation [1,2,0,4,3]: a^6 = [0,1,2,3,4]  a^5 then a = [0,1,2,3,4]  smaller powers equal to identity: 0
+  path 0>1>2>3>4>4: presses until one token: 4
+  C_4 squared: off-diagonal cells sent to the diagonal by b: (0,3) (3,0) ; by a: 0
+  parity machine times itself: reachable cells 2 of 4;  2*3*4 = 24 ; 2^10 = 1024
+== Extra: chapter 5
+  six rooms, chute 3->0: rt null ; mergeable pairs: 14:3 25:2 03:1 ; never: 12
+  C_6: all 15 pairs mergeable: true ; rt 25
+  T1 baba sizes 4,3,2,2,1
+  C_5 pair {0,2}: aaaabaaaab {0,2} {1,3} {2,4} {0,3} {1,4} {0,1} {1,2} {2,3} {3,4} {0,4} {0} distinct pairs: 10
+  C_4 landscape: sets of size >= 2: 11  farthest set {3} at 12
+  naive round count bound for n=100, k=2: pairs^2 * k = 49005000

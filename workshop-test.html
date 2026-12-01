@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The designer's workshop: test page</title>
+<link rel="stylesheet" href="site/css/book.css">
+<link rel="stylesheet" href="site/css/workshop.css">
+</head>
+<body>
+<header class="bar">
+  <span class="bar-title">The Reset Word</span>
+  <span class="bar-where">Test page for the designer's workshop</span>
+</header>
+<main id="view">
+<article class="chapter" data-chapter="c6">
+<section class="section">
+<h2><span class="sec">Test 1</span>The full workshop</h2>
+<p>Default settings: 3 to 10 rooms, 2 or 3 buttons, every preset, record board and share code.
+  <button type="button" id="theme">Switch light and dark</button></p>
+<figure class="fig">
+  <div class="workshop" id="full" data-config='{}'></div>
+  <figcaption><b>Figure.</b> You are the designer. The computer is the perfect solver.</figcaption>
+</figure>
+
+<h2><span class="sec">Test 2</span>The small workshop for Section 3.1</h2>
+<p>Three rooms, two buttons, goal 4, no board and no share code. The description is a JSON script inside the placeholder.</p>
+<figure class="fig">
+  <div class="workshop" id="small"><script type="application/json">
+  {"min": 3, "max": 3, "buttons": [2], "presets": ["scratch", "random"], "goal": 4,
+   "title": "How hard can three rooms be?", "board": false, "share": false, "store": false}
+  </script></div>
+</figure>
+
+<h2><span class="sec">Test 3</span>A workshop that opens on a design</h2>
+<p>It opens on a share code, with the round building offered at once.</p>
+<figure class="fig">
+  <div class="workshop" id="coded" data-config='{"min": 3, "max": 8, "start": "5-12340-01230", "roundLocked": false, "store": false}'></div>
+</figure>
+</section>
+</article>
+</main>
+<script src="site/js/automata.js"></script>
+<script src="site/js/puzzles-data.js"></script>
+<script src="site/js/puzzles.js"></script>
+<script src="site/js/workshop.js"></script>
+<script>
+document.getElementById('theme').addEventListener('click', function () {
+  var r = document.documentElement;
+  r.setAttribute('data-theme', r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+});
+</script>
+</body>
+</html>

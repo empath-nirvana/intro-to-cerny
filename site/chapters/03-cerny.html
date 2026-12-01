@@ -1,0 +1,420 @@
+<header class="chapter-head">
+  <p class="chapter-num">Chapter 3</p>
+  <h1>The Černý conjecture</h1>
+  <p class="chapter-lede">How hard can a puzzle be? You design puzzles for a solver that never misses, meet a family of buildings that needs 4, 9, 16, 25 moves and so on, and arrive at a question that nobody has been able to answer.</p>
+</header>
+
+<section class="section" data-id="s6-1" data-title="The designer and the solver">
+<h2><span class="sec">3.1</span>The designer and the solver</h2>
+
+<p>Until now you solved puzzles that somebody else had made. Now change sides.</p>
+
+<p>Think of a contest between two players. The <strong class="term">designer</strong> builds a puzzle: some rooms, a few buttons, and for every button one arrow out of every room. The <strong class="term">solver</strong> then looks for the shortest list of moves that works wherever the robot starts. The designer wants that list to be long. The solver wants it to be short.</p>
+
+<p>In this chapter both players are as good as they can be. The solver is a computer. It tries every possibility, as in <a href="#s5-2">Section 2.2</a>, so it never misses a shorter answer. The designer is you.</p>
+
+<p>There is one rule for the designer. The puzzle must be solvable. A puzzle that nobody can solve is not hard. It is broken, and it does not count.</p>
+
+<p>The words of this chapter are rooms, buttons and moves. Chapter 2 called a room a state and a move a letter, and it called a list of moves that works from every room a reset word. Two figures of this chapter still say so.</p>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>You have three rooms and two buttons. Move the arrows as you like: tap a room, then tap the room its arrow should lead to. After every change the solver tells you how many moves it needs. Make that number as large as you can.</p>
+</aside>
+
+<figure class="fig">
+  <div class="workshop" data-config='{"min": 3, "max": 10, "n": 3, "buttons": [2, 3], "k": 2, "presets": ["scratch", "random", "round"], "roundLocked": true, "start": "3-120-002", "board": true, "share": true}'></div>
+  <figcaption><b>Figure 3.1.</b> You design, the computer solves. Every change of an arrow starts a new search for the fewest moves. The record board keeps your best design for every number of rooms. The code of a design lets you send it to a friend.</figcaption>
+</figure>
+
+<details class="pause">
+  <summary>What is your best score with three rooms and two buttons? Could a cleverer designer make the solver need 5 moves, or 10?</summary>
+  <div class="pause-body">
+    <p>No. The best score is 4. There are 729 ways to draw the arrows for three rooms and two buttons. A computer search through all of them finds that 549 can be solved, that none needs more than 4 moves, and that 24 need exactly 4.</p>
+  </div>
+</details>
+
+<p>So for three rooms we know the answer to both halves of the contest: the best designer can force 4 moves, and the best solver never needs more. Here is one of those 24 best designs, as a place you can walk through. You have met its bigger sister, the round building, in <a href="#s2-3">Section 1.3</a>.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="round-3" data-diagram="on"></div></figure>
+
+<p>The same search can be run for other sizes. It goes through every design, finds the fewest moves for each by the method of <a href="#s5-2">Section 2.2</a>, and keeps the largest number it meets.</p>
+
+<div class="table-wrap">
+<table class="ttable">
+  <thead><tr><th>rooms</th><th>designs with two buttons</th><th>moves the best design forces</th></tr></thead>
+  <tbody>
+    <tr><th>2</th><td>16</td><td>1</td></tr>
+    <tr><th>3</th><td>729</td><td>4</td></tr>
+    <tr><th>4</th><td>65 536</td><td>9</td></tr>
+    <tr><th>5</th><td>9 765 625</td><td>16</td></tr>
+  </tbody>
+  <caption>The best designs with two buttons that can be solved, found by trying every design. With three buttons the largest values for 2, 3 and 4 rooms are again 1, 4 and 9.</caption>
+</table>
+</div>
+
+<details class="pause">
+  <summary>Guess the next entry of 1, 4, 9, 16. Then guess the rule behind the numbers.</summary>
+  <div class="pause-body">
+    <p>The numbers are 1 × 1, 2 × 2, 3 × 3 and 4 × 4. The natural guess for six rooms is 5 × 5 = 25. The rule: take the number of rooms, subtract one, and multiply the result by itself.</p>
+  </div>
+</details>
+
+<p>The workshop draws this number for every size it offers and calls it the <strong class="term">record line</strong>. Go back to it, add a room, and try to reach the line with four rooms, then with five. The table stops at five rooms. Beyond it, the record line is the best score that anyone has found. Whether a higher score is possible is the question of this chapter.</p>
+
+<p>Is this the pattern for ever? Could some designer, with many buttons and a clever plan, force more moves than this rule allows?</p>
+
+<div class="claim">
+  <span class="box-label">The Černý conjecture</span>
+  <p>Take a puzzle that can be solved. Count its rooms, subtract one, and multiply the result by itself. The puzzle can be solved in at most that many moves.</p>
+  <p>For 4 rooms that is 3 × 3 = 9 moves, and for 10 rooms it is 9 × 9 = 81. With $n$ for the number of rooms, the number is written $(n-1)^2$. This book calls it the <strong class="term">conjectured number</strong>. It is the record line of the workshop.</p>
+</div>
+
+<p>As a contest, the conjecture says that no designer can force more than the conjectured number of moves. The next section shows a design that forces exactly that many. So if the conjecture is true, the conjectured number is the best possible solution to the hardest possible puzzle.</p>
+
+<p>Nobody knows whether the conjecture is true. The conjecture is named after Ján Černý. In 1964 he described, for every number of rooms, a design that forces exactly the conjectured number of moves. It is the design of the next section. It is one of the best known and oldest open problems of its kind.</p>
+
+<h3>Why the precision matters</h3>
+
+<p>The conjecture speaks about <em>every</em> puzzle that can be solved, with any number of buttons, and its number depends on the number of rooms alone. A single design of any size that forces one move more than the conjectured number would show that it is false.</p>
+
+<p>The table above is evidence. It is not a proof, and it cannot be continued into one. It covers two buttons and at most five rooms. For six rooms there are more than two thousand million designs with two buttons, and each further room multiplies the work by a larger factor than the last. No search will ever reach every size. Something other than trying is needed: an argument that covers every puzzle at once. <a href="#s6-3">Section 3.3</a> says how far such arguments have come.</p>
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>How many designs are there for six rooms and two buttons?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>A design has 6 × 2 = 12 arrows, and each arrow leads to one of 6 rooms. Multiply 6 by itself 12 times: 2 176 782 336.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>For three rooms you do not need a search to know that no design, with any number of buttons, forces more than 4 moves. Which guarantee of Chapter 2 tells you so? What does it say for two rooms?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>The count through all sets of <a href="#s5-2">Section 2.2</a>: a shortest answer never visits the same set twice. Three rooms have 8 sets. Leave out the empty one and the three with a single room, and 4 are left, which is 2 × 2. Two rooms have 4 sets, and 4 − 1 − 2 = 1 is left, which is 1 × 1. So for two and three rooms the Černý conjecture has been proved, in a few lines. For four rooms the same count gives 11, and the conjecture says 9.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>In Figure 3.1, with three rooms and two buttons, find a design for which the solver needs 1 move, one for which it needs 3 moves, and one for which it needs 4.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>There are many. One move: let button A lead from every room to room 0. Three moves: the design the workshop starts with, for which the solver presses B, A, B. Four moves: keep button A as it is at the start, and let button B lead from room 2 to room 0 and stay put in rooms 0 and 1. The solver then presses B, A, A, B. This last design is the subject of the next section.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s6-1">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>some rooms, a few buttons, and for every button one arrow out of every room</td><td>A complete deterministic finite <b>automaton</b> $\mathscr{A}$: rooms are states, buttons are letters, and the arrows are the transition function.</td></tr>
+        <tr><td>the shortest list of moves that works wherever the robot starts</td><td>A shortest <b>reset word</b> (synchronizing word) $w$: one with $|Q \cdot w| = 1$.</td></tr>
+        <tr><td>The puzzle must be solvable</td><td>The automaton is <b>synchronizing</b>: it has a reset word.</td></tr>
+        <tr><td>the fewest moves</td><td>The <b>reset threshold</b> $\rt(\mathscr{A}) = \min \{ |w| : w \text{ is a reset word of } \mathscr{A} \}$.</td></tr>
+        <tr><td>solver</td><td>The minimum over reset words. A breadth-first search in the power automaton computes $\rt(\mathscr{A})$ exactly.</td></tr>
+        <tr><td>designer</td><td>The maximum over synchronizing automata with $n$ states.</td></tr>
+        <tr><td>moves the best design forces</td><td>The <b>Černý function</b> $C(n) = \max_{\mathscr{A}} \rt(\mathscr{A}) = \max_{\mathscr{A}} \min_{w} |w|$, over all synchronizing automata with $n$ states and their reset words. The table gives the largest value over two letters.</td></tr>
+        <tr><td>designs with two buttons</td><td>$n^{2n}$ transition tables: <span class="mval" data-f="tables" data-n="2" data-k="2">16</span>, <span class="mval" data-f="tables" data-n="3" data-k="2">729</span>, <span class="mval" data-f="tables" data-n="4" data-k="2">65 536</span>, <span class="mval" data-f="tables" data-n="5" data-k="2">9 765 625</span> for $n = 2, \dots, 5$, and <span class="mval" data-f="tables" data-n="6" data-k="2">2 176 782 336</span> for $n = 6$ (exercise 1).</td></tr>
+        <tr><td>The Černý conjecture</td><td>$\rt(\mathscr{A}) \le (n-1)^2$ for every synchronizing automaton $\mathscr{A}$ with $n$ states.</td></tr>
+        <tr><td>the best possible solution to the hardest possible puzzle</td><td>The same conjecture as a min–max statement: $\max_{\mathscr{A}} \min_{w} |w| = (n-1)^2$, that is, $C(n) = (n-1)^2$. The inequality $C(n) \ge (n-1)^2$ is proved: the Černý automata $\mathscr{C}_n$ of <a href="#s6-2">Section 3.2</a> attain it. The inequality $C(n) \le (n-1)^2$ is the open part.</td></tr>
+        <tr><td>conjectured number</td><td>$(n-1)^2$: <span class="mval" data-f="cerny" data-n="2">1</span>, <span class="mval" data-f="cerny" data-n="3">4</span>, <span class="mval" data-f="cerny" data-n="4">9</span>, <span class="mval" data-f="cerny" data-n="5">16</span> for $n = 2, \dots, 5$; <span class="mval" data-f="cerny" data-n="6">25</span> for $n = 6$ and <span class="mval" data-f="cerny" data-n="10">81</span> for $n = 10$.</td></tr>
+        <tr><td>record line</td><td>The value $(n-1)^2 = \rt(\mathscr{C}_n)$. It is a lower bound for $C(n)$ for every $n$; whether it equals $C(n)$ is the conjecture.</td></tr>
+        <tr><td>best designs</td><td>Automata with $\rt(\mathscr{A}) = (n-1)^2$ are called <b>extreme</b> (also: extremal).</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p><b>Exercise 2, in general.</b> The bound $2^n - n - 1$ of <a href="#s5-2">Section 2.2</a> equals $(n-1)^2$ for $n = 2$ and $n = 3$, so the conjecture holds there. For $n = 4$ it gives <span class="mval" data-f="sets" data-n="4">11</span>.</p>
+      <p><b>History.</b> The automata $\mathscr{C}_n$ and the bounds $(n-1)^2 \le C(n) \le 2^n - n - 1$ are in Černý (1964). That paper does not state the conjecture. Černý stated it in a talk in 1969, and it first appeared in print in Černý, Pirická and Rosenauerová (1971).</p>
+    </div>
+    <ul class="maths-refs">
+      <li>J. Černý, <i>Poznámka k homogénnym experimentom s konečnými automatmi</i>, Matematicko-fyzikálny časopis SAV 14(3):208–216, 1964. English translation: <i>A note on homogeneous experiments with finite automata</i>, J. Autom. Lang. Comb. 24(2–4):123–132, 2019, <a href="https://doi.org/10.25596/jalc-2019-123">doi:10.25596/jalc-2019-123</a>.</li>
+      <li>J. Černý, A. Pirická, B. Rosenauerová, <i>On directable automata</i>, Kybernetika 7(4):289–298, 1971.</li>
+      <li>M. V. Volkov, <i>Synchronizing automata and the Černý conjecture</i>, LATA 2008, LNCS 5196, pp. 11–27, <a href="https://doi.org/10.1007/978-3-540-88282-4_4">doi:10.1007/978-3-540-88282-4_4</a>. A survey; the notation of these panels follows it.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Synchronizing_word">Synchronizing word</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s6-2" data-title="The round building in every size">
+<h2><span class="sec">3.2</span>The round building in every size</h2>
+
+<p>Nothing in the round building depended on the number four. Take any number of rooms, and arrange them in a ring, numbered from 0. Command <span class="w">a</span> walks one room clockwise. Command <span class="w">b</span> uses a chute from the last room to room 0, and does nothing elsewhere.</p>
+
+<p>This is the <strong class="term">round building</strong>, in every size. It is the family of designs that Černý described. Experts call it the Černý automaton. Černý is pronounced roughly "CHAIR-nee".</p>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>Here are the round buildings with four, five and six rooms as puzzles. The building with three rooms, in <a href="#s6-1">Section 3.1</a>, needed 4 moves. Start with four rooms, and look for an answer with fewer than nine moves. Before you play five rooms, predict how many moves it will need.</p>
+</aside>
+
+<figure class="puzzle-fig"><div data-puzzle="round-4" data-diagram="on"></div></figure>
+
+<p>This building also comes in another costume. Puzzle 30 in the <a href="#puzzles">puzzle room</a>, <em>A badly designed belt</em>, is the conveyor of the prologue with a flipper in place of its gate. The flipper kicks a peg that points up round to the front and leaves the other three positions alone. With the turntable, that is exactly the round building with four rooms, and the line needs nine tools.</p>
+
+<figure class="puzzle-fig"><div data-puzzle="round-5" data-diagram="on"></div></figure>
+
+<figure class="puzzle-fig"><div data-puzzle="round-6" data-diagram="on"></div></figure>
+
+<p>Nobody will blame you for pressing <em>Show me</em> on the last one, but do watch it run: five moves that join possibilities, and twenty that only get ready.</p>
+
+<h3>Any number of rooms</h3>
+
+<p>The next figure does not ask you to play. It searches for a shortest answer for the round building with 3 to 7 rooms, and plays what it finds.</p>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "family": "cerny", "n": 4, "sizes": [3, 4, 5, 6, 7], "arrows": "all", "watch": true,
+   "title": "The round building with n rooms", "solver": true, "moves": true}
+  </script></div>
+  <figcaption><b>Figure 3.2.</b> Choose the number of rooms, then press <em>Find a shortest reset word</em>. A reset word is a list of moves that works from every room, written with one letter for each move. The search is the one described in <a href="#s5-2">Section 2.2</a>. Load its answer into the player to watch it run.</figcaption>
+</figure>
+
+<details class="pause">
+  <summary>Use Figure 3.2 to find how many moves the round buildings with 3, 4, 5, 6 and 7 rooms need. Do you see a pattern in the numbers? Guess a formula before opening this.</summary>
+  <div class="pause-body">
+    <div class="table-wrap">
+    <table class="ttable">
+      <thead><tr><th>rooms</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr></thead>
+      <tbody><tr><th>moves needed</th><td>4</td><td>9</td><td>16</td><td>25</td><td>36</td></tr></tbody>
+    </table>
+    </div>
+    <p>These are 2 × 2, 3 × 3, 4 × 4, 5 × 5 and 6 × 6. Every round building needs exactly the conjectured number of moves. Every one of them lies on the record line of the workshop.</p>
+    <p>The shortest answers have a pattern too. For four rooms the answer is <span class="w">baaa</span>, <span class="w">baaa</span>, <span class="w">b</span>. For five rooms it is <span class="w">baaaa</span> three times and then a last <span class="w">b</span>: 3 × 5 + 1 = 16 moves. Each block is one chute and one walk all the way round but one step.</p>
+  </div>
+</details>
+
+<div class="claim">
+  <span class="box-label">A proved fact</span>
+  <p>For every number of rooms, from 2 on, the shortest answer for the round building has exactly the conjectured number of moves: the number of rooms minus one, times itself.</p>
+</div>
+
+<p>What we have checked here is the buildings with 3 to 7 rooms, by search. A search can only ever settle one size at a time. The proved fact covers all sizes at once and needs an argument. This book does not give it.</p>
+
+<div class="theme">
+  <span class="box-label">Setup moves: a fixed price</span>
+  <p>Play the shortest answer for the building with four rooms in Figure 3.2 and read the marks: ✦ ↻ ↻ ↻ ✦ ↻ ↻ ↻ ✦. The sizes of the set are 4, 3, 3, 3, 3, 2, 2, 2, 2, 1.</p>
+  <p>In every size the pattern is the same: each payoff move but the last is followed by a walk of setup moves, one fewer than there are rooms. For seven rooms that is <span class="tile payoff">✦ 6 payoff</span> moves and <span class="tile setup">↻ 30 setup</span> moves.</p>
+  <p>The round building is slow because its setup is expensive, and the proved fact says that no list of moves can make it cheaper.</p>
+</div>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>Go back to the round building with three rooms, the puzzle of <a href="#s6-1">Section 3.1</a>, and find an answer of 4 moves by hand. Then explain, without a search, why none has 3 moves or fewer.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>The word <span class="w">baab</span> works: $\{0,1,2\}$ becomes $\{0,1\}$, then $\{1,2\}$, then $\{0,2\}$, then $\{0\}$.</p>
+        <p>To see that fewer moves cannot work, note that only <span class="w">b</span> causes collisions, and only between rooms 2 and 0. Going from three possible rooms to one needs two collisions, so two <span class="w">b</span>s, each applied to a set that contains both 0 and 2. After the first of these the set is $\{0,1\}$. It takes two <span class="w">a</span>s to turn it into a set containing 0 and 2: one <span class="w">a</span> gives $\{1,2\}$ and a second gives $\{0,2\}$. A <span class="w">b</span> in between would only undo progress. So at least $1 + 2 + 1 = 4$ moves are needed.</p>
+      </details>
+    </li>
+    <li>
+      <p>Predict the shortest answer for the building with five rooms from the pattern above, write it out, and count its moves. Then play it in the puzzle with five rooms, and note at which moves the number of possibilities drops.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>The pattern gives <span class="w">baaaabaaaabaaaab</span>, which has 4 × 4 = 16 moves. The number of possibilities drops at each of the four <span class="w">b</span>s, from 5 to 4, 3, 2 and 1. Each time, rooms 4 and 0 are both possible and <span class="w">b</span> merges them.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s6-2">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>round building</td><td>The <b>Černý automaton</b> $\mathscr{C}_n$, $n \ge 2$: states $Q = \{0, 1, \dots, n-1\}$ and letters $a, b$ with $i \cdot a = i + 1 \bmod n$; $(n-1) \cdot b = 0$ and $i \cdot b = i$ for $i \ne n - 1$.</td></tr>
+        <tr><td>walks one room clockwise</td><td>The letter $a$ is a <b>cyclic permutation</b> of $Q$. An automaton with such a letter is called <b>circular</b>.</td></tr>
+        <tr><td>chute</td><td>The letter $b$ fixes every state but one. It is an idempotent of deficiency 1: $|Q \cdot b| = n - 1$.</td></tr>
+        <tr><td>A proved fact</td><td><b>Theorem</b> (Černý, 1964). $\rt(\mathscr{C}_n) = (n-1)^2$ for every $n \ge 2$: <span class="mval" data-f="cerny" data-n="3">4</span>, <span class="mval" data-f="cerny" data-n="4">9</span>, <span class="mval" data-f="cerny" data-n="5">16</span>, <span class="mval" data-f="cerny" data-n="6">25</span>, <span class="mval" data-f="cerny" data-n="7">36</span> for $n = 3, \dots, 7$.</td></tr>
+        <tr><td>The shortest answers have a pattern too</td><td>The word $(b a^{n-1})^{n-2}\, b$, of length $n(n-2) + 1 = (n-1)^2$.</td></tr>
+        <tr><td>Setup moves: a fixed price</td><td>This word has $n - 1$ letters $b$ that lower the rank and $(n-1)(n-2)$ letters $a$. For $n = 7$: <span class="mval" data-f="payoff" data-n="7">6</span> and <span class="mval" data-f="setup" data-n="7">30</span>.</td></tr>
+        <tr><td>another costume</td><td>An automaton <b>isomorphic</b> to $\mathscr{C}_4$.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p><b>Upper bound.</b> $Q \cdot b = \{0, \dots, n-2\}$, and each block $a^{n-1} b$ removes the largest state of an interval $\{0, \dots, k\}$. After $n - 2$ blocks the set is $\{0\}$.</p>
+      <p><b>Lower bound.</b> That no shorter reset word exists needs an argument; it is not a two-line proof. A short one is Theorem 3 of Eppstein (1990): each time the shortest interval of the ring that covers the set gets shorter, at least $n$ letters have been used.</p>
+      <p><b>Labels.</b> Černý and Volkov write $a$ for the letter that merges two states and $b$ for the cyclic permutation. The automata are isomorphic.</p>
+    </div>
+    <ul class="maths-refs">
+      <li>J. Černý, <i>Poznámka k homogénnym experimentom s konečnými automatmi</i>, Matematicko-fyzikálny časopis SAV 14(3):208–216, 1964. English translation: <i>A note on homogeneous experiments with finite automata</i>, J. Autom. Lang. Comb. 24(2–4):123–132, 2019, <a href="https://doi.org/10.25596/jalc-2019-123">doi:10.25596/jalc-2019-123</a>.</li>
+      <li>D. Eppstein, <i>Reset sequences for monotonic automata</i>, SIAM J. Comput. 19(3):500–510, 1990, <a href="https://doi.org/10.1137/0219033">doi:10.1137/0219033</a>.</li>
+      <li>M. V. Volkov, <i>Synchronizing automata and the Černý conjecture</i>, LATA 2008, LNCS 5196, pp. 11–27, <a href="https://doi.org/10.1007/978-3-540-88282-4_4">doi:10.1007/978-3-540-88282-4_4</a>. A survey; the notation of these panels follows it.</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
+<section class="section" data-id="s6-3" data-title="What is known">
+<h2><span class="sec">3.3</span>What is known</h2>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>Be the designer again, with one hand tied. Button <span class="w">a</span> walks round a ring of five rooms, as it does in the round building. Leave its column alone. Fill in the column of <span class="w">b</span> as you like: chutes, shortcuts, anything. The round building with five rooms forces 4 × 4 = 16 moves. Try to make a design that forces more.</p>
+</aside>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "title": "One button walks round the ring. The other is yours.", "arrows": "all", "edit": true, "readout": "rt", "goalRt": 16, "moves": true,
+   "letters": {"a": [1, 2, 3, 4, 0], "b": [0, 3, 2, 3, 1]},
+   "editLabel": "Change the column of b: press a cell to change where that arrow goes"}
+  </script></div>
+  <figcaption><b>Figure 3.3.</b> Five rooms in a ring. Button a always walks one room clockwise. Under the table the figure reports the shortest reset word of your design. That is the solver&rsquo;s answer, with one letter for each move, and its length is your score.</figcaption>
+</figure>
+
+<details class="pause">
+  <summary>What is your best score? Which choice of b reaches it?</summary>
+  <div class="pause-body">
+    <p>The best score is 16, and you cannot beat it. There are 5 × 5 × 5 × 5 × 5 = 3125 ways to fill in the column of <span class="w">b</span>. A search through all of them finds that 3005 give a puzzle that can be solved, that none needs more than 16 moves, and that only 5 need exactly 16. Those five are the round building and its four turned copies, in which the single chute starts one room further round.</p>
+  </div>
+</details>
+
+<h3>Needed, and enough</h3>
+
+<p>Two kinds of fact are known about the contest between designer and solver.</p>
+
+<ul>
+  <li><strong>Needed.</strong> This is the designer&rsquo;s side. A hard design shows that a certain number of moves is sometimes needed. Every round building needs the conjectured number of moves, and nobody has found a design that needs more.</li>
+  <li><strong>Enough.</strong> This is the solver&rsquo;s side. A guarantee is a number of moves that has been proved to be enough for <em>every</em> puzzle of a given size that can be solved.</li>
+</ul>
+
+<p>The Černý conjecture says that the two meet: the conjectured number is needed by some design and enough for all.</p>
+
+<h3>The best guarantee</h3>
+
+<p>The best guarantee merges the tokens two at a time, as in <a href="#s5-4">Section 2.4</a>, but with a better price list. While many tokens are left you may choose which two to merge, and it has been proved that some two of them are cheap: the rounds cost at most 1, 3, 6, 10, … moves, the numbers of pairs among 2, 3, 4, 5, … things. For five rooms that is at most 1 + 3 + 6 + 10 = 20 moves, where the conjecture says 16. For ten rooms the prices add up to 165, where the conjecture says 81. All the work since has improved this guarantee by less than one move in a hundred.</p>
+
+<p>The two counts of Chapter 2, through all sets (<a href="#s5-2">Section 2.2</a>) and pair by pair at full price (<a href="#s5-4">Section 2.4</a>), never give a smaller number than this one.</p>
+
+<h3>The gap</h3>
+
+<figure class="fig">
+  <div data-bounds><script type="application/json">
+  {"title": "Conjectured to be enough, and proved to be enough", "n": 5, "max": 100, "rows": 2}
+  </script></div>
+  <figcaption><b>Figure 3.4.</b> Move the slider. The first number is what the conjecture says is always enough. The second is the best guarantee: the price list 1, 3, 6, 10, … added up.</figcaption>
+</figure>
+
+<p>For two and three rooms the two numbers agree. From ten rooms on the proved number is more than twice the conjectured one. For a hundred rooms the conjecture promises an answer of at most 9801 moves, and the proof allows 166 650, about 17 times as many.</p>
+
+<div class="claim">
+  <span class="box-label">The gap</span>
+  <p>The hardest designs known need the conjectured number of moves: 81 for ten rooms, 9801 for a hundred. Nobody has proved that much fewer than 165 moves for ten rooms, or 166 650 for a hundred, are always enough.</p>
+</div>
+
+<h3>Special designs</h3>
+
+<p>In the puzzle at the top of this section, one button walked all the rooms round a single ring. For every design like that, of any size and whatever its other buttons do, it has been proved that the conjectured number of moves is always enough. The same has been proved for a few other special kinds of design. For designs in general the question is open.</p>
+
+<h3>Where the book ends</h3>
+
+<p>You began with a TV whose screen had gone black. You can now say what one of the best-known open problems of its kind asks.</p>
+
+<div class="claim">
+  <span class="box-label">The question</span>
+  <p>Take any puzzle of the kind in this book: some places, any number of moves, each move sending each place to one place. Suppose the puzzle can be solved at all. Count the places, subtract one, and multiply the result by itself. Can the puzzle always be solved in at most that many moves?</p>
+</div>
+
+<p>Here is the same question as a contest. A designer who is as clever as a designer can be builds the hardest puzzle with a given number of rooms. A solver who is as clever as a solver can be finds its shortest answer. How many moves is that: the best possible solution to the hardest possible puzzle? For the round building it is the number of rooms, less one, multiplied by itself: 4 for three rooms, 9 for four, 16 for five. Nobody has ever designed a puzzle that forces more, and nobody has proved that no designer ever will.</p>
+
+<p>You can try. The workshop of <a href="#s6-1">Section 3.1</a> draws the record line for every size up to ten rooms, and if one of your designs ever goes above it, the workshop will tell you at once.</p>
+
+<p>Every puzzle in this book stays on or below the line. The round building shows that no smaller number would do. And still nobody knows whether the answer is yes for <em>every</em> puzzle that could be made, because there are infinitely many of them, and a search can only ever try some.</p>
+
+<p>One way to feel why it is hard is through setup moves. It is easy to count the moves that join possibilities, since there is at most one for every place but one. Nobody knows how to count, for every puzzle at once, the moves that only get ready.</p>
+
+<p>All the puzzles are waiting in the <a href="#puzzles">puzzle room</a>.</p>
+
+<aside class="background">
+  <span class="box-label">Optional</span>
+  <h3>Uses, and a few more facts</h3>
+  <p>Reset words bring a system into a known state when you cannot look at it: a chip before a test, a part on a conveyor, a program that has lost its place in a damaged file. The study of machines that are tested by feeding them inputs began in 1956. Experts call a puzzle of this book a machine, or an automaton; its rooms are states and its buttons are letters.</p>
+  <p>The count through all sets is as old as the round building itself. The guarantee with the price list dates from the early 1980s. For large puzzles it is about one sixth of the number of rooms multiplied by itself three times. Two later improvements, in 2018 and 2019, brought the factor one sixth, 0.1667, down to about 0.1654.</p>
+  <p>Besides the designs with a button that walks all the rooms round a single ring, the conjecture has been proved for designs in which every room has as many arrows arriving as leaving. Apart from the round buildings, only eight designs are known that need exactly the conjectured number of moves, and none of them has more than six rooms. Read more: <a href="https://en.wikipedia.org/wiki/Synchronizing_word">Synchronizing word</a> on Wikipedia. The panel at the end of this section says who proved what.</p>
+</aside>
+
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>The price list of the best guarantee is 1, 3, 6, 10, 15, … Add it up for puzzles with 2, 3, 4, 5 and 6 rooms (a puzzle with 2 rooms has one round, at price 1). Compare each sum with the conjectured number. For which sizes do they agree? How fast does the difference grow?</p>
+      <details class="answer"><summary>Answer</summary>
+        <div class="table-wrap">
+        <table class="ttable">
+          <thead><tr><th>rooms</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr></thead>
+          <tbody>
+            <tr><th>price list added up</th><td>1</td><td>4</td><td>10</td><td>20</td><td>35</td></tr>
+            <tr><th>conjectured number</th><td>1</td><td>4</td><td>9</td><td>16</td><td>25</td></tr>
+            <tr><th>difference</th><td>0</td><td>0</td><td>1</td><td>4</td><td>10</td></tr>
+          </tbody>
+        </table>
+        </div>
+        <p>They agree for 2 and 3 rooms, so for puzzles with at most three rooms the guarantee alone proves the conjecture. After that the differences are 1, 4, 10: the sums of the price list again, three sizes late. The difference grows as fast as the guarantee itself.</p>
+      </details>
+    </li>
+    <li>
+      <p>In Figure 3.3, find a column for <span class="w">b</span> that gives a puzzle that cannot be solved: the figure then reports that there is no reset word. Then find one that needs exactly 16 moves and is not the round building itself.</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>No reset word: let <span class="w">b</span> keep every room where it is, or let it only rearrange the rooms in any other way. Then no button ever brings two rooms together (<a href="#s5-1">Section 2.1</a>).</p>
+        <p>Exactly 16: let <span class="w">b</span> send room 0 to room 1 and keep the other four rooms. This is the round building with its chute moved one room round.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s6-3">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>Needed</td><td>A <b>lower bound</b> for the Černý function: $C(n) \ge (n-1)^2$, from the automata $\mathscr{C}_n$.</td></tr>
+        <tr><td>Enough</td><td>An <b>upper bound</b> for $C(n)$: a number $f(n)$ with $\rt(\mathscr{A}) \le f(n)$ for every synchronizing automaton with $n$ states.</td></tr>
+        <tr><td>The best guarantee</td><td><b>Theorem</b> (Pin, 1983; Frankl, 1982). $C(n) \le (n^3 - n)/6$. This is <span class="mval" data-f="fp" data-n="5">20</span>, <span class="mval" data-f="fp" data-n="10">165</span> and <span class="mval" data-f="fp" data-n="100">166 650</span> for $n = 5, 10, 100$, against $(n-1)^2 = $ <span class="mval" data-f="cerny" data-n="5">16</span>, <span class="mval" data-f="cerny" data-n="10">81</span> and <span class="mval" data-f="cerny" data-n="100">9801</span>.</td></tr>
+        <tr><td>price list</td><td>If $|S| = k \ge 2$ and some word $w$ has $|S \cdot w| &lt; |S|$, then such a word exists with length at most $\binom{n-k+2}{2}$ (Frankl, 1982). For $k = n, n-1, n-2, \dots$ these are the triangular numbers <span class="mquote">1, 3, 6, 10, …</span></td></tr>
+        <tr><td>less than one move in a hundred</td><td>Szykuła (2018): $C(n) \le c\, n^3 + O(n^2)$ with $c \approx$ <span class="mval" data-f="szykula" data-main="no">0.1664</span>. Shitov (2019): $c \approx$ <span class="mval" data-f="shitov">0.1654</span>, with an error term $o(n^3)$. This is the best known. Compare $1/6 \approx$ <span class="mval" data-f="sixth">0.1667</span>.</td></tr>
+        <tr><td>The gap</td><td>$(n-1)^2 \le C(n) \le c\, n^3 + o(n^3)$ with $c \approx$ <span class="mval" data-f="shitov">0.1654</span>. The lower bound is quadratic and the upper bound is cubic.</td></tr>
+        <tr><td>walked all the rooms round a single ring</td><td>A <b>circular automaton</b>: some letter is a cyclic permutation of $Q$. Then $\rt(\mathscr{A}) \le (n-1)^2$: Pin (1978) for $n$ prime, Dubuc (1998) for all $n$.</td></tr>
+        <tr><td>as many arrows arriving as leaving</td><td>An <b>Eulerian automaton</b>: strongly connected, and every state has as many incoming as outgoing transitions. Then $\rt(\mathscr{A}) \le n^2 - 3n + 3$, which is below $(n-1)^2$ (Kari, 2003).</td></tr>
+        <tr><td>only eight designs are known</td><td>Extreme automata other than $\mathscr{C}_n$: <span class="mval" data-f="lit" data-src="W11">8</span> are known, all with $n \le 6$ (Kisielewicz, Kowalski and Szykuła, 2016). The one with six states is due to Kari (2001).</td></tr>
+        <tr><td>The question</td><td>The Černý conjecture: $\rt(\mathscr{A}) \le (n-1)^2$ for every synchronizing automaton with $n$ states.</td></tr>
+        <tr><td>the best possible solution to the hardest possible puzzle</td><td>The Černý function as a max–min: $C(n) = \max_{\mathscr{A}} \min_{w} |w|$, over the synchronizing automata $\mathscr{A}$ with $n$ states and the reset words $w$ of $\mathscr{A}$. The conjecture says $C(n) = (n-1)^2$.</td></tr>
+        <tr><td>record line</td><td>$(n-1)^2 = \rt(\mathscr{C}_n)$, the lower bound for $C(n)$.</td></tr>
+      </tbody>
+    </table>
+    <div class="maths-facts">
+      <p><b>From the price list to the bound.</b> Merge greedily: while $|S| = k > 1$, apply a shortest word that lowers $|S|$. Its length is at most $\binom{n-k+2}{2}$, and summing over $k = n, \dots, 2$ gives $\binom{2}{2} + \binom{3}{2} + \dots + \binom{n}{2} = \binom{n+1}{3} = (n^3 - n)/6$.</p>
+      <p><b>Exercise 1, in general.</b> $(n^3 - n)/6 - (n-1)^2 = \binom{n-1}{3}$. For $n = 4, 5, 6$ the difference is <span class="mval" data-f="diff" data-n="4">1</span>, <span class="mval" data-f="diff" data-n="5">4</span>, <span class="mval" data-f="diff" data-n="6">10</span>. The two bounds agree exactly for $n \le 3$.</p>
+      <p><b>More history.</b> The study of experiments on automata goes back to Moore (1956). The bound $2^n - n - 1$ is in Černý (1964). Another class for which the conjecture is proved: aperiodic automata, with $\rt(\mathscr{A}) \le n(n-1)/2$ (Trahtman, 2007).</p>
+    </div>
+    <ul class="maths-refs">
+      <li>M. V. Volkov, <i>Synchronizing automata and the Černý conjecture</i>, LATA 2008, LNCS 5196, pp. 11–27, <a href="https://doi.org/10.1007/978-3-540-88282-4_4">doi:10.1007/978-3-540-88282-4_4</a>. A survey; the notation of these panels follows it.</li>
+      <li>M. V. Volkov, <i>List of results on the Černý conjecture and reset thresholds for synchronizing automata</i>, <a href="https://arxiv.org/abs/2508.15655">arXiv:2508.15655</a>.</li>
+      <li>J.-É. Pin, <i>On two combinatorial problems arising from automata theory</i>, Ann. Discrete Math. 17:535–548, 1983, <a href="https://doi.org/10.1016/S0304-0208(08)73432-7">doi:10.1016/S0304-0208(08)73432-7</a>.</li>
+      <li>P. Frankl, <i>An extremal problem for two families of sets</i>, European J. Combin. 3:125–127, 1982, <a href="https://doi.org/10.1016/S0195-6698(82)80025-5">doi:10.1016/S0195-6698(82)80025-5</a>.</li>
+      <li>M. Szykuła, <i>Improving the upper bound on the length of the shortest reset word</i>, STACS 2018, LIPIcs 96, 56:1–56:13, <a href="https://doi.org/10.4230/LIPIcs.STACS.2018.56">doi:10.4230/LIPIcs.STACS.2018.56</a>.</li>
+      <li>Y. Shitov, <i>An improvement to a recent upper bound for synchronizing words of finite automata</i>, J. Autom. Lang. Comb. 24(2–4):367–373, 2019, <a href="https://doi.org/10.25596/jalc-2019-367">doi:10.25596/jalc-2019-367</a>.</li>
+      <li>J.-É. Pin, <i>Sur un cas particulier de la conjecture de Cerny</i>, ICALP 1978, LNCS 62, pp. 345–352, <a href="https://doi.org/10.1007/3-540-08860-1_25">doi:10.1007/3-540-08860-1_25</a>.</li>
+      <li>L. Dubuc, <i>Sur les automates circulaires et la conjecture de Černý</i>, RAIRO Inform. Théor. Appl. 32(1–3):21–34, 1998, <a href="https://doi.org/10.1051/ita/1998321-300211">doi:10.1051/ita/1998321-300211</a>.</li>
+      <li>J. Kari, <i>Synchronizing finite automata on Eulerian digraphs</i>, Theoret. Comput. Sci. 295:223–232, 2003, <a href="https://doi.org/10.1016/S0304-3975(02)00405-X">doi:10.1016/S0304-3975(02)00405-X</a>.</li>
+      <li>A. N. Trahtman, <i>The Černý conjecture for aperiodic automata</i>, Discrete Math. Theor. Comput. Sci. 9(2):3–10, 2007, <a href="https://doi.org/10.46298/dmtcs.395">doi:10.46298/dmtcs.395</a>.</li>
+      <li>A. Kisielewicz, J. Kowalski, M. Szykuła, <i>Experiments with synchronizing automata</i>, <a href="https://arxiv.org/abs/1607.04025">arXiv:1607.04025</a>, 2016.</li>
+      <li>J. Kari, <i>A counter example to a conjecture concerning synchronizing words in finite automata</i>, Bull. EATCS 73:146, 2001.</li>
+      <li>E. F. Moore, <i>Gedanken-experiments on sequential machines</i>, in <i>Automata Studies</i>, Annals of Mathematics Studies 34, Princeton Univ. Press, 1956, pp. 129–153.</li>
+      <li>J. Černý, <i>Poznámka k homogénnym experimentom s konečnými automatmi</i>, Matematicko-fyzikálny časopis SAV 14(3):208–216, 1964. English translation: <i>A note on homogeneous experiments with finite automata</i>, J. Autom. Lang. Comb. 24(2–4):123–132, 2019, <a href="https://doi.org/10.25596/jalc-2019-123">doi:10.25596/jalc-2019-123</a>.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Tetrahedral_number">Tetrahedral number</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>

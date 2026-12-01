@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Animation of the puzzles and figures: test page</title>
+<link rel="stylesheet" href="site/css/book.css">
+<link rel="stylesheet" href="site/css/animate.css">
+<style>
+  .t-bar { font-family: var(--font-ui); font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 0.4rem 0.9rem; margin: 0.8rem 0; }
+  .t-fig { margin: 1.4rem 0; }
+  .t-fig h3 { font-family: var(--font-ui); font-size: 0.85rem; color: var(--muted); margin: 0 0 0.3rem; }
+</style>
+</head>
+<body>
+<header class="bar">
+  <span class="bar-title">The Reset Word</span>
+  <span class="bar-where">Test page for the animation of state changes</span>
+</header>
+<main id="view">
+<article class="chapter" data-chapter="cr">
+<section class="section">
+<h2><span class="sec">Test</span>Every puzzle and every moving figure</h2>
+<p>This page loads <code>css/animate.css</code>, which the book does not link yet. Address options:
+  <code>?input=buttons</code>, <code>type</code> or <code>choice</code> (how moves are entered; default choice),
+  <code>?only=corridor-4</code> (one puzzle), <code>?figs=1</code> (the figures of the chapters instead of the puzzles).</p>
+<p class="t-bar">
+  <a href="?input=buttons">buttons</a> <a href="?input=type">typed word</a> <a href="?input=choice">both</a> <a href="?figs=1">figures</a>
+  <button type="button" id="theme">Switch light and dark</button>
+</p>
+<div id="stage"></div>
+</section>
+</article>
+</main>
+
+<script src="site/js/automata.js"></script>
+<script src="site/js/part.js"></script>
+<script src="site/js/warmups.js"></script>
+<script src="site/js/puzzles-data.js"></script>
+<script src="site/js/puzzles.js"></script>
+<script>
+(function () {
+  'use strict';
+  var q = new URLSearchParams(location.search), stage = document.getElementById('stage');
+  var input = q.get('input') || 'choice', only = q.get('only');
+  window.TEST = { api: {}, host: {}, ready: false };
+  document.getElementById('theme').addEventListener('click', function () {
+    var r = document.documentElement;
+    r.setAttribute('data-theme', r.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  });
+  function done() { window.TEST.ready = true; }
+
+  if (!q.get('figs')) {
+    Puzzles.data.forEach(function (p) {
+      if (only && p.id !== only) return;
+      var fig = document.createElement('figure'), host = document.createElement('div');
+      fig.className = 'puzzle-fig';
+      fig.appendChild(host);
+      stage.appendChild(fig);
+      window.TEST.host[p.id] = host;
+      window.TEST.api[p.id] = Puzzles.mount(host, p, { diagram: 'on', input: input, rep: q.get('rep'), sets: q.get('sets') });
+    });
+    done();
+    return;
+  }
+
+  /* the figures of the book, with their own descriptions, taken from the chapter files */
+  var files = ['00-prologue', '01-machines-and-words', '02-resetting', '03-cerny', 'side-a-yes-or-no', 'side-b-loops', 'side-c-sets', 'side-d-colouring'];
+  var kinds = '[data-automaton], [data-part], [data-nfa], [data-product], [data-landscape], [data-lock]';
+  Promise.all(files.map(function (name) {
+    return fetch('site/chapters/' + name + '.html').then(function (r) { return r.text(); }).then(function (html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html'), nodes = doc.querySelectorAll(kinds), part = document.createElement('div');
+      for (var i = 0; i < nodes.length; i++) {
+        var box = document.createElement('div'), h = document.createElement('h3');
+        box.className = 't-fig';
+        h.textContent = name + ', figure ' + (i + 1);
+        box.appendChild(h);
+        box.appendChild(document.importNode(nodes[i], true));
+        part.appendChild(box);
+      }
+      return part;
+    });
+  })).then(function (parts) {
+    parts.forEach(function (part) { stage.appendChild(part); });   /* in the order of the book */
+    Automata.mountAll(stage);
+    Parts.mountAll(stage);
+    Warmups.mountAll(stage);
+    done();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+# Planning notes and drafts are kept local, not published.
+CURRICULUM.md
+JARGON-AUDIT.md
+REDUNDANCY.md
+PROOFREAD-*.md
+SOURCES.md
+workshop-integration.md
+attic/
+.DS_Store
+node_modules/
+checks/animate-frames/
+checks/forbidden-terms.txt

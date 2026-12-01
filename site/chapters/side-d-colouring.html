@@ -1,0 +1,155 @@
+<header class="chapter-head">
+  <p class="chapter-num">Side trip D</p>
+  <h1>The colouring game</h1>
+  <p class="chapter-lede"><strong>This side trip is optional.</strong> The book is complete without it. A game that decides whether a machine can be reset, without looking for a reset word. This trip connects to the pair test of <a href="#s5-3">Section 2.3</a> and to the end of <a href="#s5-4">Section 2.4</a>.</p>
+</header>
+
+<section class="section" data-id="s5-5" data-title="The colouring game">
+<h2><span class="sec">D.1</span>The colouring game</h2>
+
+<p><a href="#s5-4">Section 2.4</a> ended with a claim: whether a machine can be reset is easy to test. Here is the test. It is a game.</p>
+
+<aside class="tryit">
+  <span class="box-label">Try it first</span>
+  <p>A game with one rule. You may colour a pair green if some letter merges it at once, or if some letter sends it to a pair that is already green. Colour all six pairs of the round building. In which order did the pairs let themselves be coloured?</p>
+</aside>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "title": "Colour the pairs", "family": "cerny", "n": 4, "start": [0, 3], "pairs": "mark", "arrows": "all"}
+  </script></div>
+  <figcaption><b>Figure D.1.</b> Press a pair to try to colour it. The figure tells you why it may or may not be coloured yet. The tokens move to the pair you pressed, so that you can test letters on it.</figcaption>
+</figure>
+
+<aside class="tryit">
+  <span class="box-label">Now use the game</span>
+  <p>Here are two buildings with six rooms in a ring. In both, <span class="w">a</span> walks one room clockwise. In the first, the chute <span class="w">b</span> leads from room 5 to room 0. In the second it leads from room 3 to room 0. Only one of them can be reset. Decide which, by colouring pairs. Do not look for a reset word.</p>
+</aside>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "title": "Six rooms, chute from room 5", "start": [0, 5], "pairs": "mark",
+   "letters": {"a": [1, 2, 3, 4, 5, 0], "b": [0, 1, 2, 3, 4, 0]}}
+  </script></div>
+</figure>
+
+<figure class="fig">
+  <div data-automaton><script type="application/json">
+  {"mode": "subset", "title": "Six rooms, chute from room 3", "start": [0, 3], "pairs": "mark",
+   "letters": {"a": [1, 2, 3, 4, 5, 0], "b": [0, 1, 2, 0, 4, 5]}}
+  </script></div>
+  <figcaption><b>Figure D.2.</b> Two buildings that differ in one arrow. The button <em>Colour every pair that is allowed now</em> plays one round of the game for you.</figcaption>
+</figure>
+
+<details class="pause">
+  <summary>Which building can be reset? How did the colouring tell you?</summary>
+  <div class="pause-body">
+    <p>The first. All 15 of its pairs turn green, one in each round.</p>
+    <p>In the second building three pairs turn green, $\{0,3\}$, $\{2,5\}$ and $\{1,4\}$, and then the game is stuck with 12 pairs white. The green pairs are the pairs of opposite rooms. Walking keeps two robots at the same distance round the ring, and this chute never turns a distance of 1 or 2 into a distance of 3. So those 12 pairs can never be merged, and by the pair test the second building has no reset word.</p>
+  </div>
+</details>
+
+<p>The game follows the pairs of tokens of <a href="#s5-3">Section 2.3</a> backwards, starting from the moment when two tokens merge. A pair is green if some word merges it. The pairs coloured in round 1 can be merged with one letter. The pairs coloured in round 2 can be merged with two letters, and so on.</p>
+
+<div class="claim">
+  <span class="box-label">A quick test</span>
+  <p>To decide whether a machine can be reset, play the colouring game on its pairs until nothing more can be coloured. The machine can be reset exactly when every pair is green.</p>
+</div>
+
+<p>The quick test is correct because the pair test is. What is new is its cost. Take a machine with 100 states and 2 letters. It has 4950 pairs. One round looks at each white pair and each letter once. Each round colours at least one pair, or else the game is over, so there are at most 4950 rounds. Even this plain way of playing takes at most</p>
+
+<div class="display">$$4950 \times 4950 \times 2$$</div>
+
+<p>looks at a pair. That is about 49 million, a moment's work for a computer. Organised with more care, the search looks at each pair and each letter only once. That is 4950 × 2, about ten thousand looks.</p>
+
+<div class="table-wrap">
+<table class="ttable">
+  <thead><tr><th>states</th><th>pairs</th><th>non-empty sets of states</th></tr></thead>
+  <tbody>
+    <tr><th>4</th><td>6</td><td>15</td></tr>
+    <tr><th>6</th><td>15</td><td>63</td></tr>
+    <tr><th>20</th><td>190</td><td>1 048 575</td></tr>
+    <tr><th>100</th><td>4950</td><td>a number with 31 digits</td></tr>
+  </tbody>
+  <caption>What the quick test searches, and what the landscape of Section 2.2 would have to search.</caption>
+</table>
+</div>
+
+<p>The two columns grow in different ways. Double the number of states, and the number of pairs becomes about four times as large. Add a single state, and the number of sets doubles. The quick test works on the first column. The search through the landscape works on the second.</p>
+
+<h3>Why the precision matters</h3>
+
+<p>Be careful about what has become easy. The quick test answers the question "is there a reset word?". Followed by the pair-by-pair method of <a href="#s5-4">Section 2.4</a>, it even writes one down, with no more letters than the pair-by-pair guarantee allows.</p>
+
+<p>It does not find the <em>shortest</em> reset word. For that we know nothing much better than the search through the landscape. Take the question "does this machine have a reset word with at most 50 letters?", or the same question with any other number. In 1990 it was proved that this question belongs to a large family of hard problems. Nobody knows a fast method for any problem of that family, and most researchers believe there is none.</p>
+
+<p>So we are left with a contrast. Whether a reset word exists is easy to decide. How short the shortest one is, for one given machine, is hard to compute. And how long the shortest one can be in the worst case, over all machines with a given number of states, is the Černý conjecture.</p>
+
+<aside class="background">
+  <span class="box-label">Where this comes from</span>
+  <h3>The pair test and the methods</h3>
+  <p>The quick test follows from the pair test. There is also a fast method that finds some reset word for any machine that can be reset. For a fixed number of letters, its work grows no faster than the number of states multiplied by itself three times. The panel at the end of this section gives the sources.</p>
+  <ul>
+    <li><a href="https://en.wikipedia.org/wiki/Synchronizing_word">Synchronizing word</a> on Wikipedia</li>
+    <li><a href="https://en.wikipedia.org/wiki/NP-completeness">NP-completeness</a> on Wikipedia</li>
+  </ul>
+</aside>
+<div class="exercises">
+  <h3>Exercises</h3>
+  <ol>
+    <li>
+      <p>In Figure D.1 the six pairs of the round building can be coloured in one order only. Write down that order, and compare the round in which each pair is coloured with the fewest letters that merge it (<a href="#s5-3">Figure 2.4</a>).</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>The order is $\{0,3\}$, $\{2,3\}$, $\{1,2\}$, $\{0,1\}$, $\{1,3\}$, $\{0,2\}$. The fewest letters are 1, 2, 3, 4, 5, 6 in the same order. A pair coloured in round 3 is a pair whose shortest merging word has 3 letters, and the same holds for every round.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>How many pairs does a machine with 20 states have? With 100? A machine with 100 states has as many sets as 2 multiplied by itself 100 times. How many digits does that number have?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>20 × 19 ÷ 2 = 190 and 100 × 99 ÷ 2 = 4950. The number of sets begins with the digits 1267 and has 31 digits. One way to see it: 2 multiplied by itself 10 times is 1024, a little more than a thousand. So ten such blocks give a little more than a 1 followed by 30 zeros.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>Play the game on the machine with two wings of <a href="#s5-3">Figure 2.5</a>, in your head. Which pairs turn green, and in how many rounds?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>$\{0,1\}$ and $\{2,3\}$ turn green in round 1, since <span class="w">b</span> merges each of them. In round 2 nothing can be coloured: each of the other four pairs has one room in each wing, and both letters keep it that way. Four pairs stay white, so there is no reset word.</p>
+      </details>
+    </li>
+  
+    <li>
+      <p>A machine has 6 states. Why does the game on its pairs end after at most 15 rounds that colour something?</p>
+      <details class="answer"><summary>Answer</summary>
+        <p>A round that colours nothing ends the game, so every round before that colours at least one new pair. Six states make only 6 × 5 ÷ 2 = 15 pairs to colour.</p>
+      </details>
+    </li>
+  </ol>
+</div>
+
+<!-- maths panel: start -->
+<details class="maths" data-panel="s5-5">
+  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <div class="maths-body">
+    <table class="gloss">
+      <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
+      <tbody>
+        <tr><td>The colouring game</td><td>Backward breadth-first search in the pair automaton $\mathcal{P}^{[2]}(\mathscr{A})$, starting from the sets with one state. A pair is green if some word merges it.</td></tr>
+        <tr><td>A quick test</td><td>A polynomial-time test for synchronizability, by the pair criterion (Černý, 1964). Done with care it takes time $O(|\Sigma| \cdot n^2)$.</td></tr>
+        <tr><td>pairs</td><td>$\binom{n}{2}$: <span class="mval" data-f="pairs" data-n="4">6</span>, <span class="mval" data-f="pairs" data-n="6">15</span>, <span class="mval" data-f="pairs" data-n="20">190</span>, <span class="mval" data-f="pairs" data-n="100">4950</span> for $n = 4, 6, 20, 100$.</td></tr>
+        <tr><td>non-empty sets of states</td><td>$2^n - 1$: <span class="mval" data-f="nonempty" data-n="4">15</span>, <span class="mval" data-f="nonempty" data-n="6">63</span>, <span class="mval" data-f="nonempty" data-n="20">1 048 575</span> for $n = 4, 6, 20$.</td></tr>
+        <tr><td>a large family of hard problems</td><td>The <b>NP-complete</b> problems. To decide whether an automaton has a reset word of length at most $\ell$ is NP-complete (Eppstein, 1990).</td></tr>
+        <tr><td>a fast method that finds some reset word</td><td>An algorithm with running time $O(n^3 + |\Sigma| \cdot n^2)$ that returns a reset word of length $O(n^3)$ (Eppstein, 1990).</td></tr>
+      </tbody>
+    </table>
+    <ul class="maths-refs">
+      <li>J. Černý, <i>Poznámka k homogénnym experimentom s konečnými automatmi</i>, Matematicko-fyzikálny časopis SAV 14(3):208–216, 1964. English translation: <i>A note on homogeneous experiments with finite automata</i>, J. Autom. Lang. Comb. 24(2–4):123–132, 2019, <a href="https://doi.org/10.25596/jalc-2019-123">doi:10.25596/jalc-2019-123</a>.</li>
+      <li>D. Eppstein, <i>Reset sequences for monotonic automata</i>, SIAM J. Comput. 19(3):500–510, 1990, <a href="https://doi.org/10.1137/0219033">doi:10.1137/0219033</a>.</li>
+      <li>M. V. Volkov, <i>Synchronizing automata and the Černý conjecture</i>, LATA 2008, LNCS 5196, pp. 11–27, <a href="https://doi.org/10.1007/978-3-540-88282-4_4">doi:10.1007/978-3-540-88282-4_4</a>. A survey; the notation of these panels follows it.</li>
+      <li><a href="https://en.wikipedia.org/wiki/NP-completeness">NP-completeness</a> (Wikipedia).</li>
+    </ul>
+  </div>
+</details>
+<!-- maths panel: end -->
+</section>
+
