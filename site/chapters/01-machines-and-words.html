@@ -66,6 +66,12 @@
 
 <p>The words <em>exactly one</em> matter. Every state has exactly one arrow for every letter: no cell of the table is empty, and no cell holds two states. So what happens next is always fixed by the present state and the letter. The Černý conjecture is about machines like this, with no missing arrows and no choices.</p>
 
+<aside class="bonus" data-trip="A">
+  <span class="box-label">Bonus question</span>
+  <p>Someone reads you a long row of 0s and 1s, one at a time. At the end you must say whether the number of 1s was even or odd. Can a machine with only two states do it?</p>
+  <p class="bonus-go"><a href="#s3-1">Take the side trip →</a> <span class="bonus-where">Side trip A · Machines that answer yes or no</span></p>
+</aside>
+
 <div class="exercises">
   <h3>Exercises</h3>
   <ol>
@@ -86,7 +92,7 @@
 
 <!-- maths panel: start -->
 <details class="maths" data-panel="s1-2">
-  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <summary><span class="box-label">Show Me The Math</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
   <div class="maths-body">
     <table class="gloss">
       <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
@@ -225,7 +231,7 @@
 
 <!-- maths panel: start -->
 <details class="maths" data-panel="s2-1">
-  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <summary><span class="box-label">Show Me The Math</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
   <div class="maths-body">
     <table class="gloss">
       <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
@@ -313,12 +319,18 @@
 
 <p>So sending a command never makes you less certain. Uncertainty can only stay the same or decrease. The whole game is to arrange collisions.</p>
 
+<aside class="bonus" data-trip="B">
+  <span class="box-label">Bonus question</span>
+  <p>A machine has five states and one button. Press it again and again. Sooner or later the token lands on a state where it has already been. How long can you make it wait?</p>
+  <p class="bonus-go"><a href="#s4-1">Take the side trip →</a> <span class="bonus-where">Side trip B · Every run ends in a loop</span></p>
+</aside>
+
 <p>The marks in the line under the word box of Figure 1.6 say which commands did that. They are the two kinds of move of <a href="#sp-2">Section P.3</a>: ✦ after a payoff move, which made the set smaller, and ↻ after a setup move, which kept its size. In the round building only <span class="w">b</span> can pay, and only when there are dots in room 3 and in room 0. Every <span class="w">a</span> is marked ↻, and yet without the <span class="w">a</span>s the second <span class="w">b</span> would never pay.</p>
 
 <details class="pause">
   <summary>Why the precision matters: "the set never grows" was proved for machines with exactly one arrow per state and letter. Where did the proof use that?</summary>
   <div class="pause-body">
-    <p>In the sentence "each state of the old set contributes one state to the new set". A state with two arrows for the same letter would contribute two states, and the set could grow. The optional <a href="#s4-3">side trip C.2</a> shows a machine where that happens.</p>
+    <p>In the sentence "each state of the old set contributes one state to the new set". A state with two arrows for the same letter would contribute two states, and the set could grow. A machine where that happens is in <a href="#s4-3">side trip C.2</a>.</p>
   </div>
 </details>
 <div class="exercises">
@@ -349,7 +361,7 @@
 
 <!-- maths panel: start -->
 <details class="maths" data-panel="s2-3">
-  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <summary><span class="box-label">Show Me The Math</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
   <div class="maths-body">
     <table class="gloss">
       <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
@@ -419,7 +431,7 @@
 
 <!-- maths panel: start -->
 <details class="maths" data-panel="s2-4">
-  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <summary><span class="box-label">Show Me The Math</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
   <div class="maths-body">
     <table class="gloss">
       <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>

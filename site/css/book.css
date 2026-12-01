@@ -646,7 +646,7 @@ h2.contents-h { font-family: var(--font-ui); font-size: 0.8125rem; letter-spacin
 /* a long inline formula inside an answer scrolls sideways within its paragraph on a narrow screen */
 .pause-body p, .answer p, .exercises li > p { overflow-x: auto; overflow-y: hidden; padding-bottom: 0.1rem; }
 
-/* ------------------------------------- panel: for the mathematically curious
+/* ------------------------------------- panel: Show Me The Math
  * A folded <details class="maths"> at the end of a section. It maps the plain words of the
  * section to their names in the literature. Notation and names of people are allowed here only.
  * book.js opens and closes the panels and remembers the reader's choice. */
@@ -657,10 +657,10 @@ h2.contents-h { font-family: var(--font-ui); font-size: 0.8125rem; letter-spacin
 }
 .maths > summary { cursor: pointer; list-style: none; padding: 0.75rem 1rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.75rem; }
 .maths > summary::-webkit-details-marker { display: none; }
-.maths > summary .box-label { display: inline; margin: 0; color: var(--ink); }
+.maths > summary .box-label { display: inline; margin: 0; color: var(--ink); font-size: 0.92rem; letter-spacing: 0.01em; text-transform: none; }
 .maths > summary .maths-sub { color: var(--muted); font-size: 0.85rem; }
-.maths > summary::after { content: "Show"; margin-left: auto; font-size: 0.85rem; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
-.maths[open] > summary::after { content: "Hide"; }
+.maths > summary::after { content: "Open"; margin-left: auto; font-size: 0.85rem; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; }
+.maths[open] > summary::after { content: "Close"; }
 .maths[open] > summary { border-bottom: 1px solid var(--rule); }
 .maths-body { padding: 0.4rem 1rem 0.9rem; overflow-x: auto; }
 .maths .katex { font-size: 1.08em; }
@@ -686,6 +686,64 @@ h2.contents-h { font-family: var(--font-ui); font-size: 0.8125rem; letter-spacin
   .gloss td:last-child::before { content: "In the literature"; }
   .gloss td::before { display: block; font-family: var(--font-ui); font-style: normal; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
   .gloss td:last-child::before { margin-top: 0.3rem; }
+}
+
+/* Bonus question: a card in a main chapter that asks the question a side trip answers, with a link to it.
+ * It is part of the text on a small screen and stands above the panel, in the same column, on a wide one. */
+.bonus {
+  border: 1px solid var(--rule); border-left: 3px solid var(--warn); border-radius: 0 6px 6px 0; background: var(--panel);
+  padding: 0.85rem 1.1rem 0.9rem; margin-top: 1.5rem; margin-bottom: 1.5rem;
+  font-family: var(--font-ui); font-size: 0.95rem; line-height: 1.5;
+}
+.bonus .box-label { color: var(--warn); }
+.chapter .bonus p { margin-bottom: 0.55rem; }
+.chapter .bonus .bonus-go { margin-bottom: 0; }
+.bonus-go a { font-weight: 600; white-space: nowrap; }
+.bonus-where { display: block; color: var(--muted); font-size: 0.82rem; margin-top: 0.1rem; }
+
+/* On a wide screen the panel stands beside its section, in a column to the right of the page.
+ * The reading column keeps its width (text and figures are not squeezed); it and the panel are centred together.
+ * The <details> becomes a rail as tall as the section; its heading and its body stay in view while the
+ * section scrolls (where the browser cannot do that, the panel stays at the top of the section).
+ * book.js writes the height of the heading to --maths-head. Bonus questions stand above the panel.
+ * Below 1120 px nothing here applies. */
+@supports selector(:has(a)) {
+  @media (min-width: 1120px) {
+    :root { --side-gap: 2.5rem; --side: 24rem; }
+    body:has(#view details.maths) .bar,
+    body:has(#view details.maths) main { max-width: calc(var(--measure) + 2.5rem + var(--side-gap) + var(--side)); }
+    body:has(#view details.maths) main { padding-right: calc(1.25rem + var(--side-gap) + var(--side)); }
+    .section:has(> details.maths) { position: relative; }
+    .section > details.maths {
+      position: absolute; top: 0; bottom: 0; left: calc(100% + var(--side-gap)); width: var(--side); max-width: none;
+      margin: 0; border: 0; border-radius: 0; background: none;
+      display: flex; flex-direction: column;
+    }
+    /* book.js marks the section when it has measured the cards: each card gets its place, the panel starts below them */
+    .section.side-ready > .bonus { position: absolute; top: var(--bonus-top, 0); left: calc(100% + var(--side-gap)); width: var(--side); max-width: none; margin: 0; }
+    .section.side-ready > details.maths { top: var(--side-top, 0); }
+    .section > details.maths > summary {
+      position: sticky; top: 0.75rem; z-index: 1; flex: none;
+      background: var(--panel); border: 1px solid var(--rule); border-left: 3px solid var(--muted); border-radius: 0 6px 6px 0;
+    }
+    .section > details.maths[open] > summary { border-radius: 0 6px 0 0; }
+    .section > details.maths > summary .maths-sub { order: 3; flex-basis: 100%; }
+    .section > details.maths::details-content { flex: 1 1 auto; min-height: 0; }
+    .section > details.maths > .maths-body {
+      position: sticky; top: calc(0.75rem + var(--maths-head, 4.5rem));
+      max-height: calc(100vh - 1.5rem - var(--maths-head, 4.5rem)); overflow-y: auto; overscroll-behavior: contain;
+      background: var(--panel); border: 1px solid var(--rule); border-top: 0; border-left: 3px solid var(--muted); border-radius: 0 0 6px 0;
+    }
+    /* the column is narrow: each row of the glossary is a pair, the term above its name */
+    .section > details.maths .gloss, .section > details.maths .gloss tbody, .section > details.maths .gloss tr, .section > details.maths .gloss td { display: block; width: auto !important; }
+    .section > details.maths .gloss thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .section > details.maths .gloss tr { padding: 0.55rem 0; border-bottom: 1px solid var(--rule); }
+    .section > details.maths .gloss td { padding: 0; border-bottom: 0; }
+    .section > details.maths .gloss td:first-child { margin-bottom: 0.2rem; }
+    .section > details.maths .gloss td:first-child::before { content: "In the book"; }
+    .section > details.maths .gloss td:last-child::before { content: "In the literature"; margin-top: 0.3rem; }
+    .section > details.maths .gloss td::before { display: block; font-family: var(--font-ui); font-style: normal; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); }
+  }
 }
 
 /* the switch in the top bar that opens or closes every panel */

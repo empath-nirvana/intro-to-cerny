@@ -6,7 +6,7 @@ readers with no background beyond school mathematics.
 You press buttons on a machine you cannot see inside, and try to put it into a known state.
 The book starts from puzzles like that, builds up the idea of a reset word, shows why some
 machines cannot be reset, and ends with an open problem: how long can the shortest reset
-word be? Every section has a folded panel, "For the mathematically curious", that maps the
+word be? Every section has a folded panel, "Show Me The Math", that maps the
 book's plain words to the standard definitions and gives references.
 
 Read it online: see the GitHub Pages link of this repository.

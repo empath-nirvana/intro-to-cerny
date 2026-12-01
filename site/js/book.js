@@ -41,22 +41,22 @@
       title: 'All the puzzles',
       blurb: 'Every puzzle of the book in one place, with the stars you have earned.',
       sections: [S('puzzles', 'The puzzle room')] },
-    { part: 'Side trips. Optional: the book is complete without them' },
+    { part: 'Side trips' },
     { id: 'ta', num: 'A', label: 'Side trip A', file: 'chapters/side-a-yes-or-no.html',
       title: 'Machines that answer yes or no',
-      blurb: 'Optional. Machines with a start state and yes-states, missing arrows, and machines with a choice. Connects to Section 1.1.',
+      blurb: 'Machines with a start state and yes-states, missing arrows, and machines with a choice. Connects to Section 1.1.',
       sections: [S('s3-1', 'Yes or no'), S('s3-2', 'A state is a memory'), S('s3-3', 'Missing arrows'), S('s3-4', 'Machines with a choice')] },
     { id: 'tb', num: 'B', label: 'Side trip B', file: 'chapters/side-b-loops.html',
       title: 'Every run ends in a loop',
-      blurb: 'Optional. One button, pressed again and again. Connects to Sections 1.3 and 2.2.',
+      blurb: 'One button, pressed again and again. Connects to Sections 1.3 and 2.2.',
       sections: [S('s4-1', 'Every run ends in a loop')] },
     { id: 'tc', num: 'C', label: 'Side trip C', file: 'chapters/side-c-sets.html',
       title: 'Two machines side by side, and machines whose states are sets',
-      blurb: 'Optional. The textbook ideas behind the pairs of Section 2.3 and the map of sets of Section 2.2.',
+      blurb: 'The textbook ideas behind the pairs of Section 2.3 and the map of sets of Section 2.2.',
       sections: [S('s4-2', 'Two machines side by side'), S('s4-3', 'Machines whose states are sets')] },
     { id: 'td', num: 'D', label: 'Side trip D', file: 'chapters/side-d-colouring.html',
       title: 'The colouring game',
-      blurb: 'Optional. A game that decides whether a machine can be reset. Connects to Sections 2.3 and 2.4.',
+      blurb: 'A game that decides whether a machine can be reset. Connects to Sections 2.3 and 2.4.',
       sections: [S('s5-5', 'The colouring game')] }
   ];
 
@@ -171,9 +171,11 @@
       try { if (window[name] && window[name].mountAll) window[name].mountAll(scope); } catch (e) { /* one broken figure must not stop the page */ }
     });
     wirePanels(scope);
+    placeBonus(scope);
   }
 
-  /* The panels "For the mathematically curious": one folded <details class="maths"> at the end of a section.
+  /* The panels "Show Me The Math": one folded <details class="maths"> at the end of a section
+   * (shown beside the section on a wide screen, see book.css).
    * A panel is open if the reader opened it in that section, or else if the switch in the top bar is on.
    * The switch opens or closes every panel and forgets the choices made section by section.
    * The choice is kept in this browser only; without storage it lasts until the page is closed. */
@@ -196,13 +198,40 @@
   function showToggle() {
     if (!mathsToggle) return;
     mathsToggle.setAttribute('aria-pressed', maths.all ? 'true' : 'false');
-    mathsToggle.textContent = maths.all ? 'Hide the maths' : 'Show the maths';
+    mathsToggle.textContent = maths.all ? 'Hide The Math' : 'Show Me The Math';
+  }
+  /* On a wide screen the panel stands beside the section and stays in view (book.css).
+     Its body is placed below its heading, so the style sheet needs the height of the heading. */
+  function headHeight(p) {
+    var sum = p.querySelector('summary');
+    if (!sum) return;
+    function set() { if (sum.offsetHeight) p.style.setProperty('--maths-head', sum.offsetHeight + 'px'); }
+    set();
+    if (window.ResizeObserver) new ResizeObserver(set).observe(sum);
+  }
+  /* Bonus questions (<aside class="bonus">) stand above the panel in that column on a wide screen.
+     Each card is told where it starts, and the panel is told where the cards end. */
+  function placeBonus(scope) {
+    Array.prototype.forEach.call(scope.querySelectorAll('section.section'), function (sec) {
+      var cards = Array.prototype.filter.call(sec.children, function (e) { return e.classList.contains('bonus'); });
+      if (!cards.length || !window.ResizeObserver) return;
+      function place() {
+        var top = 0;
+        cards.forEach(function (c) { c.style.setProperty('--bonus-top', top + 'px'); top += c.offsetHeight + 14; });
+        sec.style.setProperty('--side-top', top + 'px');
+      }
+      place();
+      sec.classList.add('side-ready');
+      var ro = new ResizeObserver(place);
+      cards.forEach(function (c) { ro.observe(c); });
+    });
   }
   function wirePanels(scope) {
     var panels = scope.querySelectorAll('details.maths');
     Array.prototype.forEach.call(panels, function (p) {
       var id = p.getAttribute('data-panel');
       p.open = panelOpen(id);
+      headHeight(p);
       p.addEventListener('toggle', function () {
         if (p.open === panelOpen(id)) return;   /* set by the page, not by the reader */
         maths.sec[id] = p.open;
@@ -275,9 +304,10 @@
       '<h2 class="contents-h">Contents</h2>' +
       '<ol class="contents">' + items + '</ol>' +
       '<p style="margin-top:2rem;color:var(--muted);font-size:0.975rem">The book ends with the question itself: what the Černý conjecture says, and what is known about it. ' +
-      'The side trips after the puzzle room are optional. Each one says where it connects to the main chapters.</p>' +
-      '<p style="color:var(--muted);font-size:0.975rem">The book uses plain words and no formulas. Every section ends with a folded panel, <em>For the mathematically curious</em>, ' +
-      'which gives the names, the notation and the references that mathematicians use. <em>Show the maths</em> at the top of the page opens all of them.</p>';
+      'The side trips after the puzzle room are extra. Each one follows up a question from the main chapters, and a card <em>Bonus question</em> in those chapters leads to it.</p>' +
+      '<p style="color:var(--muted);font-size:0.975rem">The book uses plain words and no formulas. Every section has a folded panel, <em>Show Me The Math</em>, ' +
+      'which gives the names, the notation and the references that mathematicians use. It stands beside the section on a wide screen and at its end on a small one. ' +
+      'The switch <em>Show Me The Math</em> at the top of the page opens all of them.</p>';
     enhance(view);
     window.scrollTo(0, 0);
   }

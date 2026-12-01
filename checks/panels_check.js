@@ -1,4 +1,4 @@
-/* Consistency check of the panels "For the mathematically curious" (one <details class="maths"> per section).
+/* Consistency check of the panels "Show Me The Math" (one <details class="maths"> per section).
  * Run: node explainer/checks/panels_check.js
  *
  * For every section of the book:

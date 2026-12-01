@@ -10,3 +10,5 @@ attic/
 node_modules/
 checks/animate-frames/
 checks/forbidden-terms.txt
+drafts/
+checks/sidebar-shots/

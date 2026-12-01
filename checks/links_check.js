@@ -10,6 +10,8 @@
  *     exists, and a linked one links to the section that holds it;
  *   - every "Chapter n" is 1, 2 or 3, every "puzzle n" is a puzzle of the list, and every embedded
  *     puzzle is in the data;
+ *   - every bonus question (a card that leads to a side trip) links to the side trip it names, every side trip
+ *     has one, and the side trips are not called optional again and again;
  *   - the redirects of book.js lead to sections.
  * A reference that names a title is printed with the title of its section, to be read by eye. */
 'use strict';
@@ -83,6 +85,7 @@ Object.keys(sources).forEach(file => {
     if (r) { secRefs++; if (!chapterOf[m[1]] || chapterOf[m[1]].num !== r[1]) fail(file + ': "' + t + '" links to #' + m[1]); return; }
     r = t.match(/^Figure ([A-DP0-9]+\.\d+)$/);
     if (r) { figRefs++; if (figAt[r[1]] !== m[1]) fail(file + ': "' + t + '" links to #' + m[1] + ', but the figure is in ' + figAt[r[1]]); return; }
+    if (t === 'Take the side trip →') return;   /* a bonus question: checked below */
     if (/Section|Figure|side trip|Chapter/.test(t)) fail(file + ': unusual reference text "' + t + '"');
   });
   const plain = strip(html.replace(/<a href="#[^"]+">[^<]*<\/a>/g, ' LINK '));
@@ -110,6 +113,27 @@ Object.keys(text).forEach(file => {
   });
 });
 
+/* bonus questions: a card in a main chapter that leads to a side trip. Its link opens a section of the side trip
+   it names, the name under the link is that section's or that side trip's, and no card stands in a side trip. */
+let bonus = 0;
+Object.keys(text).forEach(file => {
+  const cards = [...text[file].matchAll(/<aside class="bonus" data-trip="([A-D])">([\s\S]*?)<\/aside>/g)];
+  if ((text[file].match(/class="bonus"/g) || []).length !== cards.length) fail(file + ': a bonus question is not written in the usual form');
+  cards.forEach(m => {
+    bonus++;
+    const a = m[2].match(/<p class="bonus-go"><a href="#([^"]+)">Take the side trip →<\/a> <span class="bonus-where">Side trip ([A-D])(?:\.(\d))? · ([^<]+)<\/span><\/p>/);
+    if (!a) { fail(file + ': bonus question without the link "Take the side trip →"'); return; }
+    const ch = chapterOf[a[1]];
+    if (!ch || ch.num !== m[1] || a[2] !== m[1]) fail(file + ': bonus question for side trip ' + m[1] + ' links to #' + a[1]);
+    else if (a[3] ? num[a[1]] !== m[1] + '.' + a[3] || a[4].replace(/&amp;/g, '&') !== title[a[1]] : a[1] !== ch.sections[0].id || a[4].replace(/&amp;/g, '&') !== ch.title) fail(file + ': bonus question names "' + a[4] + '" and links to #' + a[1]);
+    if (/^chapters\/side-/.test(file)) fail(file + ': a bonus question stands in a side trip');
+    if (!/\?<\/p>/.test(m[2])) fail(file + ': a bonus question does not end with a question');
+  });
+});
+['A', 'B', 'C', 'D'].forEach(t => { if (!Object.keys(text).some(f => text[f].includes('<aside class="bonus" data-trip="' + t + '"'))) fail('no bonus question leads to side trip ' + t); });
+if (/part: '[^']*(?:[Oo]ptional|complete without)|blurb: 'Optional/.test(book)) fail('contents: a side trip is called optional');
+Object.keys(text).forEach(file => { if (/side trip is optional|complete without (?:it|them)|optional <a href="#[^"]+">side trip|If you skipped/.test(text[file])) fail(file + ': the text says again that a side trip is optional'); });
+
 /* redirects */
 const all = Object.assign({}, LEGACY, LEGACY_NAMES, MOVED_NAMES, MOVED);
 Object.keys(all).forEach(k => { const to = MOVED[all[k]] || all[k]; if (!num[to]) fail('redirect ' + k + ' leads to ' + to + ', which is not a section'); });
@@ -117,6 +141,6 @@ Object.keys(MOVED).forEach(k => { if (num[k]) fail('merged id ' + k + ' is still
 DATA.forEach(p => { if (!num[p.stage]) fail('puzzle ' + p.id + ': stage ' + p.stage + ' is not a section'); });
 
 console.log(Object.keys(num).length + ' sections in ' + CHAPTERS.length + ' chapters, ' + Object.keys(figAt).length + ' numbered figures, ' + links + ' internal links, ' +
-  secRefs + ' section references, ' + figRefs + ' figure references, ' + puzzleRefs + ' puzzle references, ' + Object.keys(all).length + ' redirects.');
+  secRefs + ' section references, ' + figRefs + ' figure references, ' + puzzleRefs + ' puzzle references, ' + bonus + ' bonus questions, ' + Object.keys(all).length + ' redirects.');
 console.log(fails ? fails + ' FAILURE(S)' : 'All links and cross-references resolve.');
 process.exit(fails ? 1 : 0);

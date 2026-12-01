@@ -4,13 +4,19 @@
  *   python3 -m http.server 8765 --directory explainer/site
  *   "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new \
  *       --remote-debugging-port=9333 --user-data-dir=<empty dir> about:blank
- * Then:  node explainer/checks/browser_check.js [layout] [panels] [puzzles] [figures] [routes]
+ * Then:  node explainer/checks/browser_check.js [layout] [panels] [sidebar] [puzzles] [figures] [routes]
  *
  * layout   every section at 360, 400 and 1000 px with all answers open: no sideways overflow
- * panels   the panel "For the mathematically curious" of every section at 360, 400 and 1000 px: closed at first,
+ * panels   the panel "Show Me The Math" of every section at 360, 400 and 1000 px: closed at first,
  *          opens, its maths is rendered by KaTeX with no error and no raw $, nothing sticks out or scrolls
  *          sideways, light and dark; the choice is remembered per section; the switch in the top bar
- *          opens and closes all panels
+ *          opens and closes all panels; the bonus questions are part of the text at these widths
+ * sidebar  at 1280 and 1600 px the panel stands beside its section (from 1120 px on): to the right of the page,
+ *          level with the start of the section, the page not squeezed, nothing covered (text, puzzles,
+ *          figures, with all answers open), no sideways overflow, closed and open, glossary in pairs, KaTeX,
+ *          heading and body stay in view while the section scrolls; light and dark; the remembered choice
+ *          and the switch in the top bar; the bonus questions (cards that lead to the side trips) stand above
+ *          the panel in that column and are never covered; screenshots at 1440 px in checks/sidebar-shots/
  * puzzles  every embedded puzzle and all 32 in the puzzle room, in every input mode the place offers
  *          (buttons before words are introduced: the prologue and Section 1.1; a typed word in
  *          Sections 1.2 to 1.4; both after that), with the
@@ -29,6 +35,8 @@ const run = name => !want.length || want.includes(name);
 const ROUTES = ['contents', 'sp-1', 's0-1', 'sp-2', 'sp-3', 's0-3', 's1-2', 's2-1', 's2-3', 's2-4',
   's5-1', 's5-2', 's5-3', 's5-4', 's5-6', 's6-1', 's6-2', 's6-3', 'puzzles', 's3-1', 's3-2', 's3-3', 's3-4', 's4-1', 's4-2', 's4-3', 's5-5'];
 const EXPECT = r => r === 'puzzles' ? 'choice' : /^s2-/.test(r) ? 'type' : /^s[3-6]-/.test(r) ? 'choice' : 'buttons';
+/* bonus questions: the cards that lead to the side trips, by section */
+const BONUS = { 's1-2': 1, 's2-3': 1, 's5-2': 1, 's5-3': 1, 's5-4': 1 };
 const REDIRECTS = { 's0-2': 's0-1', 's1-1': 's1-2', 's1-3': 's1-2', 's2-2': 's2-1', 'c2': 's2-1', 'c3': 's3-1', 'c4': 's4-1',
   'c1': 's1-2', 'c5': 's5-1', 'c6': 's6-1', 'ta': 's3-1', 'td': 's5-5' };   /* the last five are chapter names: the address stays, the section opens */
 
@@ -220,8 +228,17 @@ async function panels() {
         if (ps.length !== 1) return ['panels: ' + ps.length];
         var p = ps[0], body = p.querySelector('.maths-body'), sum = p.querySelector('summary'), t = document.getElementById('maths-toggle');
         if (p.open) out.push('open before the reader opened it');
+        /* bonus questions are part of the text at these widths: in the reading column, before the panel */
+        var cards = p.parentElement.querySelectorAll('.bonus'), want = ${JSON.stringify(BONUS)}[${JSON.stringify(r)}] || 0;
+        if (cards.length !== want) out.push(cards.length + ' bonus questions, expected ' + want);
+        Array.prototype.forEach.call(cards, function (c) {
+          var cr = c.getBoundingClientRect(), prev = c.previousElementSibling.getBoundingClientRect(), next = c.nextElementSibling.getBoundingClientRect(), a = c.querySelector('.bonus-go a');
+          if (getComputedStyle(c).position !== 'static' || cr.right > w + 1 || cr.left < 0 || cr.width > 546 || cr.width < 300) out.push('bonus question is not in the reading column');
+          if (cr.top < prev.bottom || cr.bottom > next.top || cr.bottom > p.getBoundingClientRect().top) out.push('bonus question is not between its neighbours');
+          if (!a || a.textContent !== 'Take the side trip →' || a.getBoundingClientRect().right > cr.right) out.push('bonus question: link');
+        });
         if (body.checkVisibility ? body.checkVisibility() : body.getClientRects().length) out.push('body visible while closed');
-        if (!t || !t.getClientRects().length || t.textContent !== 'Show the maths' || t.getAttribute('aria-pressed') !== 'false') out.push('switch in the top bar missing or wrong');
+        if (!t || !t.getClientRects().length || t.textContent !== 'Show Me The Math' || t.getAttribute('aria-pressed') !== 'false') out.push('switch in the top bar missing or wrong');
         if (t && t.getBoundingClientRect().right > w + 1) out.push('switch sticks out');
         if (document.documentElement.scrollWidth > w + 1) out.push('closed: page is ' + document.documentElement.scrollWidth + ' px wide');
         if (sum.getBoundingClientRect().right > w + 1 || sum.getBoundingClientRect().width < 200) out.push('summary badly sized');
@@ -236,7 +253,7 @@ async function panels() {
         if (p.getBoundingClientRect().right > w + 1) out.push('panel sticks out');
         body.querySelectorAll('td, p, li').forEach(function (e) { var r = e.getBoundingClientRect(), b = body.getBoundingClientRect(); if (r.right > b.right + 1) out.push('sticks out of the panel: ' + e.textContent.slice(0, 40)); });
         var stacked = getComputedStyle(body.querySelector('.gloss td')).display === 'block';
-        if (stacked !== (w <= 560)) out.push('glossary ' + (stacked ? 'stacked' : 'in two columns') + ' at ' + w + ' px');
+        if (stacked !== (w <= 560 || w >= 1120)) out.push('glossary ' + (stacked ? 'stacked' : 'in two columns') + ' at ' + w + ' px');
         if (body.querySelectorAll('.gloss tbody tr').length < 3 || !body.querySelector('.maths-refs li')) out.push('glossary or references missing');
         /* text can be read against its background */
         function lum(c) { var m = c.match(/[\\d.]+/g).map(Number); return [0, 1, 2].map(function (i) { var v = m[i] / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce(function (a, v, i) { return a + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
@@ -284,11 +301,11 @@ async function panels() {
   /* the switch in the top bar */
   let st = await evaluate(`(async function () { var t = document.getElementById('maths-toggle'); t.click(); await new Promise(function (r) { setTimeout(r, 120); });
     return { open: document.querySelector('details.maths').open, text: t.textContent, pressed: t.getAttribute('aria-pressed'), saved: localStorage.getItem('reset-word-maths') }; })()`);
-  if (!st.open || st.text !== 'Hide the maths' || st.pressed !== 'true' || st.saved !== '{"all":true,"sec":{}}') fail('switch on: ' + JSON.stringify(st));
+  if (!st.open || st.text !== 'Hide The Math' || st.pressed !== 'true' || st.saved !== '{"all":true,"sec":{}}') fail('switch on: ' + JSON.stringify(st));
   for (const r of ['sp-1', 's5-3', 's5-5']) {
     await open(r, 400);
     st = await evaluate(`({ open: document.querySelector('details.maths').open, text: document.getElementById('maths-toggle').textContent, errors: document.querySelectorAll('.maths .katex-error').length, maths: document.querySelectorAll('.maths .katex').length })`);
-    if (!st.open || st.text !== 'Hide the maths' || st.errors || !st.maths) fail('switch on, section ' + r + ': ' + JSON.stringify(st));
+    if (!st.open || st.text !== 'Hide The Math' || st.errors || !st.maths) fail('switch on, section ' + r + ': ' + JSON.stringify(st));
   }
   /* a panel closed by hand stays closed while the switch is on */
   await evaluate(`(async function () { document.querySelector('details.maths > summary').click(); await new Promise(function (r) { setTimeout(r, 120); }); })()`);
@@ -297,7 +314,7 @@ async function panels() {
   await open('s5-3', 400);
   st = await evaluate(`(async function () { var t = document.getElementById('maths-toggle'); t.click(); await new Promise(function (r) { setTimeout(r, 120); });
     return { open: document.querySelector('details.maths').open, text: t.textContent, saved: localStorage.getItem('reset-word-maths') }; })()`);
-  if (st.open || st.text !== 'Show the maths' || st.saved !== '{"all":false,"sec":{}}') fail('switch off: ' + JSON.stringify(st));
+  if (st.open || st.text !== 'Show Me The Math' || st.saved !== '{"all":false,"sec":{}}') fail('switch off: ' + JSON.stringify(st));
   await open('s5-5', 400);
   if (await evaluate(`document.querySelector('details.maths').open`)) fail('switch off: a panel is still open');
   /* the contents page and the puzzle room have no panel, and the switch is still there */
@@ -308,6 +325,215 @@ async function panels() {
   }
   await evaluate(`(function () { localStorage.removeItem('reset-word-maths'); })()`);
   console.log('panels: dark mode, remembered choice and the switch in the top bar checked');
+}
+
+async function sidebar() {
+  const SECTIONS = ROUTES.filter(r => r !== 'contents' && r !== 'puzzles');
+  await open('contents', 1280);
+  await evaluate(`(function () { try { localStorage.removeItem('reset-word-maths'); } catch (e) {} })()`);
+  for (const width of [1280, 1600]) {
+    let n = 0;
+    for (const r of SECTIONS) {
+      await open(r, width);
+      const res = await evaluate(`(async function () {
+        var out = [], w = window.innerWidth, wait = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+        var p = document.querySelector('#view details.maths'), sec = p.parentElement, sum = p.querySelector('summary'), body = p.querySelector('.maths-body');
+        var rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        function beside(when) {
+          /* nothing of the page reaches into the column of the panel, and the page is not wider than the window */
+          var left = sum.getBoundingClientRect().left, hit = [];
+          document.querySelectorAll('#view *').forEach(function (e) {
+            if (p.contains(e) || e.closest('.bonus')) return;
+            var r = e.getBoundingClientRect();
+            if (r.width && r.height && r.right > left - 8) {
+              for (var a = e.parentElement; a && a !== document.body; a = a.parentElement) { var o = getComputedStyle(a).overflowX; if (o === 'auto' || o === 'scroll' || o === 'hidden') return; }
+              if (e.closest('svg') || e.closest('.katex')) return;
+              hit.push(e.tagName + '.' + e.className + ' right=' + Math.round(r.right));
+            }
+          });
+          if (hit.length) out.push(when + ': reaches the panel (left ' + Math.round(left) + '): ' + hit.slice(0, 3).join('; '));
+          if (document.documentElement.scrollWidth > w + 1) out.push(when + ': page is ' + document.documentElement.scrollWidth + ' px wide');
+          var pr = (p.open ? body : sum).getBoundingClientRect();
+          if (pr.right > w - 8 || sum.getBoundingClientRect().right > w - 8) out.push(when + ': panel sticks out on the right');
+        }
+        if (p.open) out.push('open before the reader opened it');
+        if (getComputedStyle(p).position !== 'absolute') return ['the panel is not beside the section'];
+        var sr = sec.getBoundingClientRect(), mr = sum.getBoundingClientRect();
+        /* bonus questions stand in the same column, above the panel, one under the other */
+        var cards = sec.querySelectorAll('.bonus'), want = ${JSON.stringify(BONUS)}[${JSON.stringify(r)}] || 0, low = sr.top;
+        if (cards.length !== want) out.push(cards.length + ' bonus questions, expected ' + want);
+        Array.prototype.forEach.call(cards, function (c) {
+          var cr = c.getBoundingClientRect(), a = c.querySelector('.bonus-go a');
+          if (getComputedStyle(c).position !== 'absolute' || Math.abs(cr.left - mr.left) > 1 || Math.abs(cr.width - mr.width) > 1) out.push('bonus question is not in the column of the panel');
+          if (cr.top < low - 1 || cr.height < 80 || cr.height > 320) out.push('bonus question from ' + Math.round(cr.top) + ' to ' + Math.round(cr.bottom) + ', expected to start at ' + Math.round(low) + ' or lower');
+          if (!a || a.textContent !== 'Take the side trip →' || !/^#s[345]-\\d$/.test(a.getAttribute('href')) || c.scrollWidth > c.clientWidth + 1) out.push('bonus question: link or width');
+          low = cr.bottom + 8;
+        });
+        if (cards.length) { if (mr.top < low - 1 || mr.top > low + 16) out.push('panel starts at ' + Math.round(mr.top) + ', the bonus questions end at ' + Math.round(low - 8)); sr = { top: mr.top, right: sr.right, width: sr.width }; }
+        function clear(when) {
+          var b = (p.open ? p.querySelector('.maths-body') : sum).getBoundingClientRect(), t = sum.getBoundingClientRect();
+          Array.prototype.forEach.call(cards, function (c) { var cr = c.getBoundingClientRect(); if (cr.bottom > t.top + 1 && cr.top < b.bottom - 1) out.push(when + ': the panel covers a bonus question'); });
+        }
+        if (Math.abs(sr.width - 34 * rem) > 1) out.push('the text is ' + Math.round(sr.width) + ' px wide, expected ' + 34 * rem);
+        var fig = sec.querySelector('.fig, .puzzle-fig');
+        if (fig && Math.abs(fig.getBoundingClientRect().width - 34 * rem) > 1) out.push('a figure is ' + Math.round(fig.getBoundingClientRect().width) + ' px wide, expected ' + 34 * rem + ' as at 1000 px');
+        if (mr.left < sr.right + 24) out.push('panel starts at ' + Math.round(mr.left) + ', the text ends at ' + Math.round(sr.right));
+        if (Math.abs(mr.top - sr.top) > 2) out.push('panel is not level with the start of the section: ' + Math.round(mr.top) + ' and ' + Math.round(sr.top));
+        if (mr.width < 300 || mr.width > 400) out.push('panel is ' + Math.round(mr.width) + ' px wide');
+        if (mr.height > 110) out.push('closed panel is ' + Math.round(mr.height) + ' px high');
+        if (sum.querySelector('.box-label').textContent !== 'Show Me The Math') out.push('heading: ' + sum.querySelector('.box-label').textContent);
+        if (body.checkVisibility ? body.checkVisibility() : body.getClientRects().length) out.push('body visible while closed');
+        /* the page with everything in it open */
+        document.querySelectorAll('#view details').forEach(function (d) { if (d !== p) d.open = true; });
+        await wait(200);
+        beside('closed'); clear('closed');
+        /* heading stays in view while the section scrolls */
+        var tall = sec.getBoundingClientRect().height > 2 * window.innerHeight;
+        if (tall) {
+          window.scrollTo(0, sec.getBoundingClientRect().top + window.scrollY + window.innerHeight); await wait(80);
+          var t = sum.getBoundingClientRect().top;
+          if (t < 0 || t > 40) out.push('closed, scrolled: heading at ' + Math.round(t));
+          clear('closed, scrolled');
+          window.scrollTo(0, 0); await wait(40);
+        }
+        sum.click(); await wait(150);
+        if (!p.open || !body.getClientRects().length || (body.checkVisibility && !body.checkVisibility())) out.push('did not open');
+        var br = body.getBoundingClientRect(); mr = sum.getBoundingClientRect();
+        if (Math.abs(br.left - mr.left) > 1 || Math.abs(br.width - mr.width) > 1 || Math.abs(br.top - mr.bottom) > 1) out.push('body is not under its heading');
+        if (mr.height + br.height > window.innerHeight - 20) out.push('open: the panel is ' + Math.round(mr.height + br.height) + ' px high in a window of ' + window.innerHeight);
+        if (!body.querySelectorAll('.katex').length) out.push('no rendered maths');
+        if (body.querySelectorAll('.katex-error').length) out.push(body.querySelectorAll('.katex-error').length + ' KaTeX errors');
+        if (/\\$/.test(body.innerText)) out.push('raw $ in the panel');
+        if (body.scrollWidth > body.clientWidth + 1) out.push('panel scrolls sideways: ' + body.scrollWidth + ' > ' + body.clientWidth);
+        body.querySelectorAll('td, p, li').forEach(function (e) { var r = e.getBoundingClientRect(); if (r.right > br.right + 1 || r.left < br.left - 1) out.push('sticks out of the panel: ' + e.textContent.slice(0, 40)); });
+        if (getComputedStyle(body.querySelector('.gloss td')).display !== 'block') out.push('glossary is not in pairs');
+        if (getComputedStyle(body.querySelector('.gloss td'), '::before').content.indexOf('In the book') < 0) out.push('glossary pairs have no labels');
+        if (body.querySelectorAll('.gloss tbody tr').length < 3 || !body.querySelector('.maths-refs li')) out.push('glossary or references missing');
+        beside('open'); clear('open');
+        function lum(c) { var m = c.match(/[\\d.]+/g).map(Number); return [0, 1, 2].map(function (i) { var v = m[i] / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce(function (a, v, i) { return a + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+        var bg = lum(getComputedStyle(body).backgroundColor);
+        [sum.querySelector('.box-label'), sum.querySelector('.maths-sub'), body.querySelector('.gloss td'), body.querySelector('.gloss td:last-child'), body.querySelector('.maths-refs li'), body.querySelector('.maths-refs a')].forEach(function (e) {
+          var f = lum(getComputedStyle(e).color), c = (Math.max(f, bg) + 0.05) / (Math.min(f, bg) + 0.05);
+          if (c < 4.5) out.push('low contrast ' + c.toFixed(2) + ' in ' + e.tagName + '.' + e.className);
+        });
+        if (tall) {
+          window.scrollTo(0, sec.getBoundingClientRect().top + window.scrollY + window.innerHeight); await wait(80);
+          mr = sum.getBoundingClientRect(); br = body.getBoundingClientRect();
+          if (mr.top < 0 || mr.top > 40) out.push('open, scrolled: heading at ' + Math.round(mr.top));
+          if (Math.abs(br.top - mr.bottom) > 1 || br.bottom > window.innerHeight + 1) out.push('open, scrolled: body from ' + Math.round(br.top) + ' to ' + Math.round(br.bottom) + ', heading ends at ' + Math.round(mr.bottom));
+          beside('open, scrolled'); clear('open, scrolled');
+          /* at the end of the section the panel does not run below it more than a short section forces */
+          window.scrollTo(0, document.documentElement.scrollHeight); await wait(80);
+          beside('open, at the end'); clear('open, at the end');
+          window.scrollTo(0, 0); await wait(40);
+        }
+        sum.click(); await wait(60);
+        if (p.open) out.push('did not close');
+        return out;
+      })()`);
+      res.forEach(fail);
+      n++;
+    }
+    console.log('sidebar ' + width + ' px: ' + n + ' sections, closed and open, at the top and scrolled');
+  }
+  /* just below the breakpoint the panel is at the end of the section, as on a phone */
+  await open('s5-3', 1100);
+  let st = await evaluate(`(function () { var p = document.querySelector('details.maths'), s = p.parentElement; return { pos: getComputedStyle(p).position, last: s.lastElementChild === p, below: p.getBoundingClientRect().top > s.getBoundingClientRect().top + 500, w: Math.round(p.getBoundingClientRect().width) }; })()`);
+  if (st.pos !== 'static' || !st.last || !st.below || st.w > 546) fail('1100 px: the panel is not at the end of the section: ' + JSON.stringify(st));
+  /* pages without a panel keep their width */
+  for (const r of ['contents', 'puzzles']) {
+    await open(r, 1280);
+    st = await evaluate(`({ n: document.querySelectorAll('details.maths').length, main: Math.round(document.querySelector('main').getBoundingClientRect().width), bar: Math.round(document.querySelector('.bar').getBoundingClientRect().width), sw: document.documentElement.scrollWidth, w: window.innerWidth })`);
+    if (st.n || st.main !== 744 || st.bar !== 744 || st.sw > st.w + 1) fail(r + ': ' + JSON.stringify(st));
+  }
+  /* dark mode */
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
+  for (const r of ['s6-3', 's5-3', 's6-2']) {
+    await open(r, 1280);
+    const res = await evaluate(`(async function () {
+      var out = [], p = document.querySelector('details.maths'), sum = p.querySelector('summary'), body = p.querySelector('.maths-body');
+      function lum(c) { var m = c.match(/[\\d.]+/g).map(Number); return [0, 1, 2].map(function (i) { var v = m[i] / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce(function (a, v, i) { return a + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+      if (getComputedStyle(p).position !== 'absolute') out.push('dark mode: the panel is not beside the section');
+      if (lum(getComputedStyle(sum).backgroundColor) > 0.1) out.push('dark mode: closed heading is light');
+      sum.click(); await new Promise(function (r) { setTimeout(r, 120); });
+      var bg = lum(getComputedStyle(body).backgroundColor);
+      if (bg > 0.1) out.push('dark mode: panel background is light');
+      [p.querySelector('.box-label'), p.querySelector('.maths-sub'), p.querySelector('.gloss td'), p.querySelector('.gloss td:last-child'), p.querySelector('.katex'), p.querySelector('.maths-refs li'), p.querySelector('.maths-refs a')].forEach(function (e) {
+        var f = lum(getComputedStyle(e).color), c = (Math.max(f, bg) + 0.05) / (Math.min(f, bg) + 0.05);
+        if (c < 4.5) out.push('dark mode: low contrast ' + c.toFixed(2) + ' in ' + e.tagName + '.' + e.className);
+      });
+      if (body.querySelectorAll('.katex-error').length || !body.querySelectorAll('.katex').length) out.push('dark mode: KaTeX');
+      sum.click(); await new Promise(function (r) { setTimeout(r, 60); });
+      return out; })()`);
+    res.forEach(fail);
+  }
+  await send('Emulation.setEmulatedMedia', { features: [] });
+  /* the choice is remembered per section, and the switch in the top bar works, as below the breakpoint */
+  await evaluate(`(function () { localStorage.removeItem('reset-word-maths'); })()`);
+  await open('s6-3', 1280);
+  await evaluate(`(async function () { document.querySelector('details.maths > summary').click(); await new Promise(function (r) { setTimeout(r, 120); }); })()`);
+  await open('s6-2', 1280);
+  if (await evaluate(`document.querySelector('details.maths').open`)) fail('a panel opened in 3.3 is open in 3.2');
+  await open('s6-3', 1280);
+  if (!await evaluate(`document.querySelector('details.maths').open`)) fail('the open panel of 3.3 was not remembered');
+  const toggle = `(async function () { var t = document.getElementById('maths-toggle'); t.click(); await new Promise(function (r) { setTimeout(r, 120); });
+    var p = document.querySelector('details.maths'), b = p.querySelector('.maths-body');
+    return { open: p.open, shown: b.checkVisibility(), beside: getComputedStyle(p).position === 'absolute', text: t.textContent, pressed: t.getAttribute('aria-pressed'), saved: localStorage.getItem('reset-word-maths'),
+      inBar: t.getBoundingClientRect().right <= window.innerWidth, sw: document.documentElement.scrollWidth <= window.innerWidth + 1 }; })()`;
+  st = await evaluate(toggle);
+  if (!st.open || !st.shown || !st.beside || st.text !== 'Hide The Math' || st.pressed !== 'true' || st.saved !== '{"all":true,"sec":{}}' || !st.inBar || !st.sw) fail('switch on: ' + JSON.stringify(st));
+  for (const r of ['sp-1', 's5-3', 's5-5']) {
+    await open(r, 1600);
+    st = await evaluate(`({ open: document.querySelector('details.maths').open, text: document.getElementById('maths-toggle').textContent, errors: document.querySelectorAll('.maths .katex-error').length, maths: document.querySelectorAll('.maths .katex').length })`);
+    if (!st.open || st.text !== 'Hide The Math' || st.errors || !st.maths) fail('switch on, section ' + r + ': ' + JSON.stringify(st));
+  }
+  await evaluate(`(async function () { document.querySelector('details.maths > summary').click(); await new Promise(function (r) { setTimeout(r, 120); }); })()`);
+  await open('s5-5', 1280);
+  if (await evaluate(`document.querySelector('details.maths').open`)) fail('a panel closed by hand reopened');
+  await open('s5-3', 1280);
+  st = await evaluate(toggle);
+  if (st.open || st.shown || st.text !== 'Show Me The Math' || st.pressed !== 'false' || st.saved !== '{"all":false,"sec":{}}') fail('switch off: ' + JSON.stringify(st));
+  await open('s5-5', 1280);
+  if (await evaluate(`document.querySelector('details.maths').open`)) fail('switch off: a panel is still open');
+  await evaluate(`(function () { localStorage.removeItem('reset-word-maths'); })()`);
+  /* a bonus question leads to its side trip */
+  await open('s5-4', 1280);
+  await evaluate(`(async function () { document.querySelector('.bonus .bonus-go a').click(); await new Promise(function (r) { setTimeout(r, 600); }); })()`);
+  st = await evaluate(`({ sec: (document.querySelector('article.chapter') || { getAttribute: function () {} }).getAttribute('data-section'), cards: document.querySelectorAll('.bonus').length, ready: !!document.querySelector('.side-ready') })`);
+  if (st.sec !== 's5-5' || st.cards || st.ready) fail('the bonus question of 2.4 opened ' + JSON.stringify(st));
+  /* dark mode: the card follows the colours of the page */
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
+  for (const width of [400, 1280]) {
+    await open('s5-3', width);
+    const res = await evaluate(`(function () { var out = [], c = document.querySelector('.bonus');
+      function lum(x) { var m = x.match(/[\\d.]+/g).map(Number); return [0, 1, 2].map(function (i) { var v = m[i] / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }).reduce(function (a, v, i) { return a + v * [0.2126, 0.7152, 0.0722][i]; }, 0); }
+      var bg = lum(getComputedStyle(c).backgroundColor);
+      if (bg > 0.1) out.push('dark mode: bonus question is light');
+      [c.querySelector('.box-label'), c.querySelector('p'), c.querySelector('a'), c.querySelector('.bonus-where')].forEach(function (e) { var f = lum(getComputedStyle(e).color), k = (Math.max(f, bg) + 0.05) / (Math.min(f, bg) + 0.05); if (k < 4.5) out.push('dark mode: bonus question, low contrast ' + k.toFixed(2) + ' in ' + e.className); });
+      return out; })()`);
+    res.forEach(fail);
+  }
+  await send('Emulation.setEmulatedMedia', { features: [] });
+  /* screenshots for the author */
+  const fs = require('fs'), path = require('path'), dir = path.join(__dirname, 'sidebar-shots');
+  fs.mkdirSync(dir, { recursive: true });
+  const shot = async name => fs.writeFileSync(path.join(dir, name), Buffer.from((await send('Page.captureScreenshot', { format: 'png' })).data, 'base64'));
+  await open('s5-3', 1440);
+  await shot('1440-collapsed.png');
+  await evaluate(`(async function () { document.querySelector('details.maths > summary').click(); await new Promise(function (r) { setTimeout(r, 200); }); })()`);
+  await shot('1440-expanded.png');
+  await evaluate(`(async function () { window.scrollTo(0, 1600); await new Promise(function (r) { setTimeout(r, 200); }); })()`);
+  await shot('1440-expanded-scrolled.png');
+  await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'dark' }] });
+  await evaluate(`(async function () { window.scrollTo(0, 0); await new Promise(function (r) { setTimeout(r, 200); }); })()`);
+  await shot('1440-expanded-dark.png');
+  await send('Emulation.setEmulatedMedia', { features: [] });
+  await open('s5-3', 400);
+  await evaluate(`(async function () { document.querySelector('.bonus').scrollIntoView({ block: 'center' }); await new Promise(function (r) { setTimeout(r, 200); }); })()`);
+  await shot('400-bonus-inline.png');
+  await send('Emulation.setEmulatedMedia', { features: [] });
+  await evaluate(`(function () { localStorage.removeItem('reset-word-maths'); })()`);
+  console.log('sidebar: breakpoint, pages without a panel, dark mode, remembered choice, the switch in the top bar, bonus questions; 4 screenshots at 1440 px and 1 at 400 px');
 }
 
 async function puzzles() {
@@ -495,6 +721,7 @@ async function routes() {
   await send('Runtime.enable'); await send('Page.enable'); await send('Log.enable');
   if (run('layout')) await layout();
   if (run('panels')) await panels();
+  if (run('sidebar')) await sidebar();
   if (run('puzzles')) await puzzles();
   if (run('figures')) await figures();
   if (run('routes')) await routes();

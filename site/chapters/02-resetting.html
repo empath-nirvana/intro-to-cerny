@@ -127,7 +127,7 @@
 
 <!-- maths panel: start -->
 <details class="maths" data-panel="s5-1">
-  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <summary><span class="box-label">Show Me The Math</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
   <div class="maths-body">
     <table class="gloss">
       <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
@@ -226,6 +226,12 @@
 
 <p>Figure 2.3 is the <strong class="term">map of sets</strong> of the round building, drawn as a landscape. It shows every set of states except the empty one, and each letter leads from a set to the set after that letter. Every machine has such a map. A word is a path on it, and as on the map of the fog train the path never climbs. A reset word is a path from the top to the bottom row, and the shortest reset word is the shortest such path. The best route in Figure 2.3 has three steps down and six sideways.</p>
 
+<aside class="bonus" data-trip="C">
+  <span class="box-label">Bonus question</span>
+  <p>In the map of sets, a set of tokens can only shrink. What if a token could split in two and follow two arrows at once? Is there still a map of sets, and how large can it get?</p>
+  <p class="bonus-go"><a href="#s4-3">Take the side trip →</a> <span class="bonus-where">Side trip C.2 · Machines whose states are sets</span></p>
+</aside>
+
 <h3>A first guarantee</h3>
 
 <p>The map already gives a number of letters that is always enough, for every machine that can be reset. We call such a number a <strong class="term">guarantee</strong>. A shortest reset word never visits the same set twice, since a repeat could be cut out, and every set it visits except the last has at least two states. So it has at most as many letters as there are sets with at least two states. For four states that is 15 − 4 = 11, not far from the 9 letters that the round building needs.</p>
@@ -265,7 +271,7 @@
 
 <!-- maths panel: start -->
 <details class="maths" data-panel="s5-2">
-  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <summary><span class="box-label">Show Me The Math</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
   <div class="maths-body">
     <table class="gloss">
       <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
@@ -371,13 +377,19 @@
 
 <p>To use the test we need to know which pairs can be merged. For that, follow a pair of tokens through the machine: a letter sends the pair to the two states where the tokens land, or to a single state if the two collide. A machine has far fewer pairs than sets. The round building has 15 sets of rooms and only 6 pairs. A machine with 20 states has more than a million sets and only 190 pairs. The pair test says that the pairs already know whether a reset word exists.</p>
 
+<aside class="bonus" data-trip="C">
+  <span class="box-label">Bonus question</span>
+  <p>Here two tokens moved through one machine. What if two different machines read the same word, side by side? Can a single machine do the work of both?</p>
+  <p class="bonus-go"><a href="#s4-2">Take the side trip →</a> <span class="bonus-where">Side trip C.1 · Two machines side by side</span></p>
+</aside>
+
 <h3>Why the precision matters</h3>
 
 <p>The test says <em>every</em> pair. In the machine with two wings some pairs can be merged, and that is not enough.</p>
 
 <p>It also says that each pair has <em>some</em> word, and the word may be different for each pair. What we get is stronger than what we asked for: one single word that merges all pairs at once.</p>
 
-<p>And the argument applied each word to all the tokens. That step is safe only because sets of tokens never grow, which in turn needs exactly one arrow for each state and letter. In a machine where a token can split in two, the argument would fail. The optional <a href="#s4-3">side trip C.2</a> shows one.</p>
+<p>And the argument applied each word to all the tokens. That step is safe only because sets of tokens never grow, which in turn needs exactly one arrow for each state and letter. In a machine where a token can split in two, the argument would fail. One is shown in <a href="#s4-3">side trip C.2</a>.</p>
 <div class="exercises">
   <h3>Exercises</h3>
   <ol>
@@ -389,7 +401,7 @@
     </li>
   
     <li>
-      <p>A machine has two states, E and O, and two letters. The letter <span class="w">0</span> keeps both states where they are, and the letter <span class="w">1</span> swaps them. (It is the even-or-odd checker of the optional <a href="#s3-1">side trip A.1</a>.) Two states make a single pair. Can it be merged? What does the pair test say?</p>
+      <p>A machine has two states, E and O, and two letters. The letter <span class="w">0</span> keeps both states where they are, and the letter <span class="w">1</span> swaps them. (It is the even-or-odd checker of <a href="#s3-1">side trip A.1</a>.) Two states make a single pair. Can it be merged? What does the pair test say?</p>
       <details class="answer"><summary>Answer</summary>
         <p>No. Both letters only rearrange the states, so two tokens on different states stay on different states. One pair cannot be merged, so by the pair test there is no reset word. This agrees with <a href="#s5-1">Section 2.1</a>.</p>
       </details>
@@ -413,7 +425,7 @@
 
 <!-- maths panel: start -->
 <details class="maths" data-panel="s5-3">
-  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <summary><span class="box-label">Show Me The Math</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
   <div class="maths-body">
     <table class="gloss">
       <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
@@ -488,7 +500,13 @@
 
 <h3>Easy and hard</h3>
 
-<p>Whether a machine can be reset is easy to test, even for a large machine: a computer only has to go through the pairs. The optional <a href="#s5-5">side trip D</a> plays this test as a colouring game. How long the shortest reset word of one given machine is, is hard to compute. And how long it can be in the worst case, over all machines with a given number of states, is the Černý conjecture.</p>
+<p>Whether a machine can be reset is easy to test, even for a large machine: a computer only has to go through the pairs. In <a href="#s5-5">side trip D</a> this test is a colouring game. How long the shortest reset word of one given machine is, is hard to compute. And how long it can be in the worst case, over all machines with a given number of states, is the Černý conjecture.</p>
+
+<aside class="bonus" data-trip="D">
+  <span class="box-label">Bonus question</span>
+  <p>Two buildings with six rooms differ in one chute. Only one of them can be reset. Can you tell which one without looking for a reset word?</p>
+  <p class="bonus-go"><a href="#s5-5">Take the side trip →</a> <span class="bonus-where">Side trip D · The colouring game</span></p>
+</aside>
 <div class="exercises">
   <h3>Exercises</h3>
   <ol>
@@ -517,7 +535,7 @@
 
 <!-- maths panel: start -->
 <details class="maths" data-panel="s5-4">
-  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <summary><span class="box-label">Show Me The Math</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
   <div class="maths-body">
     <table class="gloss">
       <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
@@ -619,7 +637,7 @@
 
 <!-- maths panel: start -->
 <details class="maths" data-panel="s5-6">
-  <summary><span class="box-label">For the mathematically curious</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
+  <summary><span class="box-label">Show Me The Math</span><span class="maths-sub">Proper names, notation and references for this section</span></summary>
   <div class="maths-body">
     <table class="gloss">
       <thead><tr><th>In the book</th><th>In the literature</th></tr></thead>
