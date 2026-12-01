@@ -272,9 +272,6 @@
         'By the end you will understand a famous unsolved problem, the Černý conjecture.</p>' +
         '<p>' + start + ' <a class="start alt" href="#puzzles">Puzzle room: ' + roomStars() + '</a></p>' +
       '</div>' +
-      '<figure class="fig"><div data-puzzle="elevator-5"></div>' +
-      '<figcaption><b>A first taste.</b> The lift is on one of five floors and you cannot see which. The picture shows every floor where it might be. ' +
-      'Press buttons until only one is left. To stand inside the lift yourself, switch to <em>One hidden lift</em>.</figcaption></figure>' +
       '<h2 class="contents-h">Contents</h2>' +
       '<ol class="contents">' + items + '</ol>' +
       '<p style="margin-top:2rem;color:var(--muted);font-size:0.975rem">The book ends with the question itself: what the Černý conjecture says, and what is known about it. ' +
