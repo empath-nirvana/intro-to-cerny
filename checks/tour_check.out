@@ -1,0 +1,91 @@
+== Opening exhibit: belt-kick (puzzles-data.js), Kick = k, Turn = t
+belt-kick: states 4, buttons 2, shortest reset length 9, 1 shortest word(s): ['ktttktttk']; end state(s) ['forwards']; conjectured number 9
+
+== Stop 1: Volkov obstacle belt, low = l (turns only bump-down), HIGH = h (always turns)
+obstacle belt: states 4, buttons 2, shortest reset length 9, 1 shortest word(s): ['lhhhlhhhl']; end state(s) ['0']; conjectured number 9
+
+== Stop 2: the haunted house. state = (Singing, Laughter), 1 = sounding
+  map n [1, 1, 2, 2] 
+  map o [3, 1, 0, 2] (permutation)
+  map i [0, 0, 3, 3] 
+  map b [2, 0, 1, 3] (permutation)
+haunted house: states 4, buttons 4, shortest reset length 3, 8 shortest word(s): ['ibi', 'ibn', 'ioi', 'ion', 'nbi', 'nbn', 'noi', 'non']; end state(s) ['quiet', 'Laughter only', 'Singing only', 'both']; conjectured number 9
+    ibi -> [['quiet', 'Laughter only', 'Singing only', 'both'], ['quiet', 'both'], ['Singing only', 'both'], ['both']]
+    ibn -> [['quiet', 'Laughter only', 'Singing only', 'both'], ['quiet', 'both'], ['Singing only', 'both'], ['Singing only']]
+    ioi -> [['quiet', 'Laughter only', 'Singing only', 'both'], ['quiet', 'both'], ['Singing only', 'both'], ['both']]
+    ion -> [['quiet', 'Laughter only', 'Singing only', 'both'], ['quiet', 'both'], ['Singing only', 'both'], ['Singing only']]
+    nbi -> [['quiet', 'Laughter only', 'Singing only', 'both'], ['Laughter only', 'Singing only'], ['quiet', 'Laughter only'], ['quiet']]
+    nbn -> [['quiet', 'Laughter only', 'Singing only', 'both'], ['Laughter only', 'Singing only'], ['quiet', 'Laughter only'], ['Laughter only']]
+    noi -> [['quiet', 'Laughter only', 'Singing only', 'both'], ['Laughter only', 'Singing only'], ['quiet', 'Laughter only'], ['quiet']]
+    non -> [['quiet', 'Laughter only', 'Singing only', 'both'], ['Laughter only', 'Singing only'], ['quiet', 'Laughter only'], ['Laughter only']]
+  incense keeps quiet quiet: True
+  words of length 3 that end in quiet: ['nbi', 'noi']
+  nothing, incense, organ (n i o) -> ['Singing only', 'both']
+  no reset word of length <= 2: True
+
+== Stop 3: machines that wake up anywhere
+TV of P.1 (Next, Home): states 5, buttons 2, shortest reset length 1, 1 shortest word(s): ['h']; end state(s) ['0']; conjectured number 16
+turnstile (coin, push); states locked, unlocked: states 2, buttons 2, shortest reset length 1, 2 shortest word(s): ['c', 'p']; end state(s) ['locked', 'unlocked']; conjectured number 1
+disk head, 5 tracks (out, in): states 5, buttons 2, shortest reset length 4, 2 shortest word(s): ['iiii', 'oooo']; end state(s) ['0', '4']; conjectured number 16
+disk head, 80 tracks (out, in): states 80, buttons 2, shortest reset length 79, 2 shortest word(s): ['iiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiiii', 'ooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooooo']; end state(s) ['0', '79']; conjectured number 6241
+memory of the last three signals: states 8, buttons 2, shortest reset length 3, 8 shortest word(s): ['000', '001', '010', '011', '100', '101', '110', '111']; end state(s) ['0', '1', '2', '3', '4', '5', '6', '7']; conjectured number 49
+  every word of length 3 resets: True
+
+== Stop 4: a code whose letters have different lengths
+  code ['00', '01', '10', '110', '111'] decoder places ['start', 'after 0', 'after 1', 'after 11'] maps [[1, 0, 0, 0], [2, 0, 3, 0]]
+  decoder: states 4, buttons 2, shortest reset length 4, 1 shortest word(s): ['0110']; end state(s) ['start']; conjectured number 9
+    trail of 0110 [['start', '0', '1', '11'], ['start', '0'], ['start', '1'], ['1', '11'], ['start']]
+  code ['0', '10', '11'] decoder places ['start', 'after 1'] maps [[0, 0], [1, 0]]
+  decoder: states 2, buttons 2, shortest reset length 1, 1 shortest word(s): ['0']; end state(s) ['start']; conjectured number 1
+    trail of 0 [['start', '1'], ['start']]
+  code ['00', '01', '10', '11'] decoder places ['start', 'after 0', 'after 1'] maps [[1, 0, 0], [2, 0, 0]]
+  decoder: states 3, buttons 2, shortest reset length None, 0 shortest word(s): []; end state(s) []; conjectured number 4
+  message DECADEBEAD bits 11011110001101110111100110
+   drop beep 0 -> ('CECADEBEAD', '')
+   drop beep 1 -> ('CECADEBEAD', '')
+   drop beep 2 -> ('EEABCEBEAD', '')
+   drop beep 3 -> ('DEABCEBEAD', '')
+   drop beep 4 -> ('DEABCEBEAD', '')
+   drop beep 5 -> ('DEABCEBEAD', '')
+
+== Stop 5: directions that work from anywhere
+town of four crossings (red r, blue b): states 4, buttons 2, shortest reset length 7, 1 shortest word(s): ['rbbrbbr']; end state(s) ['D']; conjectured number 9
+   trail [['A', 'B', 'C', 'D'], ['B', 'C', 'D'], ['A', 'C', 'D'], ['A', 'B', 'D'], ['C', 'D'], ['A', 'D'], ['A', 'B'], ['D']]
+   no road leads back to its own crossing: True
+   ring of 3, painting (0, 0, 0) red [1, 2, 0] blue [2, 0, 1] -> None [] []
+   ring of 3, painting (0, 0, 1) red [1, 2, 1] blue [2, 0, 0] -> 2 ['br', 'rb'] [0, 1]
+   ring of 3, painting (0, 1, 0) red [1, 0, 0] blue [2, 2, 1] -> 2 ['br', 'rb'] [0, 2]
+   ring of 3, painting (0, 1, 1) red [1, 0, 1] blue [2, 2, 0] -> 2 ['br', 'rb'] [1, 2]
+   ring of 3, painting (1, 0, 0) red [2, 2, 0] blue [1, 0, 1] -> 2 ['br', 'rb'] [1, 2]
+   ring of 3, painting (1, 0, 1) red [2, 2, 1] blue [1, 0, 0] -> 2 ['br', 'rb'] [0, 2]
+   ring of 3, painting (1, 1, 0) red [2, 0, 0] blue [1, 2, 1] -> 2 ['br', 'rb'] [0, 1]
+   ring of 3, painting (1, 1, 1) red [2, 0, 1] blue [1, 2, 0] -> None [] []
+   ring of 3: paintings that work 6 of 8
+   two crossings: None
+
+== Stop 6: the shelf that forgets (move-to-front)
+  3 books: 6 orders, shortest reset length 2, 6 shortest words, e.g. ['ab', 'ac', 'ba']
+   using AB -> {'BAC'}
+  4 books: 24 orders, shortest reset length 3, 24 shortest words, e.g. ['abc', 'abd', 'acb']
+   using ABC -> {'CBAD'}
+  5 books: 120 orders, shortest reset length 4, 120 shortest words, e.g. ['abcd', 'abce', 'abdc']
+   using ABCD -> {'DCBAE'}
+  random two-button machines, 5 states: 257/300 can be reset; mean shortest 3.7, median 3, longest seen 13; conjectured number 16
+  random two-button machines, 10 states: 1876/2000 can be reset; mean shortest 6.7, median 6, longest seen 19; conjectured number 81
+  random two-button machines, 20 states: 295/300 can be reset; mean shortest 10.2, median 10, longest seen 20; conjectured number 361
+
+== Stop 7: shuffles never reset
+  two swaps of three cups: None
+
+== Optional box: walkers on five stones (left l, right r, walls at both ends)
+walkers: states 5, buttons 2, shortest reset length 4, 2 shortest word(s): ['llll', 'rrrr']; end state(s) ['0', '4']; conjectured number 16
+  forward, where the walkers meet (stones 1..5): [9994, 0, 0, 0, 10006]
+  from the past, where everyone is now: [4003, 4072, 4025, 3979, 3921]
+
+== Measures of the proposed new puzzles (as in PUZZLES.md: n, k, par, sets, opt, setup, greedy)
+ghost-house {'n': 4, 'k': 4, 'par': 3, 'sets': 11, 'opt': 8, 'setup': 1, 'greedy': False}
+beeps (short, long) {'n': 4, 'k': 2, 'par': 4, 'sets': 10, 'opt': 1, 'setup': 2, 'greedy': False}
+town-4 (blue, red) {'n': 4, 'k': 2, 'par': 7, 'sets': 15, 'opt': 1, 'setup': 4, 'greedy': False}
+belt-kick {'n': 4, 'k': 2, 'par': 9, 'sets': 15, 'opt': 1, 'setup': 6, 'greedy': False}
+shelf of three books, orders ['ABC', 'ACB', 'BAC', 'BCA', 'CAB', 'CBA'] maps use A, B, C: [[0, 1, 0, 0, 1, 1], [2, 2, 2, 3, 3, 3], [4, 4, 5, 5, 4, 5]]
+shelf-3 {'n': 6, 'k': 3, 'par': 2, 'sets': 10, 'opt': 6, 'setup': 0, 'greedy': True}

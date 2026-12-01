@@ -1,6 +1,6 @@
 # Puzzles: a catalogue
 
-Status: built and reordered, 2026-11-30. 32 puzzles, 13 settings, 7 of them impossible.
+Status: built and reordered, 2026-11-30; tour puzzles added 2026-12-01. 35 puzzles, 16 settings, 7 of them impossible.
 
 Restructure of 2026-11-30 (evening): the chapters were renumbered (see `REDUNDANCY.md`, section 6). The puzzle order and numbers did not change: they already follow the new reading order. Section ids (`#sp-1`, `#s2-4`, `#s5-1`, …) are stable; the section numbers below are the new ones. Puzzle 5 is now embedded in P.2, puzzle 11 a second time in 2.1, and puzzle 30 is in the room only, named in 3.2 as the round building in another costume.
 
@@ -59,10 +59,13 @@ Findings that changed the order: only four puzzles are greedy (1 to 4). The dark
 | 26 | 26 | Simon says: one more call (`mats-4c`) | 4 | 3 | 7 | 15 | 4 | 4 | no | `#s5-6` | Solvable, par 7, 4 setup, 3 letters; must follow puzzle 25. |
 | 27 | 24 | The lock with six numbers (`lock-6`) | 6 | 2 | none | 3 | - | - | - | `#s5-6` | Impossible, and the smallest reachable set still has 3 states; needs puzzle 18. Hardest of the section, so last. |
 | 28 | 28 | The round building, three rooms (`round-3`) | 3 | 2 | 4 | 7 | 1 | 2 | no | `#s6-1` | C₃: par 4 = (n − 1)². |
-| 29 | 29 | The round building, four rooms (`round-4`) | 4 | 2 | 9 | 15 | 1 | 6 | no | `#s6-2` | C₄: par 9. |
-| 30 | 30 | A badly designed belt (`belt-kick`) | 4 | 2 | 9 | 15 | 1 | 6 | no | `#puzzles` | C₄ again as a belt, "the round building in another costume"; needs puzzle 29. Room only; named in 3.2. |
-| 31 | 31 | The round building, five rooms (`round-5`) | 5 | 2 | 16 | 31 | 1 | 12 | no | `#s6-2` | C₅: par 16. |
-| 32 | 32 | The round building, six rooms (`round-6`) | 6 | 2 | 25 | 63 | 1 | 20 | no | `#s6-2` | C₆: par 25, the longest. |
+| 29 | 29 | The round building, four rooms (`round-4`) | 4 | 2 | 9 | 15 | 1 | 6 | no | `#puzzles` | C₄: par 9. Room only since 2026-12-01 (2.2 proves 9; the belt of 3.3 is the same machine). |
+| 30 | 31 | The round building, five rooms (`round-5`) | 5 | 2 | 16 | 31 | 1 | 12 | no | `#s6-2` | C₅: par 16. |
+| 31 | 32 | The round building, six rooms (`round-6`) | 6 | 2 | 25 | 63 | 1 | 20 | no | `#s6-2` | C₆: par 25, the longest. |
+| 32 | 30 | A badly designed belt (`belt-kick`) | 4 | 2 | 9 | 15 | 1 | 6 | no | `#s6-5` | Opens the tour: the round building as a parts orienter. |
+| 33 | new | The haunted house (`ghost-house`) | 4 | 4 | 3 | 11 | 8 | 1 | no | `#s6-5` | The oldest machine of this kind that experts have traced. Two of the eight shortest answers end in silence. |
+| 34 | new | Lost in the beeps (`beeps-4`) | 4 | 2 | 4 | 10 | 1 | 2 | no | `#s6-5` | Decoder of a code of beeps; the only shortest answer is short, long, long, short. |
+| 35 | new | Directions from anywhere (`town-4`) | 4 | 2 | 7 | 15 | 1 | 4 | no | `#s6-5` | A road colouring: seven colours, unique, ends at D. |
 
 ## What the engine gives every puzzle
 
@@ -110,17 +113,18 @@ the move back; stars count the letters played), and with either after Chapter 1,
 | 2.2 The map of sets (`#s5-2`) | 8 again, Sets view | the map of sets |
 | 2.3 Pairs are enough (`#s5-3`) | 20 again, Pairs view | the pair test |
 | 2.5 Can it be done? (`#s5-6`) | 21 to 27 | sinks, separate parts, symmetry, stuck pairs; one added letter can make a puzzle solvable |
-| 3.1, 3.2 (`#s6-1`, `#s6-2`) | 28, 29, 31, 32 (30 in the room, named in 3.2) | the round building: 4, 9, 16, 25 = (n − 1)² |
-| Puzzle room (`#puzzles`) | all 32, in this order | stars |
+| 3.1, 3.2 (`#s6-1`, `#s6-2`) | 28, 30, 31 (29 in the room only) | the round building: 4, 16, 25 = (n − 1)² |
+| 3.3 (`#s6-5`) | 32, 33, 34, 35 | where reset words turn up |
+| Puzzle room (`#puzzles`) | all 35, in this order | stars |
 
-Embedded copies: 36 in the book (32 first meetings less puzzle 30, plus 5 repeats: 6 in P.5, 11 in 2.1, 8 in 2.2, 20 in 2.3, and 2 on the contents page).
+Embedded copies: 39 in the book (35 first meetings less puzzle 29, plus 5 repeats: 6 in P.5, 11 in 2.1, 8 in 2.2, 20 in 2.3, and 2 on the contents page).
 
 The reader meets 14 puzzles (1 to 14) before the dots-and-arrows picture.
 Every puzzle opens in the view *All possibilities*; the hidden-thing view is the other side of the switch.
 
 Greedy play solves 1 to 4 only. Every other solvable puzzle needs at least one setup move.
 Impossible: 19, 20, 21, 22, 23, 25, 27.
-Par equals (n − 1)² in 24 (three letters, n = 3) and in 28 to 32 (the Černý automata C₃ to C₆, and C₄ as a belt).
+Par equals (n − 1)² in 24 (three letters, n = 3) and in 28 to 32 (the Černý automata C₃ to C₆, and C₄ as a belt). Section 3.5 has no puzzle: its workshop is the challenge.
 
 ## The puzzles
 
@@ -679,28 +683,10 @@ Par equals (n − 1)² in 24 (three letters, n = 3) and in 28 to 32 (the Černý
   | 3 | 0 | 0 |
 
 - **Shortest reset (BFS).** `baaabaaab`, 9 letters (3 merging, 6 setup).
-- **Par.** 9. **Difficulty.** 4 of 5. **Met in.** `#s6-2`.
+- **Par.** 9. **Difficulty.** 4 of 5. **Met in.** `#puzzles`.
 - **Idea.** The Černý automaton C₄, with reset threshold 9 = (4 − 1)².
 
-### 30. A badly designed belt  (`belt-kick`)
-
-- **Setting.** Conveyor. The round building in another costume: the block on the belt, with a worse tool than the gate. The flipper only reaches a peg that points up.
-- **Rules, in a child's words.** *Kick*: a flipper kicks a peg that points up round to the front. Any other peg passes untouched. *Turn*: a turntable gives the block a quarter turn clockwise.
-- **Goal.** Be sure which way the peg points.
-- **Hidden automaton.** States: forwards, down, backwards, up (4). Letters: k = Kick, t = Turn.
-
-  | state | k | t |
-  |---|---|---|
-  | forwards | forwards | down |
-  | down | down | backwards |
-  | backwards | backwards | up |
-  | up | forwards | forwards |
-
-- **Shortest reset (BFS).** `ktttktttk`, 9 letters (3 merging, 6 setup).
-- **Par.** 9. **Difficulty.** 4 of 5. **Met in.** `#puzzles`.
-- **Idea.** The same automaton C₄ in another setting: only the table matters.
-
-### 31. The round building, five rooms  (`round-5`)
+### 30. The round building, five rooms  (`round-5`)
 
 - **Setting.** Round building. Five rooms in a ring. The chute leads from room 4 into room 0.
 - **Rules, in a child's words.** *Walk*: the robot walks into the next room, clockwise. *Chute*: a robot in room 4 slides down the chute into room 0. A robot in any other room stays.
@@ -719,7 +705,7 @@ Par equals (n − 1)² in 24 (three letters, n = 3) and in 28 to 32 (the Černý
 - **Par.** 16. **Difficulty.** 5 of 5. **Met in.** `#s6-2`.
 - **Idea.** The Černý automaton C₅, with reset threshold 16 = (5 − 1)².
 
-### 32. The round building, six rooms  (`round-6`)
+### 31. The round building, six rooms  (`round-6`)
 
 - **Setting.** Round building. Six rooms in a ring, and the chute from room 5 into room 0. This is the longest puzzle in the book.
 - **Rules, in a child's words.** *Walk*: the robot walks into the next room, clockwise. *Chute*: a robot in room 5 slides down the chute into room 0. A robot in any other room stays.
@@ -739,3 +725,74 @@ Par equals (n − 1)² in 24 (three letters, n = 3) and in 28 to 32 (the Černý
 - **Par.** 25. **Difficulty.** 5 of 5. **Met in.** `#s6-2`.
 - **Idea.** The Černý automaton C₆, with reset threshold 25 = (6 − 1)².
 
+### 32. A badly designed belt  (`belt-kick`)
+
+- **Setting.** Conveyor. The block on the belt again, with a worse tool than the gate. The flipper only reaches a peg that points up.
+- **Rules, in a child's words.** *Kick*: a flipper kicks a peg that points up round to the front. Any other peg passes untouched. *Turn*: a turntable gives the block a quarter turn clockwise.
+- **Goal.** Be sure which way the peg points.
+- **Hidden automaton.** States: forwards, down, backwards, up (4). Letters: k = Kick, t = Turn.
+
+  | state | k | t |
+  |---|---|---|
+  | forwards | forwards | down |
+  | down | down | backwards |
+  | backwards | backwards | up |
+  | up | forwards | forwards |
+
+- **Shortest reset (BFS).** `ktttktttk`, 9 letters (3 merging, 6 setup).
+- **Par.** 9. **Difficulty.** 4 of 5. **Met in.** `#s6-5`.
+- **Idea.** The same automaton C₄ in another setting: only the table matters.
+
+### 33. The haunted house  (`ghost-house`)
+
+- **Setting.** Haunted house. Two ghostly noises haunt an old house, a Singing and a Laughter. Each minute each one is either sounding or silent. The owner is away. You write a letter of instructions for the housekeeper, who cannot hear ghosts at all, so the letter must work whatever the ghosts are doing when it arrives. In the little pictures the left lamp is the Singing and the right lamp is the Laughter. Each minute the letter says what to do.
+- **Rules, in a child's words.** *Nothing*: the Singing goes on as it was. The Laughter does the opposite of what the Singing was doing at the start of the minute. *Organ*: if the Laughter was silent, the Singing changes; if not, it goes on as it was. There is no incense, so the Laughter does the opposite of what the Singing was doing at the start of the minute. *Incense*: the Singing goes on as it was. The Laughter copies what the Singing was doing at the start of the minute. *Organ and incense*: if the Laughter was silent, the Singing changes; if not, it goes on as it was. The Laughter copies what the Singing was doing at the start of the minute.
+- **Goal.** Write a letter after which you are sure what the ghosts are doing. Then try again, and end with a quiet house.
+- **Hidden automaton.** States: quiet, only the Laughter, only the Singing, both (4). Letters: n = Nothing, o = Organ, i = Incense, b = Organ and incense.
+
+  | state | n | o | i | b |
+  |---|---|---|---|---|
+  | quiet | only the Laughter | both | quiet | only the Singing |
+  | only the Laughter | only the Laughter | only the Laughter | quiet | quiet |
+  | only the Singing | only the Singing | quiet | both | only the Laughter |
+  | both | only the Singing | only the Singing | both | both |
+
+- **Shortest reset (BFS).** `noi`, 3 letters (2 merging, 1 setup).
+- **Par.** 3. **Difficulty.** 3 of 5. **Met in.** `#s6-5`.
+- **Idea.** Ashby (1956), An Introduction to Cybernetics, §4/15 Ex. 1; the earliest synchronizing automaton Volkov could trace [V08]; Ashby starts from both sounding. rt = 3, eight shortest reset words, two of them end in silence (noi, nbi). Organ and Organ-and-incense are permutations.
+
+### 34. Lost in the beeps  (`beeps-4`)
+
+- **Setting.** Beep code. A radio sends letters as beeps, with no gaps: A is short short, B short long, C long short, D long long short, E long long long. A listener has lost count and does not know how far into the current letter they are. You are the sender. In the picture, start is the start of a letter, S is after a short beep, L after one long beep, LL after two long beeps.
+- **Rules, in a child's words.** *Short beep*: at the start of a letter, the listener has now heard one short beep. After one beep, a short beep ends a letter (A or C). After two long beeps, it ends a D. *Long beep*: at the start of a letter, the listener has now heard one long beep. After a short beep, a long beep ends a B. After one long beep, the listener has heard two. After two long beeps, it ends an E.
+- **Goal.** Send beeps until you are sure where the listener is.
+- **Hidden automaton.** States: start, S, L, LL (4). Letters: s = Short beep, l = Long beep.
+
+  | state | s | l |
+  |---|---|---|
+  | start | S | L |
+  | S | start | start |
+  | L | start | LL |
+  | LL | start | start |
+
+- **Shortest reset (BFS).** `slls`, 4 letters (2 merging, 2 setup).
+- **Par.** 4. **Difficulty.** 3 of 5. **Met in.** `#s6-5`.
+- **Idea.** Decoder of the maximal prefix code {00, 01, 10, 110, 111} (Biskup's thesis, code C1); 0110 is its unique shortest synchronizing string. rt = 4.
+
+### 35. Directions from anywhere  (`town-4`)
+
+- **Setting.** Coloured town. A friend is lost in a town with four crossroads. From each crossroads two one-way roads lead out, one blue and one red. The phone line is bad: you can only send a list of colours.
+- **Rules, in a child's words.** *Blue*: your friend takes the blue road. The blue roads go round a loop: A to B, B to C, C to D, D to A. *Red*: your friend takes the red road: A to D, B to D, C to B, D to C.
+- **Goal.** Be sure where your friend is.
+- **Hidden automaton.** States: A, B, C, D (4). Letters: b = Blue, r = Red.
+
+  | state | b | r |
+  |---|---|---|
+  | A | B | D |
+  | B | C | D |
+  | C | D | B |
+  | D | A | C |
+
+- **Shortest reset (BFS).** `rbbrbbr`, 7 letters (3 merging, 4 setup).
+- **Par.** 7. **Difficulty.** 4 of 5. **Met in.** `#s6-5`.
+- **Idea.** Road colouring: a synchronizing colouring of a 4-vertex aperiodic digraph of out-degree 2. rt = 7, unique shortest reset word, ends at D.

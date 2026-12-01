@@ -7,7 +7,7 @@
  *       --remote-debugging-port=9341 --user-data-dir=<empty dir> about:blank
  * Then:  node explainer/checks/workshop_browser_check.js
  *
- * At 360, 400 and 1000 px, in light and in dark mode: the three workshops mount; nothing overflows
+ * At 360, 400 and 1000 px, in light and in dark mode: the four workshops mount; nothing overflows
  * sideways in any state; a design is built by real taps on the rooms and scores 9; the round
  * building unlocks; the solver's answer is played in the puzzle engine (All possibilities, with the
  * switch Picture / Dots and arrows / Sets); a design that cannot be solved shows a pair of rooms;
@@ -35,7 +35,7 @@ async function open(width, theme, keep) {
   await send('Page.navigate', { url: BASE });
   for (let i = 0; i < 100; i++) {
     await sleep(100);
-    if (await ev(`document.readyState === 'complete' && !!window.Workshop && document.querySelectorAll('.workshop[data-mounted]').length === 3`)) break;
+    if (await ev(`document.readyState === 'complete' && !!window.Workshop && document.querySelectorAll('.workshop[data-mounted]').length === 4`)) break;
     if (i === 99) throw new Error('the test page did not load');
   }
   if (!keep) {
@@ -106,7 +106,7 @@ async function runAt(width, theme) {
   await tap('#full', 3); await tap('#full', 0);
   ok(await ev(`document.querySelector('#full').workshop.code()`) === '4-1230-0120', 'design after the taps: ' + await ev(`document.querySelector('#full').workshop.code()`));
   const v = await ev(`__t.text('#full .ws-verdict')`);
-  ok(/The solver needs 9 moves\./.test(v) && /9 for four rooms\. You matched the best design anyone has ever found\./.test(v), 'verdict: ' + v);
+  ok(/The solver needs 9 moves\./.test(v) && /9 for four rooms\. No design with this many rooms and buttons does better: computers have checked them all\./.test(v), 'verdict: ' + v);
   ok(await ev(`document.querySelectorAll('#full .ws-word .ws-chip').length`) === 9, 'the word in button names');
   ok(await ev(`__t.shown(__t.btn('#full', 'The round building'))`), 'the round building unlocks after the first working design');
   ok(/4\s*9 ★\s*9/.test(await ev(`__t.text('#full .ws-board tr.here')`)), 'record board: ' + await ev(`__t.text('#full .ws-board tr.here')`));
@@ -168,9 +168,46 @@ async function runAt(width, theme) {
   ok(await ev(`!document.querySelector('#small .ws-n') && !document.querySelector('#small .ws-board') && !document.querySelector('#small .ws-share')`), 'small workshop: no size chooser, board or share code');
   await ev(`(function () { var s = document.querySelectorAll('#small .ws-table select'); [[0, 1], [2, 2], [4, 0], [5, 0]].forEach(function (c) { s[c[0]].value = c[1]; s[c[0]].dispatchEvent(new Event('change')); }); })()`);
   const sm = await ev(`__t.text('#small .ws-verdict')`);
-  ok(await ev(`document.querySelector('#small').workshop.code()`) === '3-120-010' && /needs 4 moves/.test(sm) && /You matched/.test(sm), 'small workshop after table edits: ' + sm);
+  ok(await ev(`document.querySelector('#small').workshop.code()`) === '3-120-010' && /needs 4 moves/.test(sm) && /computers have checked them all/.test(sm), 'small workshop after table edits: ' + sm);
   ok(/needs 16 moves/.test(await ev(`__t.text('#coded .ws-verdict')`)) && await ev(`__t.shown(__t.btn('#coded', 'The round building'))`), 'workshop opened on a code');
   await noOverflow('small workshop solved');
+
+  /* the challenge: get down to two rooms */
+  const kv = () => ev(`__t.text('#kari .ws-verdict')`);
+  ok(/needs 12 moves to get down to two rooms/.test(await kv()) && /The famous guess allows 16 for losing four rooms/.test(await kv()), 'challenge at the start: ' + await kv());
+  ok(await ev(`document.querySelector('#kari').workshop.target()`) === 2 && await ev(`document.querySelectorAll('#kari .ws-hints li').length`) === 0, 'challenge: goal 2, no hint shown');
+  await ev(`__t.click('#kari', 'Hint')`);
+  ok(await ev(`document.querySelectorAll('#kari .ws-hints li').length`) === 1 && /only shuffle/.test(await ev(`__t.text('#kari .ws-hints')`)), 'first hint');
+  await ev(`(function () { var b = document.querySelector('#kari .ws-help button'); b.click(); b.click(); b.click(); b.click(); })()`);
+  ok(await ev(`document.querySelectorAll('#kari .ws-hints li').length`) === 4 && await ev(`document.querySelector('#kari .ws-help button').disabled`), 'four hints, one at a time, then no more');
+  await noOverflow('challenge with hints');
+  await ev(`__t.click('#kari', 'Show me')`);
+  ok(/needs 17 moves to get down to two rooms/.test(await kv()) && /This is Kari’s puzzle\./.test(await kv()) && await ev(`document.querySelector('#kari .ws-verdict').classList.contains('is-kari')`), 'Show me: ' + await kv());
+  ok(await ev(`document.querySelector('#kari').workshop.standing()`) === 'kari' && !await ev(`!!document.querySelector('#kari .ws-report')`), 'Show me: Kari, no report link');
+  await noOverflow('challenge, Kari shown');
+  /* the reader builds it: a copy with the rooms renamed, set arrow by arrow */
+  await ev(`(function () { var w = document.querySelector('#kari').workshop; __t.click('#kari', 'Start from scratch');
+    var p = [3, 5, 0, 4, 1, 2], a = [], b = []; [1, 2, 0, 5, 3, 4].forEach(function (to, i) { a[p[i]] = p[to]; }); [0, 1, 3, 2, 2, 5].forEach(function (to, i) { b[p[i]] = p[to]; }); a.forEach(function (to, i) { w.set(0, i, to); }); b.forEach(function (to, i) { w.set(1, i, to); }); })()`);
+  ok(/needs 17 moves/.test(await kv()) && /You found Kari’s puzzle \(in disguise\)!/.test(await kv()), 'a renamed copy built by hand: ' + await kv());
+  await ev(`(function () { var w = document.querySelector('#kari').workshop; [1, 2, 0, 5, 3, 4].forEach(function (to, i) { w.set(0, i, to); }); [0, 1, 3, 2, 2, 5].forEach(function (to, i) { w.set(1, i, to); }); })()`);
+  ok(/You found Kari’s puzzle!/.test(await kv()), 'the same design built by hand: ' + await kv());
+  /* the goal can be changed: one room is the full reset, with the record line */
+  await ev(`document.querySelector('#kari [aria-label="Get down to one room fewer"]').click()`);
+  ok(/needs 25 moves\./.test(await kv()) && /25 for six rooms/.test(await kv()) && await ev(`document.querySelector('#kari').workshop.target()`) === 1, 'goal one room: ' + await kv());
+  await ev(`(function () { var m = document.querySelector('#kari [aria-label="Get down to one more room"]'); m.click(); m.click(); })()`);
+  ok(/needs 9 moves to get down to three rooms/.test(await kv()) && /exactly what the famous guess allows/.test(await kv()), 'goal three rooms: ' + await kv());
+  await ev(`document.querySelector('#kari [aria-label="Get down to one room fewer"]').click()`);
+  /* more rooms: the two new rooms stay put, so it is still Kari, in disguise, for losing four */
+  await ev(`(function () { var w = document.querySelector('#kari'); w.querySelector('[aria-label="One more room"]').click(); w.querySelector('[aria-label="One more room"]').click(); var m = w.querySelector('[aria-label="Get down to one more room"]'); m.click(); m.click(); })()`);
+  ok(/needs 17 moves to get down to four rooms/.test(await kv()) && /Kari’s puzzle \(in disguise\)/.test(await kv()), 'Kari with two more rooms: ' + await kv());
+  await ev(`__t.click('#kari', 'Watch the solver')`);
+  await sleep(1500);
+  ok(await ev(`__t.shown(document.querySelector('#kari .ws-solver'))`), 'challenge: the solver plays');
+  await noOverflow('challenge, solver at work');
+  await ev(`document.querySelector('#kari').workshop.stop()`);
+  await ev(`__t.click('#kari', 'Start from scratch')`);
+  ok(/can never get down to four rooms/.test(await kv()), 'challenge, a design that cannot do it: ' + await kv());
+  await noOverflow('challenge, stuck');
 
   /* the record survives a reload and can be brought back */
   await open(width, theme, true);

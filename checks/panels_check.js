@@ -56,6 +56,20 @@ function rt(maps) {
   }
   return null;
 }
+/* least number of moves after which at most r states are possible ("get down to r rooms") */
+function rankTo(maps, r) {
+  const n = maps[0].length, full = (1 << n) - 1, dist = new Map([[full, 0]]); let layer = [full];
+  const size = m => { let c = 0; while (m) { m &= m - 1; c++; } return c; };
+  while (layer.length) {
+    const next = [];
+    for (const s of layer) {
+      if (size(s) <= r) return dist.get(s);
+      for (const map of maps) { let t = 0; for (let i = 0; i < n; i++) if (s >> i & 1) t |= 1 << map[i]; if (!dist.has(t)) { dist.set(t, dist.get(s) + 1); next.push(t); } }
+    }
+    layer = next;
+  }
+  return null;
+}
 const cerny = n => [Array.from({ length: n }, (_, i) => (i + 1) % n), Array.from({ length: n }, (_, i) => i === n - 1 ? 0 : i)];
 const big = (b, e) => { let x = 1n; for (let i = 0; i < e; i++) x *= BigInt(b); return x.toString(); };
 
@@ -73,6 +87,7 @@ const F = {
   payoff: { f: a => a.n - 1 },
   setup: { tex: '(n-1)(n-2)', f: a => { const v = (a.n - 1) * (a.n - 2); if (v + a.n - 1 !== (a.n - 1) ** 2) fail('setup + payoff'); return v; } },
   rtmaps: { f: a => rt(JSON.parse(a.maps)) },
+  rankmaps: { f: a => rankTo(JSON.parse(a.maps), +a.r) },
   rank: { f: a => new Set(JSON.parse(a.maps)[0]).size },
   defect: { f: a => { const m = JSON.parse(a.maps)[0]; return m.length - new Set(m).size; } },
   puzzle: { f: a => { const p = DATA.filter(x => x.id === a.id)[0]; if (!p) return 'no such puzzle'; const v = rt(p.moves.map(m => m.map)); if (v !== p.par) fail('puzzle ' + a.id + ': par ' + p.par + ', search ' + v); return v; } },

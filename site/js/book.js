@@ -35,8 +35,8 @@
       sections: [S('s5-1', 'Reset words'), S('s5-2', 'The map of sets'), S('s5-3', 'Pairs are enough'), S('s5-4', 'How fast pairs merge'), S('s5-6', 'Can it be done? Seven puzzles')] },
     { id: 'c6', num: 3, file: 'chapters/03-cerny.html',
       title: 'The Černý conjecture',
-      blurb: 'You design the puzzle and a perfect solver solves it. The hardest puzzles anyone can design, the round building that needs 9 moves for 4 rooms and 25 for 6, and a question that has been open for about sixty years.',
-      sections: [S('s6-1', 'The designer and the solver'), S('s6-2', 'The round building in every size'), S('s6-3', 'What is known')] },
+      blurb: 'You design puzzles, and a perfect solver solves them. How hard can you make them? The round building needs 9 moves with 4 rooms and 25 with 6. Then a tour of the places where reset words turn up: factories, a haunted house, beeping radios, a town of coloured roads. Nobody has found a harder design than the round building, and nobody has proved that none exists. At the end, a challenge: beat a famous guess by one move.',
+      sections: [S('s6-1', 'The designer and the solver'), S('s6-2', 'The round building in every size'), S('s6-5', 'Where reset words turn up'), S('s6-3', 'What is known'), S('s6-6', 'A designer’s challenge')] },
     { id: 'cr', num: 'R', label: 'Puzzle room', file: 'chapters/04-puzzle-room.html',
       title: 'All the puzzles',
       blurb: 'Every puzzle of the book in one place, with the stars you have earned.',
@@ -303,7 +303,7 @@
       '</div>' +
       '<h2 class="contents-h">Contents</h2>' +
       '<ol class="contents">' + items + '</ol>' +
-      '<p style="margin-top:2rem;color:var(--muted);font-size:0.975rem">The book ends with the question itself: what the Černý conjecture says, and what is known about it. ' +
+      '<p style="margin-top:2rem;color:var(--muted);font-size:0.975rem">The book ends with the question itself: what the Černý conjecture says, where it turns up, and what is known about it. ' +
       'The side trips after the puzzle room are extra. Each one follows up a question from the main chapters, and a card <em>Bonus question</em> in those chapters leads to it.</p>' +
       '<p style="color:var(--muted);font-size:0.975rem">The book uses plain words and no formulas. Every section has a folded panel, <em>Show Me The Math</em>, ' +
       'which gives the names, the notation and the references that mathematicians use. It stands beside the section on a wide screen and at its end on a small one. ' +

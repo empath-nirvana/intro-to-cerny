@@ -441,7 +441,7 @@
  "after": "Four moves. No puzzle with three places and two moves needs more than four, and this is one of the slowest.",
  "idea": "The Černý automaton C₃, with reset threshold 4 = (3 − 1)²."},
 
-{"id": "round-4", "title": "The round building, four rooms", "setting": "Round building", "level": 4, "stage": "s6-2", "ask": true,
+{"id": "round-4", "title": "The round building, four rooms", "setting": "Round building", "level": 4, "stage": "puzzles", "ask": true,
  "scene": {"type": "ring", "art": "rooms", "chute": true}, "sprite": "robot",
  "thing": "The robot", "unit": "rooms", "sure": "The robot is in room {s}.",
  "story": "Four rooms in a ring. The chute leads from room 3 into room 0.",
@@ -454,20 +454,6 @@
  "hints": ["Every merge happens in room 0, when the chute drops a robot onto one that waits there.", "After each Chute, Walk three times. Count the possibilities before each Chute."],
  "after": "Nine moves: three Chutes, and three Walks between each two of them. Nothing shorter works.",
  "idea": "The Černý automaton C₄, with reset threshold 9 = (4 − 1)²."},
-
-{"id": "belt-kick", "title": "A badly designed belt", "setting": "Conveyor", "level": 4, "stage": "puzzles", "ask": true,
- "scene": {"type": "spin"}, "sprite": "peg",
- "thing": "The peg", "unit": "directions", "sure": "The peg points {s}.",
- "story": "The round building in another costume: the block on the belt, with a worse tool than the gate. The flipper only reaches a peg that points up.",
- "goal": "Be sure which way the peg points.",
- "states": ["forwards", "down", "backwards", "up"],
- "moves": [
-  {"key": "k", "name": "Kick", "rule": "a flipper kicks a peg that points up round to the front. Any other peg passes untouched.", "map": [0, 1, 2, 0]},
-  {"key": "t", "name": "Turn", "rule": "a turntable gives the block a quarter turn clockwise.", "map": [1, 2, 3, 0]}],
- "par": 9, "solution": "ktttktttk",
- "hints": ["Which tool is the chute of the round building, and which is the walk?", "Kick is the chute and Turn is the walk of the round building with four rooms."],
- "after": "It is the round building with four rooms. The gate of the first belt needed three tools and this flipper needs nine.",
- "idea": "The same automaton C₄ in another setting: only the table matters."},
 
 {"id": "round-5", "title": "The round building, five rooms", "setting": "Round building", "level": 5, "stage": "s6-2", "ask": true,
  "scene": {"type": "ring", "art": "rooms", "chute": true}, "sprite": "robot",
@@ -495,7 +481,65 @@
  "par": 25, "solution": "baaaaabaaaaabaaaaabaaaaab",
  "hints": ["4, 9, 16, and then?", "Chute, then five Walks. Repeat until one possibility is left."],
  "after": "Twenty-five moves for six rooms: five Chutes that merge, and twenty Walks that only get ready.",
- "idea": "The Černý automaton C₆, with reset threshold 25 = (6 − 1)²."}
+ "idea": "The Černý automaton C₆, with reset threshold 25 = (6 − 1)²."},
+
+{"id": "belt-kick", "title": "A badly designed belt", "setting": "Conveyor", "level": 4, "stage": "s6-5", "ask": true,
+ "scene": {"type": "spin"}, "sprite": "peg",
+ "thing": "The peg", "unit": "directions", "sure": "The peg points {s}.",
+ "story": "The block on the belt again, with a worse tool than the gate. The flipper only reaches a peg that points up.",
+ "goal": "Be sure which way the peg points.",
+ "states": ["forwards", "down", "backwards", "up"],
+ "moves": [
+  {"key": "k", "name": "Kick", "rule": "a flipper kicks a peg that points up round to the front. Any other peg passes untouched.", "map": [0, 1, 2, 0]},
+  {"key": "t", "name": "Turn", "rule": "a turntable gives the block a quarter turn clockwise.", "map": [1, 2, 3, 0]}],
+ "par": 9, "solution": "ktttktttk",
+ "hints": ["Which tool is the chute of the round building, and which is the walk?", "Kick is the chute and Turn is the walk of the round building with four rooms."],
+ "after": "It is the round building with four rooms. The gate of the first belt needed three tools and this flipper needs nine.",
+ "idea": "The same automaton C₄ in another setting: only the table matters."},
+
+{"id": "ghost-house", "title": "The haunted house", "setting": "Haunted house", "level": 3, "stage": "s6-5", "ask": true,
+ "scene": {"type": "cards", "lamps": 2}, "sprite": "frame",
+ "thing": "The noise pattern", "unit": "ways the noises can be going", "sure": "You know what the ghosts are doing: {s}.",
+ "story": "Two ghostly noises haunt an old house, a Singing and a Laughter. Each minute each one is either sounding or silent. The owner is away. You write a letter of instructions for the housekeeper, who cannot hear ghosts at all, so the letter must work whatever the ghosts are doing when it arrives. In the little pictures the left lamp is the Singing and the right lamp is the Laughter. Each minute the letter says what to do.",
+ "goal": "Write a letter after which you are sure what the ghosts are doing. Then try again, and end with a quiet house.",
+ "states": ["quiet", "only the Laughter", "only the Singing", "both"],
+ "moves": [
+  {"key": "n", "name": "Nothing", "rule": "the Singing goes on as it was. The Laughter does the opposite of what the Singing was doing at the start of the minute.", "map": [1, 1, 2, 2]},
+  {"key": "o", "name": "Organ", "rule": "if the Laughter was silent, the Singing changes; if not, it goes on as it was. There is no incense, so the Laughter does the opposite of what the Singing was doing at the start of the minute.", "map": [3, 1, 0, 2]},
+  {"key": "i", "name": "Incense", "rule": "the Singing goes on as it was. The Laughter copies what the Singing was doing at the start of the minute.", "map": [0, 0, 3, 3]},
+  {"key": "b", "name": "Organ and incense", "rule": "if the Laughter was silent, the Singing changes; if not, it goes on as it was. The Laughter copies what the Singing was doing at the start of the minute.", "map": [2, 0, 1, 3]}],
+ "par": 3, "solution": "noi",
+ "hints": ["After a minute of Nothing, the Laughter is the opposite of the Singing. That leaves two possibilities.", "Two more minutes are enough, and Incense is a good last minute."],
+ "after": "Three minutes are the fewest. Of the eight shortest letters, two end in silence: Nothing, Organ, Incense, and Nothing, Organ and incense, Incense. Incense every minute then keeps the house quiet. A puzzle like this, printed seventy years ago, is the oldest machine of this kind that experts have traced.",
+ "idea": "Ashby (1956), An Introduction to Cybernetics, §4/15 Ex. 1; the earliest synchronizing automaton Volkov could trace [V08]; Ashby starts from both sounding. rt = 3, eight shortest reset words, two of them end in silence (noi, nbi). Organ and Organ-and-incense are permutations."},
+
+{"id": "beeps-4", "title": "Lost in the beeps", "setting": "Beep code", "level": 3, "stage": "s6-5", "ask": true,
+ "scene": {"type": "graph", "pos": [[160, 40], [262, 112], [58, 112], [160, 184]]}, "sprite": "kid",
+ "thing": "The listener", "unit": "places in a letter", "sure": "You know where the listener is: {s}.",
+ "story": "A radio sends letters as beeps, with no gaps: A is short short, B short long, C long short, D long long short, E long long long. A listener has lost count and does not know how far into the current letter they are. You are the sender. In the picture, start is the start of a letter, S is after a short beep, L after one long beep, LL after two long beeps.",
+ "goal": "Send beeps until you are sure where the listener is.",
+ "states": ["start", "S", "L", "LL"],
+ "moves": [
+  {"key": "s", "name": "Short beep", "rule": "at the start of a letter, the listener has now heard one short beep. After one beep, a short beep ends a letter (A or C). After two long beeps, it ends a D.", "map": [1, 0, 0, 0]},
+  {"key": "l", "name": "Long beep", "rule": "at the start of a letter, the listener has now heard one long beep. After a short beep, a long beep ends a B. After one long beep, the listener has heard two. After two long beeps, it ends an E.", "map": [2, 0, 3, 0]}],
+ "par": 4, "solution": "slls",
+ "hints": ["A short beep always ends a letter, unless the listener was at the start of one.", "After the first short beep, two places are possible. Find beeps that bring them together."],
+ "after": "Short, long, long, short. Wherever the listener was lost, they are now at the start of a letter. It is the only pattern of four beeps that does this.",
+ "idea": "Decoder of the maximal prefix code {00, 01, 10, 110, 111} (Biskup's thesis, code C1); 0110 is its unique shortest synchronizing string. rt = 4."},
+
+{"id": "town-4", "title": "Directions from anywhere", "setting": "Coloured town", "level": 4, "stage": "s6-5", "ask": true,
+ "scene": {"type": "graph", "pos": [[70, 40], [250, 40], [250, 176], [70, 176]]}, "sprite": "kid",
+ "thing": "The friend", "unit": "crossroads", "sure": "Your friend is at crossroads {s}.",
+ "story": "A friend is lost in a town with four crossroads. From each crossroads two one-way roads lead out, one blue and one red. The phone line is bad: you can only send a list of colours.",
+ "goal": "Be sure where your friend is.",
+ "states": ["A", "B", "C", "D"],
+ "moves": [
+  {"key": "b", "name": "Blue", "rule": "your friend takes the blue road. The blue roads go round a loop: A to B, B to C, C to D, D to A.", "map": [1, 2, 3, 0]},
+  {"key": "r", "name": "Red", "rule": "your friend takes the red road: A to D, B to D, C to B, D to C.", "map": [3, 3, 1, 2]}],
+ "par": 7, "solution": "rbbrbbr",
+ "hints": ["Two red roads end at D. Start there.", "Red, then two blues, brings the possibilities back where red can join two of them again."],
+ "after": "Red, blue, blue, red, blue, blue, red: seven colours, and your friend is at D wherever they started.",
+ "idea": "Road colouring: a synchronizing colouring of a 4-vertex aperiodic digraph of out-degree 2. rt = 7, unique shortest reset word, ends at D."}
 ]
 /* JSON-END */
   ;

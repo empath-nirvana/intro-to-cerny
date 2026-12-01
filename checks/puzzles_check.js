@@ -170,7 +170,7 @@ claim('a corridor of n rooms needs n-1 (n = 3..7)', [3, 4, 5, 6, 7].every(functi
 var solvable = rows.filter(function (r) { return !r.p.impossible; });
 claim('every solvable puzzle with n states has par <= (n-1)^2', solvable.every(function (r) { return r.L <= (r.n - 1) * (r.n - 1); }));
 claim('the puzzles that reach (n-1)^2 exactly: ' + solvable.filter(function (r) { return r.L === (r.n - 1) * (r.n - 1); }).map(function (r) { return r.p.id; }).join(', '),
-  solvable.filter(function (r) { return r.L === (r.n - 1) * (r.n - 1); }).map(function (r) { return r.p.id; }).join(',') === 'cups-swaps-tip,round-3,round-4,belt-kick,round-5,round-6');
+  solvable.filter(function (r) { return r.L === (r.n - 1) * (r.n - 1); }).map(function (r) { return r.p.id; }).join(',') === 'cups-swaps-tip,round-3,round-4,round-5,round-6,belt-kick');
 
 if (args.indexOf('--md') >= 0) {
   rows.forEach(function (r) {

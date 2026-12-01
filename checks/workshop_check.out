@@ -4,5 +4,10 @@ all 729 designs with 3 rooms and 2 buttons: 549 solvable, largest 4 (24 designs)
 all 65536 designs with 4 rooms and 2 buttons: 51520 solvable, largest 9 (96 designs)
 designs that cannot be solved: 5 detected, each with a pair that never meets
 share codes: 2000 round trips, 21 bad codes refused
-one exact search on the round building (this machine): n=8: 0.01 ms, n=10: 0.04 ms, n=12: 0.32 ms, n=14: 1.41 ms, n=16: 5.78 ms
+one exact search on the round building (this machine): n=8: 0.01 ms, n=10: 0.04 ms, n=12: 0.32 ms, n=14: 1.42 ms, n=16: 14.70 ms
+Kari: 1, 4, 9, 17, 25 moves to get down to 5, 4, 3, 2, 1 rooms; word for two rooms baababaabaababaab
+get down to r rooms: 3000 random designs agree with the reference search, 0 above the line
+all 65536 designs with 4 rooms and 2 buttons: at most 1 move to lose one room, 4 to lose two
+Kari-like: 1440 copies, 3 extensions recognised (10 rooms, 3 buttons: 0.1 ms); 60 neighbours and 5 other designs refused; report link ok
+get down to r rooms, ten rooms, three buttons: 0.02 ms a search
 0 failures

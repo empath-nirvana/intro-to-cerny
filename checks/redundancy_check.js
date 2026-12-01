@@ -1,5 +1,5 @@
 /* Which machines of the book are the same machine under another name?
- * Compares all 32 puzzles and the figure machines listed below, up to renaming states and letters.
+ * Compares all 35 puzzles and the figure machines listed below, up to renaming states and letters.
  * Removed with the restructure (see attic/cut-2026-11-30): belt Figures P.1 to P.3, corridor Figure P.5, the ring with a side
  * room (Figure 5.1, now puzzle 11 itself), the map of pairs (Figure 5.8) and the Kick line (Figure 6.3).
  * Run: node explainer/checks/redundancy_check.js */

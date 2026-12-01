@@ -30,7 +30,7 @@
   </div>
 </details>
 
-<p>So your mind, for the purposes of this game, has two states: E for "even so far" and O for "odd so far". The letters are 0 and 1. This is a machine, and here it is.</p>
+<p>So for this game your mind has two states: E for "even so far" and O for "odd so far". The letters are 0 and 1. This is a machine, and here it is.</p>
 
 <figure class="fig">
   <div data-automaton><script type="application/json">
@@ -119,7 +119,7 @@
 </figure>
 
 
-<p>The machine you were asked to build reads words made of the letters <span class="w">a</span> and <span class="w">b</span>. It should say yes to exactly the words that end in <span class="w">ab</span>. So the answer for <span class="w">bbab</span> is yes and the answer for <span class="w">aba</span> is no.</p>
+<p>The machine you were asked to build should say yes to <span class="w">bbab</span> and no to <span class="w">aba</span>.</p>
 
 <p>Again the first question is what to remember. The machine cannot wait until the end and then look back, because it has no record to look back at. It has to be ready at every moment for the word to stop.</p>
 
@@ -166,7 +166,7 @@
 </table>
 </div>
 
-<p>Look at the column for <span class="w">a</span>. Every entry is 1. Whatever state the machine is in, the letter <span class="w">a</span> sends it to state 1. Keep that in mind. It is a small case of what happened in the prologue: a letter like this is a reset word of one letter, in the sense of Chapter 2.</p>
+<p>Look at the column for <span class="w">a</span>. Every entry is 1: whatever state the machine is in, the letter <span class="w">a</span> sends it to state 1. As in the prologue, a letter like this is a reset word of one letter.</p>
 
 
 <h3>What a finite memory cannot do</h3>
@@ -184,7 +184,7 @@
   </div>
 </details>
 
-<p>A machine has a fixed number of states, so it can keep track of only a fixed amount of information. It cannot count without limit. This is why the question "how much must be remembered?" was the right first question for each machine in this side trip.</p>
+<p>A machine has a fixed number of states, so it can keep track of only a fixed amount of information. It cannot count without limit.</p>
 <div class="exercises">
   <h3>Exercises</h3>
   <ol>
@@ -285,13 +285,13 @@
 </figure>
 
 
-<p>The machines of this book have exactly one arrow for each state and each letter. That was the rule of <a href="#s1-2">Section 1.1</a>. Two looser kinds of machine appear in other books, and you should know them when you meet them. This section looks at missing arrows and the next one at extra arrows.</p>
+<p>The machines of this book have exactly one arrow for each state and each letter. That was the rule of <a href="#s1-2">Section 1.1</a>. Two looser kinds of machine appear in other books. This section looks at missing arrows and the next one at extra arrows.</p>
 
 <h3>A machine with missing arrows</h3>
 
 
 
-<p>Suppose the answer for a word over <span class="w">a</span> and <span class="w">b</span> is yes as long as the word never contains <span class="w">bb</span>. One natural drawing has two states, "the last letter was not b" and "the last letter was b", and simply has no arrow for a second <span class="w">b</span>. If that letter arrives, the machine is stuck and the answer is no.</p>
+<p>Suppose the answer for a word over <span class="w">a</span> and <span class="w">b</span> is yes as long as the word never contains <span class="w">bb</span>. One natural drawing has two states, "the last letter was not b" and "the last letter was b", and has no arrow for a second <span class="w">b</span>. If that letter arrives, the machine is stuck and the answer is no.</p>
 
 <p>A machine with missing arrows can always be filled in. Add one new state, called a <strong class="term">trap</strong>. Send every missing arrow there. Make every letter keep the trap where it is. The trap is not a yes-state, so the machine says yes to the same words as before.</p>
 
@@ -311,7 +311,7 @@
 
 <p>For the question "which words get a yes?", the trap changes nothing. For the question of this book it changes everything.</p>
 
-<p>In the filled-in machine of Figure A.6, the word <span class="w">bb</span> sends every state to T: state 0 goes to 1 and then to T, state 1 goes to T and stays, and T stays. So <span class="w">bb</span> is a reset word, in the sense of the prologue. The trap swallows everything. The same happens in any machine filled in this way, as soon as some word leads to the trap from every state.</p>
+<p>In the filled-in machine of Figure A.6, the word <span class="w">bb</span> sends every state to T: state 0 goes to 1 and then to T, state 1 goes to T and stays, and T stays. So <span class="w">bb</span> is a reset word. The trap swallows everything. The same happens in any machine filled in this way, as soon as some word leads to the trap from every state.</p>
 
 <p>In Figure A.6 this does little harm, because the letter <span class="w">a</span> alone already sends both original states to state 0. But a trap can also create reset words where there were none. Take two states, 0 and 1, a letter <span class="w">a</span> that swaps them, and a letter <span class="w">b</span> that keeps state 0 and has no arrow at state 1. No word ever brings the two states together. Add a trap, and the word <span class="w">bab</span> sends everything into it: state 0 goes to 0, to 1, to T, and state 1 goes to T at once.</p>
 
@@ -406,7 +406,7 @@
 
 <p>For a machine with a choice, the words "says yes" need care. They mean: <em>at least one</em> way of choosing ends in a yes-state. They do not mean that every way does, and they do not mean that a way chosen by luck does. With the word <span class="w">baab</span> you can easily end in state 0, and the answer for the word is yes all the same.</p>
 
-<p>Remember the rule of <a href="#s1-2">Section 1.1</a>: outside this side trip and side trip C, every machine has exactly one arrow for each state and each letter.</p>
+<p>Outside this side trip and side trip C, every machine has exactly one arrow for each state and each letter, the rule of <a href="#s1-2">Section 1.1</a>.</p>
 <div class="exercises">
   <h3>Exercises</h3>
   <ol>

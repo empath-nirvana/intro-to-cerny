@@ -718,7 +718,7 @@
   function mountBounds(host, cfg) {
     head(host, cfg.title);
     var id = 'wu' + (++uid), n = cfg.n || 4;
-    var lab = el('label', 'am-pick', 'Number of states: ');
+    var lab = el('label', 'am-pick', 'Number of ' + (cfg.unit || 'states') + ': ');
     lab.setAttribute('for', id);
     var range = el('input');
     range.type = 'range'; range.min = 2; range.max = cfg.max || 30; range.value = n; range.id = id;
@@ -739,12 +739,14 @@
         ['proved: all sets', '2ⁿ − n − 1', Math.pow(2, n) - n - 1, 'wu-b3']
       ];
       if (cfg.rows === 2) {   /* the gap only: the conjectured number against the best guarantee */
-        rowsB = [['conjectured to be enough', 'states minus one, times itself', rowsB[0][2], 'wu-b0'],
-          ['proved to be enough', 'the price list 1, 3, 6, 10, … added up', rowsB[1][2], 'wu-b1']];
+        var sum = [];
+        for (var j = 1, t = 0; j < n; j++) { t += j; sum.push(t); }
+        rowsB = [['needed by the round building, conjectured to be enough', (cfg.unit || 'states') + ' minus one, times itself', rowsB[0][2], 'wu-b0'],
+          ['proved to be enough: the price-list guarantee', n <= 8 && n > 2 ? sum.join(' + ') + ' = ' + rowsB[1][2] : 'the price list 1, 3, 6, 10, … added up', rowsB[1][2], 'wu-b1']];
         box.innerHTML = rowsB.map(function (r) {
           return '<div class="wu-brow"><span class="wu-bname">' + r[0] + '<span>' + r[1] + '</span></span>' +
             '<span class="wu-bbar"><span class="' + r[3] + '" style="width:' + f(Math.max(1.5, 100 * r[2] / rowsB[1][2])) + '%"></span></span><span class="wu-bval">' + fmt(r[2]) + '</span></div>';
-        }).join('') + '<p class="wu-bnote">The proved number is <b>' + (rowsB[1][2] / rowsB[0][2]).toFixed(2).replace(/\.00$/, '') +
+        }).join('') + '<p class="wu-bnote">The price-list guarantee is <b>' + (rowsB[1][2] / rowsB[0][2]).toFixed(2).replace(/\.00$/, '') +
           '</b> times the conjectured one. The longer bar always fills the row.</p>';
         return;
       }

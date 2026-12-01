@@ -17,7 +17,7 @@
  *          heading and body stay in view while the section scrolls; light and dark; the remembered choice
  *          and the switch in the top bar; the bonus questions (cards that lead to the side trips) stand above
  *          the panel in that column and are never covered; screenshots at 1440 px in checks/sidebar-shots/
- * puzzles  every embedded puzzle and all 32 in the puzzle room, in every input mode the place offers
+ * puzzles  every embedded puzzle and all 35 in the puzzle room, in every input mode the place offers
  *          (buttons before words are introduced: the prologue and Section 1.1; a typed word in
  *          Sections 1.2 to 1.4; both after that), with the
  *          switch Picture / Dots and arrows / Sets used in the middle of the solution
@@ -33,7 +33,7 @@ const run = name => !want.length || want.includes(name);
 
 /* reading order: prologue, Chapter 1 (s1-2, s2-*), Chapter 2 (s5-*), Chapter 3 (s6-*), puzzle room, side trips A to D */
 const ROUTES = ['contents', 'sp-1', 's0-1', 'sp-2', 'sp-3', 's0-3', 's1-2', 's2-1', 's2-3', 's2-4',
-  's5-1', 's5-2', 's5-3', 's5-4', 's5-6', 's6-1', 's6-2', 's6-3', 'puzzles', 's3-1', 's3-2', 's3-3', 's3-4', 's4-1', 's4-2', 's4-3', 's5-5'];
+  's5-1', 's5-2', 's5-3', 's5-4', 's5-6', 's6-1', 's6-2', 's6-5', 's6-3', 's6-6', 'puzzles', 's3-1', 's3-2', 's3-3', 's3-4', 's4-1', 's4-2', 's4-3', 's5-5'];
 const EXPECT = r => r === 'puzzles' ? 'choice' : /^s2-/.test(r) ? 'type' : /^s[3-6]-/.test(r) ? 'choice' : 'buttons';
 /* bonus questions: the cards that lead to the side trips, by section */
 const BONUS = { 's1-2': 1, 's2-3': 1, 's5-2': 1, 's5-3': 1, 's5-4': 1 };
@@ -295,9 +295,9 @@ async function panels() {
   await open('s6-3', 1000);
   await evaluate(`(async function () { document.querySelector('details.maths > summary').click(); await new Promise(function (r) { setTimeout(r, 120); }); })()`);
   await open('s6-2', 1000);
-  if (await evaluate(`document.querySelector('details.maths').open`)) fail('a panel opened in 3.3 is open in 3.2');
+  if (await evaluate(`document.querySelector('details.maths').open`)) fail('a panel opened in 3.4 is open in 3.2');
   await open('s6-3', 1000);
-  if (!await evaluate(`document.querySelector('details.maths').open`)) fail('the open panel of 3.3 was not remembered');
+  if (!await evaluate(`document.querySelector('details.maths').open`)) fail('the open panel of 3.4 was not remembered');
   /* the switch in the top bar */
   let st = await evaluate(`(async function () { var t = document.getElementById('maths-toggle'); t.click(); await new Promise(function (r) { setTimeout(r, 120); });
     return { open: document.querySelector('details.maths').open, text: t.textContent, pressed: t.getAttribute('aria-pressed'), saved: localStorage.getItem('reset-word-maths') }; })()`);
@@ -473,9 +473,9 @@ async function sidebar() {
   await open('s6-3', 1280);
   await evaluate(`(async function () { document.querySelector('details.maths > summary').click(); await new Promise(function (r) { setTimeout(r, 120); }); })()`);
   await open('s6-2', 1280);
-  if (await evaluate(`document.querySelector('details.maths').open`)) fail('a panel opened in 3.3 is open in 3.2');
+  if (await evaluate(`document.querySelector('details.maths').open`)) fail('a panel opened in 3.4 is open in 3.2');
   await open('s6-3', 1280);
-  if (!await evaluate(`document.querySelector('details.maths').open`)) fail('the open panel of 3.3 was not remembered');
+  if (!await evaluate(`document.querySelector('details.maths').open`)) fail('the open panel of 3.4 was not remembered');
   const toggle = `(async function () { var t = document.getElementById('maths-toggle'); t.click(); await new Promise(function (r) { setTimeout(r, 120); });
     var p = document.querySelector('details.maths'), b = p.querySelector('.maths-body');
     return { open: p.open, shown: b.checkVisibility(), beside: getComputedStyle(p).position === 'absolute', text: t.textContent, pressed: t.getAttribute('aria-pressed'), saved: localStorage.getItem('reset-word-maths'),
@@ -701,7 +701,7 @@ async function routes() {
   if (got.stars !== '3,2,1,3') fail('stars lost: ' + got.stars);
   if (!/1\.2 Words/.test(got.cont)) fail('contents does not offer to continue at 1.2 Words: ' + got.cont);
   if (got.ticks !== 5) fail('contents marks ' + got.ticks + ' sections as read, expected 5');
-  if (!/9 of 96 stars/.test(got.room)) fail('star total: ' + got.room);
+  if (!/9 of 105 stars/.test(got.room)) fail('star total: ' + got.room);
   /* the room offers typing to this reader, who had opened a section on words */
   await evaluate(`(function () { localStorage.clear(); })()`);
   console.log('routes: ' + Object.keys(REDIRECTS).length + ' redirects, saved place, read sections and stars checked');

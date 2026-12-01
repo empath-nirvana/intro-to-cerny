@@ -1,0 +1,54 @@
+n=3 rooms, k=2 buttons: 729 designs in all; 189 searched after symmetry; slices finished 1 of 1
+  lose 1 (down to 2 rooms): largest number of moves 1, reached by 693 designs; line 1; cannot be done: 36; weights ok
+  lose 2 (down to 1 rooms): largest number of moves 4, reached by 24 designs; line 4; cannot be done: 180; weights ok
+  designs above the line: 0 (weight 0), in 0 classes up to renaming rooms and buttons
+
+n=3 rooms, k=3 buttons: 19683 designs in all; 2646 searched after symmetry; slices finished 1 of 1
+  lose 1 (down to 2 rooms): largest number of moves 1, reached by 19467 designs; line 1; cannot be done: 216; weights ok
+  lose 2 (down to 1 rooms): largest number of moves 4, reached by 396 designs; line 4; cannot be done: 1308; weights ok
+  designs above the line: 0 (weight 0), in 0 classes up to renaming rooms and buttons
+
+n=4 rooms, k=2 buttons: 65536 designs in all; 4864 searched after symmetry; slices finished 1 of 1
+  lose 1 (down to 3 rooms): largest number of moves 1, reached by 64960 designs; line 1; cannot be done: 576; weights ok
+  lose 2 (down to 2 rooms): largest number of moves 4, reached by 576 designs; line 4; cannot be done: 3456; weights ok
+  lose 3 (down to 1 rooms): largest number of moves 9, reached by 96 designs; line 9; cannot be done: 14016; weights ok
+  designs above the line: 0 (weight 0), in 0 classes up to renaming rooms and buttons
+
+n=4 rooms, k=3 buttons: 16777216 designs in all; 625024 searched after symmetry; slices finished 1 of 1
+  lose 1 (down to 3 rooms): largest number of moves 1, reached by 16763392 designs; line 1; cannot be done: 13824; weights ok
+  lose 2 (down to 2 rooms): largest number of moves 4, reached by 25920 designs; line 4; cannot be done: 86400; weights ok
+  lose 3 (down to 1 rooms): largest number of moves 9, reached by 1296 designs; line 9; cannot be done: 542016; weights ok
+  designs above the line: 0 (weight 0), in 0 classes up to renaming rooms and buttons
+
+n=5 rooms, k=2 buttons: 9765625 designs in all; 146875 searched after symmetry; slices finished 1 of 1
+  lose 1 (down to 4 rooms): largest number of moves 1, reached by 9751225 designs; line 1; cannot be done: 14400; weights ok
+  lose 2 (down to 3 rooms): largest number of moves 4, reached by 17280 designs; line 4; cannot be done: 100800; weights ok
+  lose 3 (down to 2 rooms): largest number of moves 9, reached by 1920 designs; line 9; cannot be done: 431640; weights ok
+  lose 4 (down to 1 rooms): largest number of moves 16, reached by 240 designs; line 16; cannot be done: 1702240; weights ok
+  designs above the line: 0 (weight 0), in 0 classes up to renaming rooms and buttons
+
+n=5 rooms, k=3 buttons: 30517578125 designs in all; 229565625 searched after symmetry; slices finished 1 of 1
+  lose 1 (down to 4 rooms): largest number of moves 1, reached by 30515850125 designs; line 1; cannot be done: 1728000; weights ok
+  lose 2 (down to 3 rooms): largest number of moves 4, reached by 2954880 designs; line 4; cannot be done: 11905920; weights ok
+  lose 3 (down to 2 rooms): largest number of moves 9, reached by 46080 designs; line 9; cannot be done: 61181280; weights ok
+  lose 4 (down to 1 rooms): largest number of moves 16, reached by 2160 designs; line 16; cannot be done: 470458000; weights ok
+  designs above the line: 0 (weight 0), in 0 classes up to renaming rooms and buttons
+
+n=6 rooms, k=2 buttons: 2176782336 designs in all; 6065280 searched after symmetry; slices finished 1 of 1
+  lose 1 (down to 5 rooms): largest number of moves 1, reached by 2176263936 designs; line 1; cannot be done: 518400; weights ok
+  lose 2 (down to 4 rooms): largest number of moves 4, reached by 691200 designs; line 4; cannot be done: 4147200; weights ok
+  lose 3 (down to 3 rooms): largest number of moves 9, reached by 43200 designs; line 9; cannot be done: 19405440; weights ok
+  lose 4 (down to 2 rooms): largest number of moves 17, reached by 1440 designs; line 16; cannot be done: 74391840; weights ok
+  lose 5 (down to 1 rooms): largest number of moves 25, reached by 2880 designs; line 25; cannot be done: 305335440; weights ok
+  designs above the line: 24 (weight 1440), in 1 classes up to renaming rooms and buttons
+    lose 4 needs 17: 012433-135024  designs 1440  -> Kari's automaton
+
+n=6 rooms, k=3 buttons: 101559956668416 designs in all; 141493884480 searched after symmetry; slices finished 12 of 12
+  lose 1 (down to 5 rooms): largest number of moves 1, reached by 101559583420416 designs; line 1; cannot be done: 373248000; weights ok
+  lose 2 (down to 4 rooms): largest number of moves 4, reached by 572313600 designs; line 4; cannot be done: 2869862400; weights ok
+  lose 3 (down to 3 rooms): largest number of moves 9, reached by 3589920 designs; line 9; cannot be done: 14960090880; weights ok
+  lose 4 (down to 2 rooms): largest number of moves 17, reached by 8640 designs; line 16; cannot be done: 79620727680; weights ok
+  lose 5 (down to 1 rooms): largest number of moves 25, reached by 17280 designs; line 25; cannot be done: 803854897200; weights ok
+  designs above the line: 792 (weight 8640), in 2 classes up to renaming rooms and buttons
+    lose 4 needs 17: 012345-012433-135024  designs 4320  -> trivial extension of Kari's automaton
+    lose 4 needs 17: 012433-135024  designs 4320  -> trivial extension of Kari's automaton

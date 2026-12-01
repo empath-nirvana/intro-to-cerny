@@ -46,6 +46,11 @@
 .ws-verdict.is-record .ws-meter-bar { background: var(--payoff); }
 .ws-verdict.is-over .ws-line { font-weight: 700; color: var(--warn); border: 2px solid var(--warn); border-radius: 6px; padding: 0.5rem 0.7rem; }
 .ws-verdict.is-over .ws-meter-bar { background: var(--warn); }
+.ws-verdict.is-kari .ws-line { border: 2px solid var(--payoff); border-radius: 6px; padding: 0.4rem 0.6rem; }
+.ws-help { gap: 0.5rem; }
+.ws-hints { margin: 0; padding-left: 1.3rem; font-size: 0.9rem; }
+.ws-hints:empty { display: none; }
+.ws-report { align-self: flex-start; text-decoration: none; border-color: var(--warn); color: var(--warn); font-weight: 600; }
 .ws-verdict.is-stuck .ws-needs { color: var(--warn); }
 .ws-why { font-size: 0.9rem; }
 .ws-goal, .ws-news { font-size: 0.9rem; font-weight: 600; color: var(--accent); }

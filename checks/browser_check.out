@@ -1,15 +1,15 @@
-layout 360 px: 27 sections checked
-layout 400 px: 27 sections checked
-layout 1000 px: 27 sections checked
-panels 360 px: 25 sections, closed and open
-panels 400 px: 25 sections, closed and open
-panels 1000 px: 25 sections, closed and open
+layout 360 px: 29 sections checked
+layout 400 px: 29 sections checked
+layout 1000 px: 29 sections checked
+panels 360 px: 27 sections, closed and open
+panels 400 px: 27 sections, closed and open
+panels 1000 px: 27 sections, closed and open
 panels: dark mode, remembered choice and the switch in the top bar checked
-sidebar 1280 px: 25 sections, closed and open, at the top and scrolled
-sidebar 1600 px: 25 sections, closed and open, at the top and scrolled
+sidebar 1280 px: 27 sections, closed and open, at the top and scrolled
+sidebar 1600 px: 27 sections, closed and open, at the top and scrolled
 sidebar: breakpoint, pages without a panel, dark mode, remembered choice, the switch in the top bar, bonus questions; 4 screenshots at 1440 px and 1 at 400 px
-puzzles at 1000 px: 67 puzzle runs so far
-puzzles at 360 px: 134 puzzle runs so far
+puzzles at 1000 px: 73 puzzle runs so far
+puzzles at 360 px: 146 puzzle runs so far
 figures of Sections 1.1 to 1.3 and 3.2 and the workshop of Section 3.1 checked
 routes: 12 redirects, saved place, read sections and stars checked
 0 failures, 0 script errors

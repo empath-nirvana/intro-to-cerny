@@ -441,13 +441,18 @@
     });
     var vb = [minX - pad, minY - pad, maxX - minX + 2 * pad, maxY - minY + 2 * pad];
 
+    /* words of the figure: "unit": "rooms" (and "unitMove": "moves") replaces states and letters in the texts */
+    var U = cfg.unit ? { one: cfg.unit.replace(/s$/, ''), many: cfg.unit,
+      move: (cfg.unitMove || 'moves').replace(/s$/, ''), moves: cfg.unitMove || 'moves' } : null;
+    function nMoves(k) { return k + ' ' + (k === 1 ? U.move : U.moves); }
+
     /* ---- DOM ---- */
     var head = el('div', 'am-head');
     if (cfg.title) head.appendChild(el('span', 'am-title', cfg.title));
     if (cfg.family === 'cerny' && cfg.sizes) {
       var pick = el('label', 'am-pick');
       pick.setAttribute('for', id + '-n');
-      pick.appendChild(document.createTextNode('States '));
+      pick.appendChild(document.createTextNode(U ? U.many.charAt(0).toUpperCase() + U.many.slice(1) + ' ' : 'States '));
       var sel = el('select');
       sel.id = id + '-n';
       cfg.sizes.forEach(function (s) {
@@ -681,7 +686,8 @@
       wrap.appendChild(el('div', 'am-extra-label', cfg.editLabel || 'Transition table: press a cell to change where that arrow goes'));
       var tbl = el('table', 'am-table');
       var hr = el('tr');
-      hr.appendChild(el('th', null, 'state'));
+      hr.appendChild(el('th', null, U ? U.one : 'state'));
+      var canEdit = function (k) { return !cfg.editKeys || cfg.editKeys.indexOf(k) >= 0; };
       keys.forEach(function (k) {
         var th = el('th', 'am-l' + slotOf(k, keys), names[k] || k);
         hr.appendChild(th);
@@ -693,6 +699,11 @@
         tr.appendChild(el('th', null, labels[i]));
         keys.forEach(function (k) {
           var td = el('td');
+          if (!canEdit(k)) {   /* a fixed column: plain text, not a button */
+            td.appendChild(el('span', 'am-cell-fixed am-l' + slotOf(k, keys), cellText(maps[k][i])));
+            tr.appendChild(td);
+            return;
+          }
           var b = el('button', 'am-cell am-l' + slotOf(k, keys), cellText(maps[k][i]));
           b.type = 'button';
           b.setAttribute('aria-label', 'Arrow ' + (names[k] || k) + ' from state ' + labels[i] + ': press to change');
@@ -768,14 +779,18 @@
       if (cfg.readout === 'rt') {
         var res = shortestReset(maps, n, (1 << n) - 1);
         if (res.word == null) {
-          readoutBox.innerHTML = '<b>No reset word.</b> This machine cannot be synchronized.';
+          readoutBox.innerHTML = U ? '<b>No answer.</b> This puzzle cannot be solved.' : '<b>No reset word.</b> This machine cannot be synchronized.';
+        } else if (U) {
+          if (res.word.length > bestRt) bestRt = res.word.length;
+          readoutBox.innerHTML = 'The solver needs <b>' + nMoves(res.word.length) + '</b>: <span class="am-word">' + wordHTML(res.word) + '</span>.' +
+            (cfg.goalRt != null && res.word.length >= cfg.goalRt ? ' <span class="am-pill yes">the largest possible</span>' : '');
         } else {
           if (res.word.length > bestRt) bestRt = res.word.length;
           readoutBox.innerHTML = 'Shortest reset word: <span class="am-word">' + (res.word ? wordHTML(res.word) : 'the empty word') +
             '</span>, length <b>' + res.word.length + '</b>.' +
             (cfg.goalRt != null && res.word.length >= cfg.goalRt ? ' <span class="am-pill yes">the largest possible</span>' : '');
         }
-        if (bestRt >= 0) readoutBox.innerHTML += '<br>Slowest machine you have built so far: <b>' + bestRt + '</b>.';
+        if (bestRt >= 0) readoutBox.innerHTML += (U ? '<br>Your best score so far: <b>' : '<br>Slowest machine you have built so far: <b>') + bestRt + '</b>.';
       } else if (cfg.readout === 'repeat') {
         var seen = {}, q = startState, path = [];
         while (q != null && seen[q] == null) { seen[q] = path.length; path.push(q); q = maps[keys[0]][q]; }
@@ -1146,15 +1161,20 @@
       var res = shortestReset(maps, n, startMask);
       solveOut.innerHTML = '';
       if (res.word == null) {
-        solveOut.appendChild(el('p', null,
-          'No reset word exists. The search followed every reachable set of states (' +
-          res.visited + ' of them) and never arrived at a single state.'));
+        solveOut.appendChild(el('p', null, U
+          ? 'No list of ' + U.moves + ' works. The search followed every set of ' + U.many + ' that can come up (' +
+            res.visited + ' of them) and never arrived at a single ' + U.one + '.'
+          : 'No reset word exists. The search followed every reachable set of states (' +
+            res.visited + ' of them) and never arrived at a single state.'));
         return;
       }
       var p = el('p');
-      p.innerHTML = 'A shortest reset word is <span class="am-word">' + wordHTML(res.word) +
-        '</span>, of length <b>' + res.word.length + '</b>. It sends every state to state ' +
-        esc(labels[res.state]) + '. The search visited ' + res.visited + ' sets of states.';
+      p.innerHTML = U
+        ? 'The solver needs <b>' + nMoves(res.word.length) + '</b>: <span class="am-word">' + wordHTML(res.word) +
+          '</span>. Every start ends in ' + U.one + ' ' + esc(labels[res.state]) + '.'
+        : 'A shortest reset word is <span class="am-word">' + wordHTML(res.word) +
+          '</span>, of length <b>' + res.word.length + '</b>. It sends every state to state ' +
+          esc(labels[res.state]) + '. The search visited ' + res.visited + ' sets of states.';
       solveOut.appendChild(p);
       var playBtn = el('button', 'am-tool', 'Load it into the player');
       playBtn.type = 'button';
@@ -1341,14 +1361,19 @@
         var count = statesOf(cur, n).length;
         if (count === 1 && k > 0) {
           status.classList.add('is-done');
-          status.innerHTML = '<b>Synchronized.</b> <span class="am-word">' + wordHTML(w) +
-            '</span> is a reset word of length <b>' + k + '</b>: every start ends in state ' +
-            esc(labels[statesOf(cur, n)[0]]) + '.';
+          status.innerHTML = U
+            ? '<b>Done.</b> <span class="am-word">' + wordHTML(w) + '</span> is a reset word of <b>' + nMoves(k) +
+              '</b>: every start ends in ' + U.one + ' ' + esc(labels[statesOf(cur, n)[0]]) + '.'
+            : '<b>Synchronized.</b> <span class="am-word">' + wordHTML(w) +
+              '</span> is a reset word of length <b>' + k + '</b>: every start ends in state ' +
+              esc(labels[statesOf(cur, n)[0]]) + '.';
         } else if (count === 0) {
           status.innerHTML = 'No state is occupied.';
         } else {
-          status.innerHTML = '<b>' + count + '</b> ' + (count === 1 ? 'state' : 'states') + ' occupied after ' +
-            (k === 0 ? 'no letters' : k + (k === 1 ? ' letter' : ' letters')) + '.';
+          status.innerHTML = U
+            ? '<b>' + count + '</b> ' + (count === 1 ? U.one : U.many) + ' possible after ' + (k === 0 ? 'no ' + U.moves : nMoves(k)) + '.'
+            : '<b>' + count + '</b> ' + (count === 1 ? 'state' : 'states') + ' occupied after ' +
+              (k === 0 ? 'no letters' : k + (k === 1 ? ' letter' : ' letters')) + '.';
         }
         var s = '<span class="am-step">' + esc(setText(startMask)) + '</span>';
         var m = startMask, nSetup = 0, nPay = 0;

@@ -1,7 +1,7 @@
 <header class="chapter-head">
   <p class="chapter-num">Side trip C</p>
   <h1>Two machines side by side, and machines whose states are sets</h1>
-  <p class="chapter-lede">Two constructions that every textbook on machines has. The first is the idea behind the pairs of <a href="#s5-3">Section 2.3</a>. The second is the idea behind the map of sets of <a href="#s5-2">Section 2.2</a>. Both use yes-or-no machines of side trip A, and they say what they need from it.</p>
+  <p class="chapter-lede">Two constructions that every textbook on machines has. The first is the idea behind the pairs of <a href="#s5-3">Section 2.3</a>. The second is the idea behind the map of sets of <a href="#s5-2">Section 2.2</a>. Both use yes-or-no machines of side trip A.</p>
 </header>
 
 <section class="section" data-id="s4-2" data-title="Two machines side by side">
@@ -44,7 +44,7 @@
 
 <p>The number of states is $2 \times 3 = 6$, and not $2 + 3 = 5$. To answer both questions at the end of the word, the machine must know both states at every moment, and there are six combinations. Your word that visited every cell showed that all six can occur.</p>
 
-<p>The two machines must read the same letters. And the grid machine has one set of states with one rule of movement, which serves for "both" and for "at least one". Only the shading differs.</p>
+<p>The grid machine has one set of states with one rule of movement, which serves for "both" and for "at least one". Only the shading differs.</p>
 
 <h3>One machine, two tokens</h3>
 
@@ -132,7 +132,7 @@
 
 <p>The tokens are the dashed rings of Figure A.7: at each moment they mark every state in which some sequence of choices could have left the machine. The answer for a word is yes when at least one token is on a yes-state at the end.</p>
 
-<p>Now look at the patterns themselves. From a given pattern, a letter always leads to the same next pattern. Nothing is left to choice. So the patterns are the states of a new machine, and this machine has no choices.</p>
+<p>Now look at the patterns themselves. From a given pattern, a letter always leads to the same next pattern. So the patterns are the states of a new machine, and this machine has no choices.</p>
 
 <figure class="fig">
   <div data-automaton><script type="application/json">

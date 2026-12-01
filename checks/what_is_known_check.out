@@ -1,0 +1,42 @@
+rooms | sets (2.2) | pairs full price (2.4) | best guarantee | (n^3-n)/6 | conjectured | difference | ratio
+2 1 1 1 1 1 0 1.0
+3 4 6 4 4 4 0 1.0
+4 11 18 10 10 9 1 1.11
+5 26 40 20 20 16 4 1.25
+6 57 75 35 35 25 10 1.4
+10 1013 405 165 165 81 84 2.04
+100 1267650600228229401496703205275 490050 166650 166650 9801 156849 17.0
+two counts of Chapter 2 never below the best guarantee, n = 2..500: True
+first n with best guarantee more than twice the conjectured number: 10
+n = 9: guarantee 120 twice conjectured 128
+difference for n equals the guarantee for n - 2 (two sizes late), n = 4..200: True
+differences for 4, 5, 6 rooms: [1, 4, 10] ; guarantees for 2, 3, 4 rooms: [1, 4, 10]
+ratio at 100 rooms: 5050/297 = 17.003
+Szykula explicit bound at n = 5, 10, 100: [27.1, 187.9, 168221.9]
+first n where Szykula explicit bound < (n^3-n)/6: 724
+one sixth 0.16667 ; Szykula constant 0.16642 ; Shitov constant 0.16539 ; Shitov improvement on 1/6: 0.76%
+Figure 3.3, a walks round five rooms, all 3125 columns of b:
+  can be reset: 3005 ; cannot: 120
+  histogram of shortest reset length: [(1, 5), (2, 200), (3, 430), (4, 415), (5, 425), (6, 375), (7, 350), (8, 245), (9, 215), (10, 160), (11, 50), (12, 80), (13, 35), (14, 15), (16, 5)]
+  columns reaching 16: ['01230', '11234', '02234', '01334', '01244']
+  any column giving 15: 0 ; columns giving 14: 15
+frog pond: Hop is one ring through all pads: True ; shortest reset 5 <= 16
+count through all sets equals the conjectured number for n = 2, 3: [True, True]
+round building: payoff and setup moves for 4, 5, 6, 7 rooms: [(3, 6), (4, 12), (5, 20), (6, 30)]
+columns of b giving 14: ['12400', '02310', '01320', '42230', '14330', '32240', '23340', '13440', '12301', '22341', '11342', '11243', '10334', '12044', '02144']
+columns that cannot be solved: 120 ; all of them only rearrange the rooms: True ; rearranging columns in all: 120
+  b = 12400 one shortest answer baaaabaaabaaab
+  b = 02310 one shortest answer baaabaaabaaaab
+  b = 01320 one shortest answer baabaababaaaab
+  b = 42230 one shortest answer baabaababaaaab
+  b = 14330 one shortest answer baaabaaabaaaab
+  b = 32240 one shortest answer baaabaaabaaaab
+  b = 23340 one shortest answer baaaabaaabaaab
+  b = 13440 one shortest answer baaaabaaabaaab
+  b = 12301 one shortest answer baaaabaaabaaab
+  b = 22341 one shortest answer baaaabaaabaaab
+  b = 11342 one shortest answer baaabaaabaaaab
+  b = 11243 one shortest answer baabaababaaaab
+  b = 10334 one shortest answer baabaababaaaab
+  b = 12044 one shortest answer baaabaaabaaaab
+  b = 02144 one shortest answer baabaababaaaab

@@ -25,6 +25,12 @@
  *                after the reader's first working design)
  *   start        "scratch" | "random" | "round" | a share code         default "scratch"
  *   goal         a number of moves to reach, or "line"                 default "line" (the record line)
+ *   target       the solver must get down to this many possible rooms  default 1 (be sure of the room)
+ *                With target r > 1 the score is the fewest moves after which at most r rooms are
+ *                possible, and the line is (n − r) × (n − r): "16 for losing four rooms".
+ *   targetPick   true: the reader can change the target                default false
+ *   hints        a list of hints, shown one at a time
+ *   showMe       { "code": a share code, "note": text } loads a design on request
  *   title, intro text above the bench
  *   board, share, table   false hides the record board, the share code, the table editor
  *   store        false: nothing is kept in this browser
@@ -43,7 +49,8 @@
 
   /* ------------------------------------------------------------------ core */
 
-  function line(n) { return (n - 1) * (n - 1); }
+  /* The line for n rooms when the solver must get down to r rooms: lose n − r rooms in (n − r) × (n − r) moves. */
+  function line(n, r) { r = r || 1; return (n - r) * (n - r); }
 
   function lettersOf(d) {
     var out = {};
@@ -94,8 +101,127 @@
     return null;
   }
 
-  /* The perfect solver. { moves, word, room } or { moves: null, pair } */
-  function solve(d) {
+  /* The perfect solver for "get down to r rooms": the fewest moves after which at most r rooms are possible.
+   * { moves, word, rooms } or { moves: null, least } where least is the smallest number of rooms it can reach. */
+  function solveTo(d, r) {
+    var n = d.n, full = (1 << n) - 1, size = 1 << n;
+    var from = new Int32Array(size), by = new Int8Array(size), queue = new Int32Array(size), head = 0, tail = 0, least = n;
+    for (var i = 0; i < size; i++) from[i] = -2;
+    function count(S) { var c = 0; while (S) { S &= S - 1; c++; } return c; }
+    function done(S) {
+      var word = '', rooms = [], T = S;
+      while (from[T] >= 0) { word = KEYS[by[T]] + word; T = from[T]; }
+      for (var q = 0; q < n; q++) if (S >> q & 1) rooms.push(q);
+      return { moves: word.length, word: word, rooms: rooms };
+    }
+    from[full] = -1; queue[tail++] = full;
+    if (n <= r) return done(full);
+    while (head < tail) {
+      var S = queue[head++];
+      for (var b = 0; b < d.k; b++) {
+        var m = d.maps[b], T2 = 0;
+        for (var q2 = 0; q2 < n; q2++) if (S >> q2 & 1) T2 |= 1 << m[q2];
+        if (from[T2] !== -2) continue;
+        from[T2] = S; by[T2] = b;
+        var c = count(T2);
+        if (c < least) least = c;
+        if (c <= r) return done(T2);
+        queue[tail++] = T2;
+      }
+    }
+    return { moves: null, word: null, least: least };
+  }
+
+  /* Kari's puzzle: six rooms, button a shuffles them in two loops of three, button b swaps one room of
+   * each loop and sends one more room into the swap. A design is Kari-like if six of its rooms carry
+   * this puzzle (every button acts there as a, as b, or stays put; a and b both occur) and every button
+   * only shuffles the other rooms among themselves. Returns the six rooms in Kari's order, or null. */
+  var K6A = [1, 3, 5, 0, 2, 4], K6B = [0, 1, 2, 4, 3, 3];
+  function kariLike(d) {
+    var n = d.n, E, b, i;
+    if (n < 6) return null;
+    function closed(E) {
+      for (var b = 0; b < d.k; b++) {
+        var hit = 0, m = d.maps[b];
+        for (var i = 0; i < n; i++) {
+          var inE = E >> i & 1, to = E >> m[i] & 1;
+          if (inE !== to) return false;
+          if (!inE) { if (hit >> m[i] & 1) return false; hit |= 1 << m[i]; }
+        }
+      }
+      return true;
+    }
+    function fits(e) {
+      var hasA = false, hasB = false;
+      for (var b = 0; b < d.k; b++) {
+        var m = d.maps[b], isA = true, isB = true, isI = true;
+        for (var i = 0; i < 6; i++) {
+          if (m[e[i]] !== e[K6A[i]]) isA = false;
+          if (m[e[i]] !== e[K6B[i]]) isB = false;
+          if (m[e[i]] !== e[i]) isI = false;
+        }
+        if (!isA && !isB && !isI) return false;
+        hasA = hasA || isA; hasB = hasB || isB;
+      }
+      return hasA && hasB;
+    }
+    function search(rooms, e, used) {
+      if (e.length === 6) return fits(e) ? e.slice() : null;
+      for (var j = 0; j < 6; j++) if (!(used >> j & 1)) {
+        e.push(rooms[j]);
+        var r = search(rooms, e, used | 1 << j);
+        e.pop();
+        if (r) return r;
+      }
+      return null;
+    }
+    for (E = 0; E < 1 << n; E++) {
+      var rooms = [];
+      for (i = 0; i < n; i++) if (E >> i & 1) rooms.push(i);
+      if (rooms.length !== 6 || !closed(E)) continue;
+      var e = search(rooms, [], 0);
+      if (e) return e;
+    }
+    return null;
+  }
+
+  /* Where a score stands: 'stuck', 'below', 'line', 'kari' (above the line and Kari-like, possible only
+   * when four rooms are lost) or 'new' (above the line and not Kari-like: nobody has seen such a design). */
+  function standing(moves, L, lost, isKariLike) {
+    if (moves == null) return 'stuck';
+    if (moves < L) return 'below';
+    if (moves === L) return 'line';
+    return lost === 4 && isKariLike ? 'kari' : 'new';
+  }
+  function classify(d, r) {
+    var sol = solve(d, r), L = line(d.n, r);
+    return standing(sol.moves, L, d.n - (r || 1), sol.moves != null && sol.moves > L && d.n - (r || 1) === 4 && !!kariLike(d));
+  }
+
+  /* Sizes in which computers have tried every design (Kisielewicz, Kowalski and Szykuła 2016, Table 2;
+   * see SOURCES.md W24 and W39). Full reset: 2 buttons up to 12 rooms, 3 buttons up to 8.
+   * Getting down to r rooms: 2 buttons up to 10 rooms, 3 buttons up to 8. */
+  function checked(d, r) {
+    if ((r || 1) > 1) return (d.k === 2 && d.n <= 10) || (d.k === 3 && d.n <= 8);
+    return (d.k === 2 && d.n <= 12) || (d.k === 3 && d.n <= 8);
+  }
+
+  /* A link that opens a new report with the design filled in. It carries the design and nothing else. */
+  var REPORT = 'https://github.com/empath-nirvana/intro-to-cerny/issues/new';
+  function reportUrl(d, r, word) {
+    r = r || 1;
+    var code = encode(d);
+    var body = ['Design code: ' + code, 'Rooms: ' + d.n, 'Buttons: ' + d.k,
+      'Goal: get down to ' + r + (r === 1 ? ' room' : ' rooms'),
+      'Line: ' + line(d.n, r), 'Moves the solver needs: ' + word.length,
+      "The solver's word: " + word.split('').map(function (c) { return NAMES[KEYS.indexOf(c)]; }).join('')].join('\n');
+    return REPORT + '?title=' + encodeURIComponent('A design above the line: ' + code + (r > 1 ? ' (down to ' + r + ' rooms)' : '')) +
+      '&body=' + encodeURIComponent(body);
+  }
+
+  /* The perfect solver. { moves, word, room } or { moves: null, pair }. With r > 1 see solveTo. */
+  function solve(d, r) {
+    if (r > 1) return solveTo(d, r);
     var res = A.shortestReset(lettersOf(d), d.n, (1 << d.n) - 1);
     if (res.word == null) return { moves: null, word: null, pair: stuckPair(d) };
     return { moves: res.word.length, word: res.word, room: res.state };
@@ -132,7 +258,8 @@
     return { design: { n: n, k: groups.length, maps: maps } };
   }
 
-  var core = { line: line, blank: blank, round: round, random: random, resize: resize, solve: solve,
+  var core = { line: line, blank: blank, round: round, random: random, resize: resize, solve: solve, solveTo: solveTo,
+    kariLike: kariLike, standing: standing, classify: classify, checked: checked, reportUrl: reportUrl,
     stuckPair: stuckPair, encode: encode, decode: decode, lettersOf: lettersOf, HARD_MIN: HARD_MIN, HARD_MAX: HARD_MAX };
 
   if (typeof document === 'undefined') {
@@ -211,6 +338,11 @@
     var sel = null;             /* the room tapped first */
     var sol = null, showPair = false, news = '';
     var playToken = 0, watching = false, solverApi = null;
+    var target = clamp(cfg.target || 1, 1, HARD_MAX - 1);   /* the wish; goalRooms() is what fits the size */
+    var hintsShown = 0;
+    function goalRooms() { return Math.min(target, d.n - 1); }
+    function roomsText(x) { return x === 1 ? 'one room' : nWord(x) + ' rooms'; }
+    function bestKey(n, k) { var r = Math.min(target, n - 1); return n + 'x' + k + (r > 1 ? 'r' + r : ''); }
 
     if (cfg.start === 'random') d = random(d.n, d.k);
     else if (cfg.start === 'round') { d = round(d.n, d.k); counts = false; }
@@ -222,8 +354,9 @@
     /* ---- head */
     var head = el('div', 'ws-head');
     head.appendChild(el('div', 'ws-title', cfg.title || 'The designer’s workshop'));
-    head.appendChild(el('p', 'ws-intro', cfg.intro ||
-      'You design the puzzle. The computer is the perfect solver: it always finds the fewest moves. Make it work as hard as you can.'));
+    head.appendChild(el('p', 'ws-intro', cfg.intro || (target > 1
+      ? 'You design the puzzle. The solver does not have to be sure of the room: it only has to get down to a few possible rooms, in the fewest moves. Make it work as hard as you can.'
+      : 'You design the puzzle. The computer is the perfect solver: it always finds the fewest moves. Make it work as hard as you can.')));
     host.appendChild(head);
 
     /* ---- toolbox */
@@ -254,6 +387,19 @@
     });
     kBox.appendChild(kRow);
     if (allowedK.length > 1) sizeRow.appendChild(kBox);
+
+    var goalBox = el('div', 'ws-field');
+    goalBox.setAttribute('role', 'group');
+    goalBox.setAttribute('aria-label', 'Number of rooms the solver must get down to');
+    goalBox.appendChild(el('span', 'ws-field-label', 'Get down to'));
+    var goalFewer = button('am-tool ws-step', '−', function () { setTarget(goalRooms() - 1); });
+    goalFewer.setAttribute('aria-label', 'Get down to one room fewer');
+    var goalOut = el('output', 'ws-n');
+    var goalMore = button('am-tool ws-step', '+', function () { setTarget(goalRooms() + 1); });
+    goalMore.setAttribute('aria-label', 'Get down to one more room');
+    var goalUnit = el('span', 'ws-field-label', 'rooms');
+    goalBox.appendChild(goalFewer); goalBox.appendChild(goalOut); goalBox.appendChild(goalMore); goalBox.appendChild(goalUnit);
+    if (cfg.targetPick) sizeRow.appendChild(goalBox);
     if (sizeRow.childNodes.length) toolbox.appendChild(sizeRow);
 
     var presetRow = el('div', 'ws-row ws-presets');
@@ -266,13 +412,39 @@
     }
     if (presets.indexOf('round') >= 0) {
       roundBtn = button('am-tool ws-round', 'The round building', function () {
-        replace(round(d.n, d.k), false, 'This is the round building. Nobody has ever found a design that makes the solver work harder.');
+        replace(round(d.n, d.k), false, goalRooms() > 1 ? 'This is the round building.'
+          : 'This is the round building. Nobody has ever found a design that makes the solver work harder, and for small sizes computers have checked that none exists.');
       });
       presetRow.appendChild(roundBtn);
       lockNote = el('span', 'ws-lock', 'A famous design unlocks after your first working design.');
       presetRow.appendChild(lockNote);
     }
     if (presetRow.childNodes.length) toolbox.appendChild(presetRow);
+
+    /* hints, one at a time, and a design to show on request */
+    var hintList = Array.isArray(cfg.hints) ? cfg.hints : [];
+    var helpRow = el('div', 'ws-row ws-help'), hintBtn = null, hintBox = el('ol', 'ws-hints');
+    hintBox.setAttribute('aria-live', 'polite');
+    if (hintList.length) {
+      hintBtn = button('am-tool', 'Hint', function () {
+        if (hintsShown >= hintList.length) return;
+        hintBox.appendChild(el('li', null, hintList[hintsShown++]));
+        drawHelp();
+      });
+      helpRow.appendChild(hintBtn);
+    }
+    if (cfg.showMe && typeof cfg.showMe.code === 'string') {
+      helpRow.appendChild(button('am-tool ws-showme', 'Show me', function () {
+        var r = decode(cfg.showMe.code, lim);
+        if (r.design) replace(r.design, false, cfg.showMe.note || '');
+      }));
+    }
+    function drawHelp() {
+      if (!hintBtn) return;
+      hintBtn.textContent = hintsShown === 0 ? 'Hint' : hintsShown < hintList.length ? 'Next hint (' + hintsShown + ' of ' + hintList.length + ' shown)' : 'No more hints';
+      hintBtn.disabled = hintsShown >= hintList.length;
+    }
+    if (helpRow.childNodes.length) { toolbox.appendChild(helpRow); toolbox.appendChild(hintBox); drawHelp(); }
     host.appendChild(toolbox);
 
     /* ---- bench: the drawing and the verdict */
@@ -384,6 +556,13 @@
       changed('', false);
     }
 
+    function setTarget(r) {
+      r = clamp(r, 1, d.n - 1);
+      if (r === goalRooms()) return;
+      target = r;
+      changed('', false);
+    }
+
     function replace(design, own, note) {
       d = design;
       counts = own;
@@ -422,12 +601,12 @@
       shareNote.classList.remove('bad');
       sel = null;
       showPair = false;
-      sol = solve(d);
+      sol = solve(d, goalRooms());
       news = note || '';
       if (sol.moves != null) {
         if (byHand && !store.tried) { store.tried = true; if (useStore) saveStore(); }
         if (counts) {
-          var key = d.n + 'x' + d.k, old = store.best[key];
+          var key = bestKey(d.n, d.k), old = store.best[key];
           if (!old || sol.moves > old.moves) {
             store.best[key] = { moves: sol.moves, code: encode(d) };
             if (useStore) saveStore();
@@ -560,16 +739,26 @@
       return box;
     }
 
-    function goalOf() { return typeof cfg.goal === 'number' ? cfg.goal : line(d.n); }
+    function goalOf() { return typeof cfg.goal === 'number' ? cfg.goal : line(d.n, goalRooms()); }
+
+    function reportLink() {
+      var a = el('a', 'am-tool ws-report', 'Report this design');
+      a.href = reportUrl(d, goalRooms(), sol.word);
+      a.target = '_blank';
+      a.rel = 'noopener';
+      return a;
+    }
 
     function drawVerdict() {
-      var L = line(d.n), goal = goalOf(), p;
+      var r = goalRooms(), lost = d.n - r, L = line(d.n, r), goal = goalOf(), p;
       verdict.innerHTML = '';
       verdict.className = 'ws-verdict';
       if (sol.moves == null) {
         verdict.classList.add('is-stuck');
-        verdict.appendChild(el('p', 'ws-needs', 'The solver can never be sure.'));
-        verdict.appendChild(el('p', null, 'Puzzles must be solvable, so this design doesn’t count. Move an arrow and try again.'));
+        verdict.appendChild(el('p', 'ws-needs', r > 1 ? 'The solver can never get down to ' + roomsText(r) + '.' : 'The solver can never be sure.'));
+        verdict.appendChild(el('p', null, r > 1
+          ? 'Whatever it presses, at least ' + nWord(sol.least) + ' rooms stay possible, so this design doesn’t count. Move an arrow and try again.'
+          : 'Puzzles must be solvable, so this design doesn’t count. Move an arrow and try again.'));
         if (sol.pair) {
           if (!showPair) {
             verdict.appendChild(button('am-tool', 'Why can it not be solved?', function () { showPair = true; drawAll(); }));
@@ -586,32 +775,55 @@
       p = el('p', 'ws-needs');
       p.appendChild(document.createTextNode('The solver needs '));
       p.appendChild(el('b', 'ws-score', String(sol.moves)));
-      p.appendChild(document.createTextNode(sol.moves === 1 ? ' move.' : ' moves.'));
+      p.appendChild(document.createTextNode((sol.moves === 1 ? ' move' : ' moves') + (r > 1 ? ' to get down to ' + roomsText(r) + '.' : '.')));
       verdict.appendChild(p);
       verdict.appendChild(wordChips(sol.word));
 
       var meter = el('div', 'ws-meter');
       meter.setAttribute('role', 'img');
-      meter.setAttribute('aria-label', 'Your score ' + sol.moves + '. The record line is ' + L + '.');
+      meter.setAttribute('aria-label', 'Your score ' + sol.moves + '. The ' + (r > 1 ? 'line' : 'record line') + ' is ' + L + '.');
       var bar = el('div', 'ws-meter-bar');
       bar.style.width = Math.min(100, Math.round(100 * sol.moves / L)) + '%';
       meter.appendChild(bar);
       verdict.appendChild(meter);
 
-      var text;
-      if (sol.moves > L) {
-        verdict.classList.add('is-over');
-        text = 'Stop and look at this. ' + sol.moves + ' is above the record line of ' + L + ' for ' + nWord(d.n) +
-          ' rooms. Nobody has ever found such a design, and most mathematicians believe there is none. ' +
-          'Copy the code of this design, check it again, and report it: show it to a teacher or a mathematician.';
-      } else if (sol.moves === L) {
+      var text, report = false, done = checked(d, r);
+      var where = standing(sol.moves, L, lost, sol.moves > L && lost === 4 && !!kariLike(d));
+      var losing = L + ' for losing ' + roomsText(lost);
+      if (where === 'kari') {
         verdict.classList.add('is-record');
-        text = counts ? L + ' for ' + nWord(d.n) + ' rooms. You matched the best design anyone has ever found.'
-          : L + ' for ' + nWord(d.n) + ' rooms. This is the record line: the best design anyone has ever found.';
+        verdict.classList.add('is-kari');
+        var same = cfg.showMe && encode(d) === cfg.showMe.code;
+        text = sol.moves + ' moves for losing four rooms. The famous guess said ' + L + ' are always enough. ' +
+          (!counts ? 'This is Kari’s puzzle' + (same ? '.' : ', in disguise.')
+            : 'You found Kari’s puzzle' + (same ? '!' : ' (in disguise)!')) +
+          (d.n === 6 && d.k === 2 ? ' With six rooms and two buttons, no other design does this: only copies with the rooms and buttons renamed.'
+            : d.n === 6 ? '' : ' Its heart is Kari’s six rooms. The buttons only shuffle the other rooms.');
+      } else if (where === 'new') {
+        verdict.classList.add('is-over');
+        report = true;
+        text = r > 1
+          ? 'Stop and look at this. ' + sol.moves + ' is above the line of ' + losing + '. This may be something nobody has seen: a puzzle that beats the famous guess and is not Kari’s. Copy its share code, check it again, and report it.'
+          : 'Stop and look at this. ' + sol.moves + ' is above the record line of ' + L + ' for ' + nWord(d.n) +
+            ' rooms. Nobody has ever found such a design with ' + nWord(d.k) + ' buttons and ' + nWord(d.n) + ' rooms, and most mathematicians believe there is none. ' +
+            'Copy the code of this design, check it again, and report it.';
+      } else if (where === 'line' && r > 1) {
+        verdict.classList.add('is-record');
+        text = losing + '. That is exactly what the famous guess allows.' +
+          (lost === 4 && d.n === 6 && d.k === 2 ? ' One design needs one move more. Can you find it?'
+            : lost === 4 ? ''
+            : done ? ' No design with this many rooms and buttons does better: computers have checked them all.' : '');
+      } else if (where === 'line') {
+        verdict.classList.add('is-record');
+        text = !counts ? L + ' for ' + nWord(d.n) + ' rooms. This is the record line: the best design anyone has ever found.'
+          : done ? L + ' for ' + nWord(d.n) + ' rooms. No design with this many rooms and buttons does better: computers have checked them all.'
+          : L + ' for ' + nWord(d.n) + ' rooms. You matched the best design anyone has ever found.';
       } else {
-        text = 'Your score: ' + sol.moves + '. The record line is ' + L + ' for ' + nWord(d.n) + ' rooms.';
+        text = r > 1 ? 'Your score: ' + sol.moves + '. The famous guess allows ' + losing + '.'
+          : 'Your score: ' + sol.moves + '. The record line is ' + L + ' for ' + nWord(d.n) + ' rooms.';
       }
       verdict.appendChild(el('p', 'ws-line', text));
+      if (report) verdict.appendChild(reportLink());
       if (typeof cfg.goal === 'number' && goal !== L) {
         verdict.appendChild(el('p', 'ws-goal', sol.moves >= goal ? 'Goal reached: the solver needs ' + movesText(goal) + ' or more.'
           : 'Goal: make the solver need ' + movesText(goal) + '.'));
@@ -625,18 +837,18 @@
     function drawBoard() {
       if (cfg.board === false) return;
       board.innerHTML = '';
-      board.appendChild(el('div', 'ws-board-title', 'Your record board, ' + d.k + ' buttons'));
+      board.appendChild(el('div', 'ws-board-title', 'Your record board, ' + d.k + ' buttons' + (target > 1 ? ', down to ' + roomsText(target) : '')));
       var wrap = el('div', 'am-table-wrap'), tbl = el('table', 'am-table ws-board-table'), hr = el('tr');
-      ['rooms', 'your best', 'record line', ''].forEach(function (t) { hr.appendChild(el('th', null, t)); });
+      ['rooms', 'your best', target > 1 ? 'the famous guess' : 'record line', ''].forEach(function (t) { hr.appendChild(el('th', null, t)); });
       tbl.appendChild(hr);
       for (var n = min; n <= max; n++) (function (n) {
-        var r = store.best[n + 'x' + d.k], tr = el('tr');
+        var rr = Math.min(target, n - 1), r = store.best[bestKey(n, d.k)], tr = el('tr');
         if (n === d.n) tr.className = 'here';
         tr.appendChild(el('th', null, String(n)));
         var td = el('td', null, r ? String(r.moves) : '–');
-        if (r && r.moves >= line(n)) { td.className = 'ws-top'; td.appendChild(document.createTextNode(' ★')); }
+        if (r && r.moves >= line(n, rr)) { td.className = 'ws-top'; td.appendChild(document.createTextNode(' ★')); }
         tr.appendChild(td);
-        tr.appendChild(el('td', 'ws-muted', String(line(n))));
+        tr.appendChild(el('td', 'ws-muted', String(line(n, rr)) + (rr !== target ? ' (down to ' + roomsText(rr) + ')' : '')));
         var last = el('td');
         if (r) {
           var b = button('am-tool ws-back', 'Bring back', function () { loadCode(r.code, true); });
@@ -650,16 +862,25 @@
       board.appendChild(wrap);
     }
 
+    /* The round building also unlocks once the reader has opened its section. */
+    function sawRound() {
+      try { return (JSON.parse(root.localStorage.getItem('reset-word-seen') || '[]') || []).indexOf('s6-2') >= 0; } catch (e) { return false; }
+    }
+
     function drawAll() {
       roomsOut.textContent = d.n;
       fewer.disabled = d.n <= min;
       more.disabled = d.n >= max;
+      goalOut.textContent = goalRooms();
+      goalUnit.textContent = goalRooms() === 1 ? 'room' : 'rooms';
+      goalFewer.disabled = goalRooms() <= 1;
+      goalMore.disabled = goalRooms() >= d.n - 1;
       allowedK.forEach(function (k) {
         kBtns[k].setAttribute('aria-pressed', k === d.k);
         kBtns[k].classList.toggle('on', k === d.k);
       });
       if (roundBtn) {
-        var locked = cfg.roundLocked !== false && !store.tried;
+        var locked = cfg.roundLocked !== false && !store.tried && !sawRound();
         roundBtn.hidden = locked;
         lockNote.hidden = !locked;
       }
@@ -695,7 +916,7 @@
           scene: { type: 'ring', art: 'rooms' }, sprite: 'robot',
           thing: 'The robot', unit: 'rooms', sure: 'The robot is in room {s}.',
           story: 'A robot is somewhere in your ' + nWord(d.n) + ' rooms, and the solver cannot see it. The figure shows every room where the robot might still be.',
-          goal: 'Be sure which room the robot is in.',
+          goal: goalRooms() > 1 ? 'Get down to ' + roomsText(goalRooms()) + ' where the robot might be.' : 'Be sure which room the robot is in.',
           states: d.maps[0].map(function (_, r) { return String(r); }),
           moves: d.maps.map(function (m, k) {
             return { key: KEYS[k], name: NAMES[k], rule: 'the robot follows the arrow of this colour out of its room.', map: m.slice() };
@@ -734,7 +955,7 @@
     }
 
     buildParts();
-    sol = solve(d);
+    sol = solve(d, goalRooms());
     drawAll();
 
     var api = {
@@ -743,6 +964,9 @@
       load: function (code) { return loadCode(code, false); },
       set: function (k, from, to) { setArrow(k, from, to); },
       result: function () { return sol; },
+      target: function () { return goalRooms(); },
+      setTarget: setTarget,
+      standing: function () { return standing(sol.moves, line(d.n, goalRooms()), d.n - goalRooms(), sol.moves != null && sol.moves > line(d.n, goalRooms()) && d.n - goalRooms() === 4 && !!kariLike(d)); },
       watch: watch,
       stop: stopWatch,
       watching: function () { return watching; },

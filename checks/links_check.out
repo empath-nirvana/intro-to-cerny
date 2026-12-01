@@ -1,5 +1,3 @@
-by eye  chapters/02-resetting.html: unlinked "Section 2.1" = "Reset words": …square stays on a never. The grid shows at a glance why the puzzle of Section 2.1 cannot be done. This section 
-by eye  chapters/03-cerny.html: "puzzle 30in the  LINK , A badly designed belt, is the conveyor of th" is belt-kick, "A badly designed belt"
 by eye  chapters/side-a-yes-or-no.html: unlinked "Sections A.3 and A.4" = "Missing arrows", "Machines with a choice": …K , which asked for exactly one arrow for each state and each letter: Sections A.3 and A.4 show what happens without tha
 by eye  chapters/side-d-colouring.html: unlinked "Section 2.2" = "The map of sets": …1 digits What the quick test searches, and what the landscape of Section 2.2 would have to search. The 
 by eye  js/book.js (texts): unlinked "Section 1.1" = "A machine, as a table and as a diagram": …d yes-states, missing arrows, and machines with a choice. Connects to Section 1.1. One button, pressed again an
@@ -9,5 +7,5 @@ by eye  js/book.js (texts): unlinked "Section 2.2" = "The map of sets": …textb
 by eye  js/book.js (texts): unlinked "Sections 2.3 and 2.4" = "Pairs are enough", "How fast pairs merge": … 2.2. A game that decides whether a machine can be reset. Connects to Sections 2.3 and 2.4. function showContents() { 
 by eye  js/book.js (texts): unlinked "Section 1.2" = "Words": …NK '; /* data-words: "in" where words are typed (Chapter 1 from Section 1.2 on); the figures and puzzles 
 by eye  chapters/side-c-sets.html: …", as in the exercise of [Section A.4 = "Machines with a choice"]
-26 sections in 9 chapters, 33 numbered figures, 107 internal links, 91 section references, 74 figure references, 1 puzzle references, 5 bonus questions, 40 redirects.
+28 sections in 9 chapters, 35 numbered figures, 125 internal links, 109 section references, 78 figure references, 0 puzzle references, 5 bonus questions, 40 redirects.
 All links and cross-references resolve.

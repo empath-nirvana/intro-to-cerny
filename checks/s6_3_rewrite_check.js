@@ -1,4 +1,4 @@
-/* Numbers of Section 3.3 "What is known" (id s6-3; it was Section 6.3 before the restructure of 2026-11-30). Run: node explainer/checks/s6_3_rewrite_check.js
+/* Numbers of Section 3.4 "What is known" (id s6-3; it was Section 6.3 before the restructure of 2026-11-30). Run: node explainer/checks/s6_3_rewrite_check.js
  * The ring search is exhaustive for 5 rooms only; the price list for every size is a published result, not checked here. */
 'use strict';
 const pairs = n => n * (n - 1) / 2;

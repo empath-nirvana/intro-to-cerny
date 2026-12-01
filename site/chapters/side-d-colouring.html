@@ -1,7 +1,7 @@
 <header class="chapter-head">
   <p class="chapter-num">Side trip D</p>
   <h1>The colouring game</h1>
-  <p class="chapter-lede">A game that decides whether a machine can be reset, without looking for a reset word. This trip starts from the pair test of <a href="#s5-3">Section 2.3</a> and to the end of <a href="#s5-4">Section 2.4</a>.</p>
+  <p class="chapter-lede">A game that decides whether a machine can be reset, without looking for a reset word. This trip starts from the pair test of <a href="#s5-3">Section 2.3</a> and the end of <a href="#s5-4">Section 2.4</a>.</p>
 </header>
 
 <section class="section" data-id="s5-5" data-title="The colouring game">
@@ -75,20 +75,20 @@
 </table>
 </div>
 
-<p>The two columns grow in different ways. Double the number of states, and the number of pairs becomes about four times as large. Add a single state, and the number of sets doubles. The quick test works on the first column. The search through the landscape works on the second.</p>
+<p>The two columns grow in different ways. Double the number of states, and the number of pairs becomes about four times as large. Add a single state, and the number of sets doubles.</p>
 
 <h3>Why the precision matters</h3>
 
 <p>Be careful about what has become easy. The quick test answers the question "is there a reset word?". Followed by the pair-by-pair method of <a href="#s5-4">Section 2.4</a>, it even writes one down, with no more letters than the pair-by-pair guarantee allows.</p>
 
-<p>It does not find the <em>shortest</em> reset word. For that we know nothing much better than the search through the landscape. Take the question "does this machine have a reset word with at most 50 letters?", or the same question with any other number. In 1990 it was proved that this question belongs to a large family of hard problems. Nobody knows a fast method for any problem of that family, and most researchers believe there is none.</p>
+<p>It does not find the <em>shortest</em> reset word. For that we know nothing much better than the search through the landscape. Take the question "does this machine have a reset word with at most 50 letters?", or the same question with any other number. It has been proved that this question belongs to a large family of hard problems. Nobody knows a fast method for any problem of that family, and most researchers believe there is none.</p>
 
-<p>So we are left with a contrast. Whether a reset word exists is easy to decide. How short the shortest one is, for one given machine, is hard to compute. And how long the shortest one can be in the worst case, over all machines with a given number of states, is the Černý conjecture.</p>
+<p>So we are back at the contrast of <a href="#s5-4">Section 2.4</a>: deciding is easy, finding the shortest reset word is hard, and how long it can be in the worst case is the Černý conjecture.</p>
 
 <aside class="background">
   <span class="box-label">Where this comes from</span>
   <h3>The pair test and the methods</h3>
-  <p>The quick test follows from the pair test. There is also a fast method that finds some reset word for any machine that can be reset. For a fixed number of letters, its work grows no faster than the number of states multiplied by itself three times. The panel at the end of this section gives the sources.</p>
+  <p>There is also a fast method that finds some reset word for any machine that can be reset. For a fixed number of letters, its work grows no faster than the number of states multiplied by itself three times. The <em>Show Me The Math</em> panel of this section gives the sources.</p>
   <ul>
     <li><a href="https://en.wikipedia.org/wiki/Synchronizing_word">Synchronizing word</a> on Wikipedia</li>
     <li><a href="https://en.wikipedia.org/wiki/NP-completeness">NP-completeness</a> on Wikipedia</li>
